@@ -3,9 +3,9 @@
 builder = "nixpacks"
 
 [deploy]
-startCommand = "npm run server"
+startCommand = "npm start"
 healthcheckPath = "/api/health"
-healthcheckTimeout = 60
+healthcheckTimeout = 120
 
 [env]
 NODE_ENV = "production"

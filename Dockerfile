@@ -26,5 +26,5 @@ RUN cd client && npm run build
 # Expose port
 EXPOSE 3000
 
-# Start server
-CMD ["npm", "run", "server"]
+# Start server (production mode)
+CMD ["npm", "start"]

@@ -8,7 +8,7 @@ const uploadRoutes = require("./routes/upload");
 const ocrRoutes = require("./routes/ocr");
 
 const app = express();
-const PORT = process.env.PORT || 5002;
+const PORT = process.env.PORT || 3000;
 
 // Trust proxy para desarrollo local
 if (process.env.NODE_ENV !== "production") {
