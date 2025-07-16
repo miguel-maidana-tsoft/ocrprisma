@@ -23,10 +23,8 @@ class OCRService {
 
       // Verificar si es PDF
       if (path.extname(imagePath).toLowerCase() === ".pdf") {
-        console.log(
-          "📄 Detectado archivo PDF, usando procesamiento especial..."
-        );
-        return await this.processPDF(imagePath);
+        console.log("❌ PDF detectado - deployment solo imágenes");
+        throw new Error("Procesamiento de PDFs temporalmente deshabilitado en producción. Por favor, convierte el PDF a imagen (JPG/PNG) y vuelve a intentar.");
       }
 
       // Preprocesar imagen para mejorar OCR

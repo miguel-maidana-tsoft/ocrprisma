@@ -1,9 +1,10 @@
-# Dockerfile for OCR PRISMA
+# Dockerfile for OCR PRISMA - Images Only
 FROM node:18-slim
 
-# Install system dependencies including Poppler
+# Install basic dependencies (NO Poppler to avoid issues)
 RUN apt-get update && apt-get install -y \
-    poppler-utils \
+    python3 \
+    build-essential \
     && rm -rf /var/lib/apt/lists/*
 
 # Set working directory
@@ -24,7 +25,7 @@ COPY . .
 RUN cd client && npm run build
 
 # Expose port
-EXPOSE 3000
+EXPOSE 10000
 
-# Start server (production mode)
+# Start server
 CMD ["npm", "start"]
