@@ -1,0 +1,27 @@
+{
+  "name": "ocrprisma-invoice-processor",
+  "version": "1.0.0",
+  "description": "Sistema de procesamiento OCR para facturas con IA",
+  "main": "server/index.js",
+  "scripts": {
+    "dev": "concurrently \"npm run server\" \"npm run client\"",
+    "server": "cd server && npm run dev",
+    "start": "cd server && npm start",
+    "client": "cd client && npm start",
+    "build": "cd client && npm run build",
+    "install-all": "npm install && cd server && npm install && cd ../client && npm install",
+    "deploy": "npm run install-all && npm run build && npm run start"
+  },
+  "keywords": [
+    "ocr",
+    "invoice",
+    "tesseract",
+    "ai",
+    "bill-processing"
+  ],
+  "author": "Miguel Maidana",
+  "license": "MIT",
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  }
+}

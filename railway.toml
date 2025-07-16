@@ -1,0 +1,11 @@
+# Railway Configuration
+[build]
+builder = "nixpacks"
+
+[deploy]
+startCommand = "npm run server"
+healthcheckPath = "/api/health"
+healthcheckTimeout = 60
+
+[env]
+NODE_ENV = "production"
