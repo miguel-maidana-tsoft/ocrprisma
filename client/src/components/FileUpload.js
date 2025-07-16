@@ -5,7 +5,6 @@ import {
   File,
   X,
   AlertCircle,
-  CheckCircle,
   Camera,
   Image,
   FileText,
@@ -74,18 +73,14 @@ const FileUpload = ({ onFileSelect, disabled = false, error = null }) => {
   });
 
   const getDropzoneClassName = () => {
-    let className =
-      "border-2 border-dashed rounded-xl p-8 text-center transition-all duration-300 cursor-pointer min-h-[280px] flex flex-col items-center justify-center ";
+    let className = "dropzone-prisma min-h-[280px] flex flex-col items-center justify-center p-8 text-center ";
 
     if (disabled) {
-      className += "border-gray-200 bg-gray-50 cursor-not-allowed ";
+      className += "opacity-60 cursor-not-allowed ";
     } else if (isDragReject) {
-      className += "border-red-400 bg-red-50 dropzone-reject ";
+      className += "dropzone-reject ";
     } else if (isDragActive) {
-      className += "border-blue-400 bg-blue-50 dropzone-active ";
-    } else {
-      className +=
-        "border-gray-300 bg-white hover:border-blue-400 hover:bg-blue-50 ";
+      className += "dropzone-active ";
     }
 
     return className;
@@ -98,22 +93,22 @@ const FileUpload = ({ onFileSelect, disabled = false, error = null }) => {
       <div {...getRootProps()} className={getDropzoneClassName()}>
         <input {...getInputProps()} />
 
-        <div className="space-y-4">
+        <div className="space-y-6">
           {/* Icono principal */}
-          <div className="mx-auto w-16 h-16 flex items-center justify-center rounded-full bg-gradient-to-br from-blue-500 to-purple-600 text-white">
+          <div className="mx-auto w-20 h-20 flex items-center justify-center rounded-full bg-gradient-to-br from-blue-500 to-purple-600 text-white shadow-lg">
             {isDragActive ? (
-              <Upload className="w-8 h-8 animate-bounce" />
+              <Upload className="w-10 h-10 animate-bounce" />
             ) : (
-              <File className="w-8 h-8" />
+              <File className="w-10 h-10" />
             )}
           </div>
 
           {/* Texto principal */}
           <div>
-            <h3 className="text-xl font-semibold text-gray-800 mb-2">
+            <h3 className="text-2xl font-bold text-gradient-prisma mb-3">
               {isDragActive ? "¡Suelta tu archivo aquí!" : "Sube tu factura"}
             </h3>
-            <p className="text-gray-600 text-sm">
+            <p className="text-gray-600 font-medium">
               {disabled
                 ? "Procesando archivo..."
                 : isDragActive
@@ -124,27 +119,27 @@ const FileUpload = ({ onFileSelect, disabled = false, error = null }) => {
 
           {/* Opciones de carga */}
           {!disabled && !isDragActive && (
-            <div className="grid grid-cols-3 gap-4 mt-6">
-              <div className="flex flex-col items-center p-3 rounded-lg bg-gray-50 hover:bg-gray-100 transition-colors">
-                <Camera className="w-6 h-6 text-blue-500 mb-2" />
-                <span className="text-xs text-gray-600">Cámara</span>
+            <div className="grid grid-cols-3 gap-4 mt-8">
+              <div className="flex flex-col items-center p-4 rounded-lg bg-gradient-to-br from-blue-50 to-blue-100 hover:from-blue-100 hover:to-blue-200 transition-all cursor-pointer">
+                <Camera className="w-8 h-8 text-blue-600 mb-2" />
+                <span className="text-sm font-medium text-blue-800">Cámara</span>
               </div>
-              <div className="flex flex-col items-center p-3 rounded-lg bg-gray-50 hover:bg-gray-100 transition-colors">
-                <Image className="w-6 h-6 text-green-500 mb-2" />
-                <span className="text-xs text-gray-600">Galería</span>
+              <div className="flex flex-col items-center p-4 rounded-lg bg-gradient-to-br from-green-50 to-green-100 hover:from-green-100 hover:to-green-200 transition-all cursor-pointer">
+                <Image className="w-8 h-8 text-green-600 mb-2" />
+                <span className="text-sm font-medium text-green-800">Galería</span>
               </div>
-              <div className="flex flex-col items-center p-3 rounded-lg bg-gray-50 hover:bg-gray-100 transition-colors">
-                <FileText className="w-6 h-6 text-red-500 mb-2" />
-                <span className="text-xs text-gray-600">PDF</span>
+              <div className="flex flex-col items-center p-4 rounded-lg bg-gradient-to-br from-red-50 to-red-100 hover:from-red-100 hover:to-red-200 transition-all cursor-pointer">
+                <FileText className="w-8 h-8 text-red-600 mb-2" />
+                <span className="text-sm font-medium text-red-800">PDF</span>
               </div>
             </div>
           )}
 
           {/* Formatos soportados */}
           {!disabled && !isDragActive && (
-            <div className="text-xs text-gray-500 mt-4">
-              <p>Formatos soportados: JPEG, PNG, GIF, PDF</p>
-              <p>Tamaño máximo: 50MB</p>
+            <div className="text-sm text-gray-500 mt-6 space-y-1">
+              <p className="font-medium">📄 Formatos soportados: JPEG, PNG, GIF, PDF</p>
+              <p>📏 Tamaño máximo: 50MB</p>
             </div>
           )}
         </div>
@@ -152,10 +147,10 @@ const FileUpload = ({ onFileSelect, disabled = false, error = null }) => {
 
       {/* Error */}
       {currentError && (
-        <div className="mt-4 p-4 bg-red-50 border border-red-200 rounded-lg flex items-start space-x-3">
-          <AlertCircle className="w-5 h-5 text-red-500 flex-shrink-0 mt-0.5" />
+        <div className="mt-6 p-4 bg-red-50 border-2 border-red-200 rounded-xl flex items-start space-x-3 shadow-sm">
+          <AlertCircle className="w-6 h-6 text-red-500 flex-shrink-0 mt-0.5" />
           <div>
-            <p className="text-red-800 font-medium">Error al cargar archivo</p>
+            <p className="text-red-800 font-bold">Error al cargar archivo</p>
             <p className="text-red-600 text-sm mt-1">{currentError}</p>
           </div>
         </div>
@@ -169,31 +164,32 @@ export const FilePreview = ({ file, onRemove, processing = false }) => {
 
   const getFileIcon = () => {
     if (file.type.startsWith("image/")) {
-      return <Image className="w-6 h-6 text-blue-500" />;
+      return <Image className="w-8 h-8 text-blue-500" />;
     } else if (file.type === "application/pdf") {
-      return <FileText className="w-6 h-6 text-red-500" />;
+      return <FileText className="w-8 h-8 text-red-500" />;
     }
-    return <File className="w-6 h-6 text-gray-500" />;
+    return <File className="w-8 h-8 text-gray-500" />;
   };
 
   return (
-    <div className="mt-4 p-4 bg-white border border-gray-200 rounded-lg shadow-sm">
+    <div className="mt-6 data-card animate-scale-in">
       <div className="flex items-center justify-between">
-        <div className="flex items-center space-x-3">
-          {getFileIcon()}
+        <div className="flex items-center space-x-4">
+          <div className="p-3 bg-gradient-to-br from-blue-50 to-purple-50 rounded-xl">
+            {getFileIcon()}
+          </div>
           <div className="flex-1 min-w-0">
-            <p className="text-sm font-medium text-gray-900 truncate">
+            <p className="text-lg font-bold text-gray-900 truncate">
               {file.name}
             </p>
-            <p className="text-xs text-gray-500">
-              {fileUtils.formatFileSize(file.size)} •{" "}
-              {fileUtils.getFileTypeDisplay(file)}
+            <p className="text-sm text-gray-600 mt-1">
+              {fileUtils.formatFileSize(file.size)} • {fileUtils.getFileTypeDisplay(file)}
             </p>
           </div>
           {processing && (
-            <div className="flex items-center space-x-2">
-              <div className="spinner w-4 h-4"></div>
-              <span className="text-sm text-blue-600">Procesando...</span>
+            <div className="flex items-center space-x-3">
+              <div className="spinner-prisma w-6 h-6"></div>
+              <span className="text-sm font-medium text-blue-600">Procesando...</span>
             </div>
           )}
         </div>
@@ -201,22 +197,25 @@ export const FilePreview = ({ file, onRemove, processing = false }) => {
         {!processing && (
           <button
             onClick={onRemove}
-            className="p-1 hover:bg-gray-100 rounded-full transition-colors"
+            className="p-2 hover:bg-red-50 rounded-full transition-colors group"
             title="Eliminar archivo"
           >
-            <X className="w-4 h-4 text-gray-400 hover:text-gray-600" />
+            <X className="w-5 h-5 text-gray-400 group-hover:text-red-500" />
           </button>
         )}
       </div>
 
       {processing && (
-        <div className="mt-3">
-          <div className="w-full bg-gray-200 rounded-full h-2">
+        <div className="mt-4">
+          <div className="progress-prisma">
             <div
-              className="bg-blue-500 h-2 rounded-full animate-pulse"
+              className="progress-prisma-fill animate-pulse-soft"
               style={{ width: "70%" }}
             ></div>
           </div>
+          <p className="text-sm text-blue-600 font-medium mt-2 text-center">
+            Analizando archivo con IA...
+          </p>
         </div>
       )}
     </div>

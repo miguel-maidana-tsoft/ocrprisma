@@ -2,32 +2,236 @@
 @import 'tailwindcss/components';
 @import 'tailwindcss/utilities';
 
-/* Fuente personalizada */
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+/* Fuentes PRISMA */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Inter:wght@400;500;600&display=swap');
 
-/* Variables CSS personalizadas */
+/* Variables CSS PRISMA */
 :root {
-  --font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+  --font-primary: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-secondary: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  
+  /* Colores PRISMA */
+  --prisma-primary: #0057B8;      /* Azul PRISMA principal */
+  --prisma-secondary: #00A3E0;    /* Azul claro PRISMA */
+  --prisma-accent: #FF6B35;       /* Naranja PRISMA */
+  --prisma-success: #00C851;      /* Verde éxito */
+  --prisma-warning: #FFB000;      /* Amarillo advertencia */
+  --prisma-error: #FF3547;        /* Rojo error */
+  --prisma-dark: #1A1A1A;         /* Negro corporativo */
+  --prisma-gray: #6C757D;         /* Gris texto */
+  --prisma-light: #F8FAFC;        /* Fondo claro */
+  --prisma-white: #FFFFFF;        /* Blanco */
+  
+  /* Gradientes PRISMA */
+  --gradient-primary: linear-gradient(135deg, var(--prisma-primary) 0%, var(--prisma-secondary) 100%);
+  --gradient-accent: linear-gradient(135deg, var(--prisma-accent) 0%, #FF8A65 100%);
+  --gradient-success: linear-gradient(135deg, var(--prisma-success) 0%, #4CAF50 100%);
 }
 
 * {
-  font-family: var(--font-family);
+  font-family: var(--font-primary);
 }
 
-/* Estilos base */
+/* Estilos base responsive */
 body {
   margin: 0;
-  font-family: var(--font-family);
+  font-family: var(--font-primary);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  background-color: #f8fafc;
+  background: var(--prisma-light);
+  color: var(--prisma-dark);
+  line-height: 1.6;
 }
 
-/* Animaciones personalizadas */
-@keyframes fadeInUp {
+/* Container principal responsive */
+.prisma-container {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #0057B8 0%, #00A3E0 50%, #F8FAFC 100%);
+  padding: 1rem;
+}
+
+@media (min-width: 768px) {
+  .prisma-container {
+    padding: 2rem;
+  }
+}
+
+/* Card principal PRISMA */
+.prisma-card {
+  background: var(--prisma-white);
+  border-radius: 24px;
+  box-shadow: 0 20px 60px rgba(0, 87, 184, 0.1);
+  overflow: hidden;
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+/* Header PRISMA */
+.prisma-header {
+  background: var(--gradient-primary);
+  color: var(--prisma-white);
+  padding: 2rem 1.5rem;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.prisma-header::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.05'%3E%3Ccircle cx='30' cy='30' r='2'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E") repeat;
+  opacity: 0.3;
+}
+
+.prisma-header > * {
+  position: relative;
+  z-index: 1;
+}
+
+@media (min-width: 768px) {
+  .prisma-header {
+    padding: 3rem 2rem;
+  }
+}
+
+/* Logo PRISMA */
+.prisma-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+@media (min-width: 768px) {
+  .prisma-logo {
+    font-size: 2rem;
+    gap: 1rem;
+  }
+}
+
+/* Botones PRISMA */
+.btn-prisma {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.5rem;
+  border-radius: 12px;
+  font-weight: 600;
+  font-family: var(--font-secondary);
+  transition: all 0.3s ease;
+  cursor: pointer;
+  border: none;
+  text-decoration: none;
+  font-size: 0.875rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-prisma:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.btn-prisma-primary {
+  background: var(--gradient-primary);
+  color: var(--prisma-white);
+  box-shadow: 0 4px 15px rgba(0, 87, 184, 0.3);
+}
+
+.btn-prisma-primary:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(0, 87, 184, 0.4);
+}
+
+.btn-prisma-secondary {
+  background: var(--prisma-white);
+  color: var(--prisma-primary);
+  border: 2px solid var(--prisma-primary);
+}
+
+.btn-prisma-secondary:hover:not(:disabled) {
+  background: var(--prisma-primary);
+  color: var(--prisma-white);
+  transform: translateY(-1px);
+}
+
+@media (min-width: 768px) {
+  .btn-prisma {
+    padding: 1rem 2rem;
+    font-size: 1rem;
+  }
+}
+
+/* Dropzone PRISMA */
+.dropzone-prisma {
+  border: 3px dashed var(--prisma-primary);
+  border-radius: 20px;
+  background: linear-gradient(135deg, rgba(0, 87, 184, 0.02) 0%, rgba(0, 163, 224, 0.05) 100%);
+  transition: all 0.3s ease;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+}
+
+.dropzone-prisma::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(0, 163, 224, 0.1), transparent);
+  transition: left 0.5s ease;
+}
+
+.dropzone-prisma:hover::before {
+  left: 100%;
+}
+
+.dropzone-prisma.active {
+  border-color: var(--prisma-secondary);
+  background: linear-gradient(135deg, rgba(0, 163, 224, 0.1) 0%, rgba(0, 87, 184, 0.1) 100%);
+  transform: scale(1.02);
+}
+
+.dropzone-prisma.error {
+  border-color: var(--prisma-error);
+  background: rgba(255, 53, 71, 0.05);
+}
+
+/* Cards de datos */
+.data-card {
+  background: var(--prisma-white);
+  border-radius: 16px;
+  padding: 1.5rem;
+  border: 1px solid rgba(0, 87, 184, 0.1);
+  transition: all 0.3s ease;
+}
+
+.data-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 30px rgba(0, 87, 184, 0.15);
+}
+
+@media (min-width: 768px) {
+  .data-card {
+    padding: 2rem;
+  }
+}
+
+/* Animaciones PRISMA */
+@keyframes prismaFadeInUp {
   from {
     opacity: 0;
-    transform: translateY(20px);
+    transform: translateY(30px);
   }
   to {
     opacity: 1;
@@ -35,7 +239,7 @@ body {
   }
 }
 
-@keyframes slideInRight {
+@keyframes prismaSlideInRight {
   from {
     opacity: 0;
     transform: translateX(30px);
@@ -46,10 +250,10 @@ body {
   }
 }
 
-@keyframes scaleIn {
+@keyframes prismaScaleIn {
   from {
     opacity: 0;
-    transform: scale(0.95);
+    transform: scale(0.9);
   }
   to {
     opacity: 1;
@@ -57,94 +261,140 @@ body {
   }
 }
 
-.animate-fadeInUp {
-  animation: fadeInUp 0.6s ease-out;
+@keyframes prismaPulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.7;
+  }
 }
 
-.animate-slideInRight {
-  animation: slideInRight 0.5s ease-out;
+@keyframes prismaSpinner {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
 }
 
-.animate-scaleIn {
-  animation: scaleIn 0.4s ease-out;
+/* Clases de animación */
+.animate-fade-in-up {
+  animation: prismaFadeInUp 0.6s ease-out;
 }
 
-/* Componentes personalizados */
-.glass-effect {
-  background: rgba(255, 255, 255, 0.25);
-  backdrop-filter: blur(10px);
-  border: 1px solid rgba(255, 255, 255, 0.18);
+.animate-slide-in-right {
+  animation: prismaSlideInRight 0.5s ease-out;
 }
 
-.gradient-bg {
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+.animate-scale-in {
+  animation: prismaScaleIn 0.4s ease-out;
 }
 
-.card-shadow {
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+.animate-pulse-soft {
+  animation: prismaPulse 2s ease-in-out infinite;
 }
 
-/* Estados de drag and drop */
-.dropzone-active {
-  border-color: #3b82f6;
-  background-color: #eff6ff;
+/* Progress bar PRISMA */
+.progress-prisma {
+  background: rgba(0, 87, 184, 0.1);
+  border-radius: 10px;
+  overflow: hidden;
+  height: 8px;
 }
 
-.dropzone-accept {
-  border-color: #22c55e;
-  background-color: #f0fdf4;
+.progress-prisma-fill {
+  background: var(--gradient-primary);
+  height: 100%;
+  border-radius: 10px;
+  transition: width 0.3s ease;
 }
 
-.dropzone-reject {
-  border-color: #ef4444;
-  background-color: #fef2f2;
+/* Badges PRISMA */
+.badge-prisma {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.375rem 0.75rem;
+  border-radius: 8px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  font-family: var(--font-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
 }
 
-/* Scrollbar personalizado */
-::-webkit-scrollbar {
-  width: 6px;
+.badge-success {
+  background: linear-gradient(135deg, var(--prisma-success), #4CAF50);
+  color: var(--prisma-white);
 }
 
-::-webkit-scrollbar-track {
-  background: #f1f5f9;
+.badge-warning {
+  background: linear-gradient(135deg, var(--prisma-warning), #FFA726);
+  color: var(--prisma-white);
 }
 
-::-webkit-scrollbar-thumb {
-  background: #cbd5e1;
-  border-radius: 3px;
+.badge-info {
+  background: linear-gradient(135deg, var(--prisma-secondary), #42A5F5);
+  color: var(--prisma-white);
 }
 
-::-webkit-scrollbar-thumb:hover {
-  background: #94a3b8;
-}
-
-/* Loading spinner */
-.spinner {
+/* Loading spinner PRISMA */
+.spinner-prisma {
   width: 40px;
   height: 40px;
-  border: 4px solid #f3f4f6;
-  border-top: 4px solid #3b82f6;
+  border: 4px solid rgba(0, 87, 184, 0.1);
+  border-top: 4px solid var(--prisma-primary);
   border-radius: 50%;
-  animation: spin 1s linear infinite;
+  animation: prismaSpinner 1s linear infinite;
 }
 
-@keyframes spin {
-  0% { transform: rotate(0deg); }
-  100% { transform: rotate(360deg); }
+/* Responsive utilities */
+@media (max-width: 640px) {
+  .mobile-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+  
+  .mobile-full {
+    width: 100%;
+  }
+  
+  .mobile-text-center {
+    text-align: center;
+  }
+  
+  .mobile-px-4 {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
 }
 
-/* Utilidades */
-.text-gradient {
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+/* Utilidades PRISMA */
+.text-gradient-prisma {
+  background: var(--gradient-primary);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
 }
 
-/* Responsive mejoras */
-@media (max-width: 640px) {
-  .container {
-    padding-left: 1rem;
-    padding-right: 1rem;
-  }
+.shadow-prisma {
+  box-shadow: 0 10px 40px rgba(0, 87, 184, 0.15);
+}
+
+.border-prisma {
+  border-color: var(--prisma-primary);
+}
+
+/* Estados dropzone */
+.dropzone-active {
+  border-color: var(--prisma-secondary);
+  background: rgba(0, 163, 224, 0.1);
+}
+
+.dropzone-reject {
+  border-color: var(--prisma-error);
+  background: rgba(255, 53, 71, 0.05);
 }

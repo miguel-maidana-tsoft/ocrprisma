@@ -46,16 +46,17 @@ router.post("/process", async (req, res) => {
       extractFields,
     });
 
-    let extractedText = "";
+    let ocrResult;
 
     // Procesar según tipo de archivo
     if (fileExtension === ".pdf") {
-      extractedText = await ocrService.processPDF(filePath);
+      ocrResult = await ocrService.processPDF(filePath);
     } else {
-      extractedText = await ocrService.processImage(filePath);
+      ocrResult = await ocrService.processImage(filePath);
     }
 
-    if (!extractedText || extractedText.trim().length < 10) {
+    // Verificar que se extrajo texto
+    if (!ocrResult.text || ocrResult.text.trim().length < 10) {
       return res.status(400).json({
         error:
           "No se pudo extraer texto del archivo. Verifica que la imagen sea clara y legible.",
@@ -67,19 +68,20 @@ router.post("/process", async (req, res) => {
     let result = {
       success: true,
       processingTime: Date.now() - startTime,
-      textLength: extractedText.length,
+      textLength: ocrResult.text.length,
       extractedText:
-        extractedText.substring(0, 1000) +
-        (extractedText.length > 1000 ? "..." : ""),
+        ocrResult.text.substring(0, 1000) +
+        (ocrResult.text.length > 1000 ? "..." : ""),
+      ocrConfidence: ocrResult.ocrConfidence
     };
 
     // Extraer campos específicos si se solicita
     if (extractFields) {
-      const invoiceData = ocrService.extractInvoiceData(extractedText);
+      const invoiceData = ocrService.extractInvoiceData(ocrResult.text, ocrResult.ocrConfidence);
       result.invoiceData = invoiceData;
       result.fieldsExtracted = Object.keys(invoiceData).filter(
         (key) =>
-          key !== "confidence" && invoiceData[key] && invoiceData[key] !== ""
+          key !== "confidence" && key !== "details" && invoiceData[key] && invoiceData[key] !== ""
       ).length;
     }
 

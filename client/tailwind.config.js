@@ -4,20 +4,32 @@ module.exports = {
   theme: {
     extend: {
       colors: {
+        prisma: {
+          primary: "#0057B8",
+          secondary: "#00A3E0", 
+          accent: "#FF6B35",
+          success: "#00C851",
+          warning: "#FFB000",
+          error: "#FF3547",
+          dark: "#1A1A1A",
+          gray: "#6C757D",
+          light: "#F8FAFC",
+          white: "#FFFFFF",
+        },
         primary: {
           50: "#eff6ff",
-          500: "#3b82f6",
+          500: "#0057B8",
           600: "#2563eb",
           700: "#1d4ed8",
         },
         success: {
           50: "#f0fdf4",
-          500: "#22c55e",
+          500: "#00C851",
           600: "#16a34a",
         },
         warning: {
           50: "#fffbeb",
-          500: "#f59e0b",
+          500: "#FFB000",
           600: "#d97706",
         },
         error: {

@@ -4,7 +4,6 @@ import {
   Clock,
   Upload,
   Search,
-  FileText,
   Zap,
 } from "lucide-react";
 
@@ -68,26 +67,22 @@ const ProcessingSteps = ({ currentStep, progress = {}, error = null }) => {
   };
 
   const getStepClasses = (status) => {
-    const baseClasses =
-      "flex items-center p-4 rounded-lg border transition-all duration-300 ";
+    const baseClasses = "flex items-center p-6 rounded-xl border-2 transition-all duration-300 shadow-sm ";
 
     switch (status) {
       case "completed":
-        return baseClasses + "bg-green-50 border-green-200 text-green-800";
+        return baseClasses + "bg-gradient-to-r from-green-50 to-emerald-50 border-green-200 text-green-800";
       case "active":
-        return (
-          baseClasses +
-          "bg-blue-50 border-blue-200 text-blue-800 ring-2 ring-blue-100"
-        );
+        return baseClasses + "bg-gradient-to-r from-blue-50 to-purple-50 border-blue-300 text-blue-800 shadow-lg transform scale-105";
       case "error":
-        return baseClasses + "bg-red-50 border-red-200 text-red-800";
+        return baseClasses + "bg-gradient-to-r from-red-50 to-pink-50 border-red-200 text-red-800";
       default:
         return baseClasses + "bg-gray-50 border-gray-200 text-gray-600";
     }
   };
 
   const getIconClasses = (status) => {
-    const baseClasses = "w-6 h-6 flex-shrink-0 ";
+    const baseClasses = "w-8 h-8 flex-shrink-0 ";
 
     switch (status) {
       case "completed":
@@ -102,17 +97,18 @@ const ProcessingSteps = ({ currentStep, progress = {}, error = null }) => {
   };
 
   return (
-    <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
-      <div className="mb-6">
-        <h3 className="text-lg font-semibold text-gray-900 mb-2">
+    <div className="data-card animate-fade-in-up">
+      <div className="mb-8">
+        <h3 className="text-2xl font-bold text-gradient-prisma mb-3 flex items-center gap-2">
+          <Zap className="w-6 h-6 text-blue-600" />
           Progreso del Procesamiento
         </h3>
-        <p className="text-gray-600 text-sm">
-          Seguimiento en tiempo real del análisis de tu factura
+        <p className="text-gray-600 font-medium">
+          Seguimiento en tiempo real del análisis de tu factura con IA
         </p>
       </div>
 
-      <div className="space-y-4">
+      <div className="space-y-6">
         {steps.map((step, index) => {
           const status = getStepStatus(step.id);
           const stepProgress = getStepProgress(step.id);
@@ -124,7 +120,7 @@ const ProcessingSteps = ({ currentStep, progress = {}, error = null }) => {
               <div className={getStepClasses(status)}>
                 <div className="flex items-center flex-1">
                   {/* Icono */}
-                  <div className="relative">
+                  <div className="relative p-3 bg-white rounded-xl shadow-sm mr-4">
                     {status === "active" ? (
                       <div className="animate-spin">
                         <Icon className={getIconClasses(status)} />
@@ -135,24 +131,24 @@ const ProcessingSteps = ({ currentStep, progress = {}, error = null }) => {
                   </div>
 
                   {/* Contenido */}
-                  <div className="ml-4 flex-1">
-                    <div className="flex items-center justify-between">
-                      <h4 className="font-medium">{step.title}</h4>
+                  <div className="flex-1">
+                    <div className="flex items-center justify-between mb-2">
+                      <h4 className="text-lg font-bold">{step.title}</h4>
                       {step.duration && (
-                        <span className="text-xs text-gray-500">
+                        <span className="badge-info text-xs px-2 py-1">
                           {step.duration}
                         </span>
                       )}
                     </div>
-                    <p className="text-sm opacity-75 mt-1">
+                    <p className="text-sm opacity-90 mb-3">
                       {progress[step.id]?.message || step.description}
                     </p>
 
                     {/* Barra de progreso */}
                     {status === "active" && stepProgress > 0 && (
-                      <div className="mt-2 w-full bg-gray-200 rounded-full h-2">
+                      <div className="progress-prisma">
                         <div
-                          className="bg-blue-500 h-2 rounded-full transition-all duration-300"
+                          className="progress-prisma-fill"
                           style={{ width: `${stepProgress}%` }}
                         />
                       </div>
@@ -162,18 +158,20 @@ const ProcessingSteps = ({ currentStep, progress = {}, error = null }) => {
                   {/* Estado visual */}
                   <div className="ml-4 flex-shrink-0">
                     {status === "completed" && (
-                      <CheckCircle className="w-5 h-5 text-green-600" />
+                      <div className="badge-success p-2 rounded-full">
+                        <CheckCircle className="w-6 h-6" />
+                      </div>
                     )}
                     {status === "active" && (
-                      <div className="w-5 h-5 border-2 border-blue-600 border-t-transparent rounded-full animate-spin" />
+                      <div className="spinner-prisma w-6 h-6" />
                     )}
                     {status === "error" && (
-                      <div className="w-5 h-5 bg-red-600 rounded-full flex items-center justify-center">
-                        <span className="text-white text-xs">!</span>
+                      <div className="w-8 h-8 bg-red-600 rounded-full flex items-center justify-center shadow-lg">
+                        <span className="text-white text-lg font-bold">!</span>
                       </div>
                     )}
                     {status === "pending" && (
-                      <Clock className="w-5 h-5 text-gray-400" />
+                      <Clock className="w-6 h-6 text-gray-400" />
                     )}
                   </div>
                 </div>
@@ -181,10 +179,12 @@ const ProcessingSteps = ({ currentStep, progress = {}, error = null }) => {
 
               {/* Conector */}
               {!isLast && (
-                <div className="flex justify-center py-2">
+                <div className="flex justify-center py-3">
                   <div
-                    className={`w-0.5 h-6 ${
-                      status === "completed" ? "bg-green-300" : "bg-gray-200"
+                    className={`w-1 h-8 rounded-full ${
+                      status === "completed" 
+                        ? "bg-gradient-to-b from-green-300 to-green-500" 
+                        : "bg-gray-200"
                     }`}
                   />
                 </div>
@@ -196,33 +196,38 @@ const ProcessingSteps = ({ currentStep, progress = {}, error = null }) => {
 
       {/* Información adicional */}
       {currentStep && !error && (
-        <div className="mt-6 pt-6 border-t border-gray-200">
-          <div className="flex items-center justify-between text-sm">
-            <span className="text-gray-500">Tiempo estimado total:</span>
-            <span className="font-medium text-gray-900">~5-10 segundos</span>
+        <div className="mt-8 pt-6 border-t border-gray-200">
+          <div className="bg-gradient-to-r from-blue-50 to-purple-50 rounded-xl p-4">
+            <div className="flex items-center justify-between">
+              <div className="flex items-center gap-2">
+                <Clock className="w-5 h-5 text-blue-600" />
+                <span className="text-gray-700 font-medium">Tiempo estimado total:</span>
+              </div>
+              <span className="font-bold text-blue-700 text-lg">~5-10 segundos</span>
+            </div>
           </div>
         </div>
       )}
 
       {/* Error */}
       {error && (
-        <div className="mt-6 pt-6 border-t border-gray-200">
-          <div className="bg-red-50 border border-red-200 rounded-lg p-4">
-            <div className="flex items-start">
+        <div className="mt-8 pt-6 border-t border-gray-200">
+          <div className="bg-gradient-to-r from-red-50 to-pink-50 border-2 border-red-200 rounded-xl p-6 shadow-sm">
+            <div className="flex items-start gap-4">
               <div className="flex-shrink-0">
-                <div className="w-5 h-5 bg-red-600 rounded-full flex items-center justify-center">
-                  <span className="text-white text-xs">!</span>
+                <div className="w-10 h-10 bg-red-600 rounded-full flex items-center justify-center shadow-lg">
+                  <span className="text-white text-xl font-bold">!</span>
                 </div>
               </div>
-              <div className="ml-3">
-                <h4 className="text-red-800 font-medium text-sm">
+              <div className="flex-1">
+                <h4 className="text-red-800 font-bold text-lg mb-2">
                   Error en el procesamiento
                 </h4>
-                <p className="text-red-600 text-sm mt-1">
+                <p className="text-red-700 font-medium mb-2">
                   {error.message || "Ocurrió un error inesperado"}
                 </p>
                 {error.code && (
-                  <p className="text-red-500 text-xs mt-1">
+                  <p className="text-red-600 text-sm font-mono bg-red-100 px-2 py-1 rounded">
                     Código: {error.code}
                   </p>
                 )}

@@ -62,9 +62,9 @@ const InvoiceDataDisplay = ({
   };
 
   const getConfidenceColor = (confidence) => {
-    if (confidence >= 80) return "text-green-600 bg-green-50";
-    if (confidence >= 60) return "text-yellow-600 bg-yellow-50";
-    return "text-red-600 bg-red-50";
+    if (confidence >= 80) return "badge-success";
+    if (confidence >= 60) return "badge-warning";
+    return "badge-warning";
   };
 
   const getConfidenceText = (confidence) => {
@@ -75,10 +75,17 @@ const InvoiceDataDisplay = ({
 
   if (!invoiceData) {
     return (
-      <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
-        <div className="text-center text-gray-500">
-          <CreditCard className="w-12 h-12 mx-auto mb-4 text-gray-300" />
-          <p>Los datos extraídos aparecerán aquí</p>
+      <div className="data-card text-center animate-fade-in-up">
+        <div className="py-12">
+          <div className="w-20 h-20 mx-auto mb-6 bg-gradient-to-br from-blue-100 to-purple-100 rounded-xl flex items-center justify-center">
+            <CreditCard className="w-10 h-10 text-blue-500" />
+          </div>
+          <h3 className="text-xl font-bold text-gradient-prisma mb-2">
+            Esperando datos...
+          </h3>
+          <p className="text-gray-600 font-medium">
+            Los datos extraídos aparecerán aquí automáticamente
+          </p>
         </div>
       </div>
     );
@@ -118,21 +125,19 @@ const InvoiceDataDisplay = ({
   ];
 
   return (
-    <div className="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden">
-      {/* Header */}
-      <div className="bg-gradient-to-r from-blue-500 to-purple-600 px-6 py-4 text-white">
+    <div className="data-card overflow-hidden animate-scale-in">
+      {/* Header PRISMA */}
+      <div className="prisma-header">
         <div className="flex items-center justify-between">
           <div>
-            <h3 className="text-lg font-semibold">Datos Extraídos</h3>
+            <h3 className="text-xl font-bold text-white mb-2 flex items-center gap-2">
+              <CreditCard className="w-6 h-6" />
+              Datos Extraídos
+            </h3>
             {invoiceData.confidence !== undefined && (
-              <div className="flex items-center mt-2">
-                <span
-                  className={`px-2 py-1 rounded-full text-xs font-medium ${getConfidenceColor(
-                    invoiceData.confidence
-                  )}`}
-                >
-                  {getConfidenceText(invoiceData.confidence)} (
-                  {invoiceData.confidence}%)
+              <div className="flex items-center">
+                <span className={`badge-prisma ${getConfidenceColor(invoiceData.confidence)} text-white bg-white bg-opacity-20`}>
+                  {getConfidenceText(invoiceData.confidence)} ({invoiceData.confidence}%)
                 </span>
               </div>
             )}
@@ -143,27 +148,30 @@ const InvoiceDataDisplay = ({
               <>
                 <button
                   onClick={handleCancel}
-                  className="p-2 hover:bg-white/20 rounded-lg transition-colors"
+                  className="btn-prisma btn-prisma-secondary text-sm"
                   title="Cancelar"
                 >
                   <X className="w-4 h-4" />
+                  <span className="hidden sm:inline">Cancelar</span>
                 </button>
                 <button
                   onClick={handleSave}
                   disabled={!hasChanges}
-                  className="p-2 hover:bg-white/20 rounded-lg transition-colors disabled:opacity-50"
+                  className="btn-prisma btn-prisma-primary text-sm disabled:opacity-50"
                   title="Guardar cambios"
                 >
                   <Save className="w-4 h-4" />
+                  <span className="hidden sm:inline">Guardar</span>
                 </button>
               </>
             ) : (
               <button
                 onClick={() => setEditMode(true)}
-                className="p-2 hover:bg-white/20 rounded-lg transition-colors"
+                className="btn-prisma btn-prisma-secondary text-sm"
                 title="Editar datos"
               >
                 <Edit3 className="w-4 h-4" />
+                <span className="hidden sm:inline">Editar</span>
               </button>
             )}
           </div>
@@ -173,14 +181,14 @@ const InvoiceDataDisplay = ({
       {/* Content */}
       <div className="p-6">
         {processing && (
-          <div className="flex items-center justify-center py-8">
-            <div className="spinner"></div>
-            <span className="ml-3 text-gray-600">Procesando datos...</span>
+          <div className="flex items-center justify-center py-12">
+            <div className="spinner-prisma"></div>
+            <span className="ml-4 text-gray-600 font-medium">Procesando datos con IA...</span>
           </div>
         )}
 
         {!processing && (
-          <div className="space-y-4">
+          <div className="space-y-6">
             {fields.map((field) => {
               const Icon = field.icon;
               const hasValue = field.value && field.value.trim() !== "";
@@ -193,26 +201,34 @@ const InvoiceDataDisplay = ({
 
               return (
                 <div key={field.key} className="group">
-                  <label className="block text-sm font-medium text-gray-700 mb-2">
+                  <label className="block text-sm font-bold text-gray-700 mb-3">
                     <div className="flex items-center space-x-2">
-                      <Icon className="w-4 h-4 text-gray-500" />
-                      <span>{field.label}</span>
+                      <div className="p-2 bg-gradient-to-br from-blue-50 to-purple-50 rounded-lg">
+                        <Icon className="w-5 h-5 text-blue-600" />
+                      </div>
+                      <span className="text-lg">{field.label}</span>
                       {hasError && (
-                        <AlertTriangle className="w-4 h-4 text-red-500" />
+                        <div className="badge-warning p-1 rounded-full">
+                          <AlertTriangle className="w-4 h-4" />
+                        </div>
                       )}
                       {!hasError && hasWarning && (
-                        <AlertTriangle className="w-4 h-4 text-yellow-500" />
+                        <div className="badge-warning p-1 rounded-full">
+                          <AlertTriangle className="w-4 h-4" />
+                        </div>
                       )}
                       {hasValue && !hasError && !hasWarning && (
-                        <CheckCircle className="w-4 h-4 text-green-500" />
+                        <div className="badge-success p-1 rounded-full">
+                          <CheckCircle className="w-4 h-4" />
+                        </div>
                       )}
                     </div>
                   </label>
 
                   <div className="relative">
                     {field.prefix && (
-                      <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-                        <span className="text-gray-500 text-sm">
+                      <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none z-10">
+                        <span className="text-gray-500 font-bold text-lg">
                           {field.prefix}
                         </span>
                       </div>
@@ -227,20 +243,20 @@ const InvoiceDataDisplay = ({
                         }
                         placeholder={field.placeholder}
                         className={`
-                          w-full px-3 py-2 border rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-colors
-                          ${field.prefix ? "pl-8" : ""}
+                          w-full px-4 py-3 border-2 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all font-medium text-lg
+                          ${field.prefix ? "pl-12" : ""}
                           ${
                             hasError
                               ? "border-red-300 bg-red-50"
-                              : "border-gray-300"
+                              : "border-gray-300 bg-white"
                           }
                         `}
                       />
                     ) : (
                       <div
                         className={`
-                        w-full px-3 py-2 border rounded-lg min-h-[42px] flex items-center
-                        ${field.prefix ? "pl-8" : ""}
+                        w-full px-4 py-3 border-2 rounded-xl min-h-[52px] flex items-center transition-all
+                        ${field.prefix ? "pl-12" : ""}
                         ${
                           hasError
                             ? "border-red-300 bg-red-50"
@@ -252,14 +268,14 @@ const InvoiceDataDisplay = ({
                       >
                         {hasValue ? (
                           <span
-                            className={`font-medium ${
+                            className={`font-bold text-lg ${
                               hasError ? "text-red-800" : "text-gray-900"
                             }`}
                           >
                             {field.value}
                           </span>
                         ) : (
-                          <span className="text-gray-400 italic">
+                          <span className="text-gray-400 italic font-medium">
                             No detectado
                           </span>
                         )}
@@ -273,13 +289,15 @@ const InvoiceDataDisplay = ({
                       error.toLowerCase().includes(field.label.toLowerCase())
                     )
                     .map((error, index) => (
-                      <p
+                      <div
                         key={index}
-                        className="mt-1 text-sm text-red-600 flex items-center"
+                        className="mt-2 p-3 bg-red-50 border border-red-200 rounded-lg"
                       >
-                        <AlertTriangle className="w-4 h-4 mr-1" />
-                        {error}
-                      </p>
+                        <p className="text-sm text-red-700 flex items-center font-medium">
+                          <AlertTriangle className="w-4 h-4 mr-2" />
+                          {error}
+                        </p>
+                      </div>
                     ))}
 
                   {validationResult?.warnings
@@ -287,13 +305,15 @@ const InvoiceDataDisplay = ({
                       warning.toLowerCase().includes(field.label.toLowerCase())
                     )
                     .map((warning, index) => (
-                      <p
+                      <div
                         key={index}
-                        className="mt-1 text-sm text-yellow-600 flex items-center"
+                        className="mt-2 p-3 bg-yellow-50 border border-yellow-200 rounded-lg"
                       >
-                        <AlertTriangle className="w-4 h-4 mr-1" />
-                        {warning}
-                      </p>
+                        <p className="text-sm text-yellow-700 flex items-center font-medium">
+                          <AlertTriangle className="w-4 h-4 mr-2" />
+                          {warning}
+                        </p>
+                      </div>
                     ))}
                 </div>
               );
@@ -301,29 +321,31 @@ const InvoiceDataDisplay = ({
           </div>
         )}
 
-        {/* Estadísticas */}
+        {/* Estadísticas PRISMA */}
         {!processing && invoiceData && (
-          <div className="mt-6 pt-6 border-t border-gray-200">
-            <div className="grid grid-cols-2 gap-4 text-sm">
-              <div>
-                <span className="text-gray-500">Campos detectados:</span>
-                <span className="ml-2 font-medium">
-                  {
-                    fields.filter((f) => f.value && f.value.trim() !== "")
-                      .length
-                  }
-                  /{fields.length}
-                </span>
-              </div>
-              <div>
-                <span className="text-gray-500">Estado:</span>
-                <span
-                  className={`ml-2 font-medium ${
-                    validationResult?.valid ? "text-green-600" : "text-red-600"
-                  }`}
-                >
-                  {validationResult?.valid ? "Válido" : "Requiere revisión"}
-                </span>
+          <div className="mt-8 pt-6 border-t border-gray-200">
+            <div className="bg-gradient-to-r from-blue-50 to-purple-50 rounded-xl p-6">
+              <h4 className="font-bold text-gray-900 mb-4 flex items-center gap-2">
+                <CheckCircle className="w-5 h-5 text-blue-600" />
+                Resumen de Extracción
+              </h4>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div className="flex items-center justify-between p-3 bg-white rounded-lg border">
+                  <span className="text-gray-600 font-medium">Campos detectados:</span>
+                  <span className="font-bold text-lg text-blue-600">
+                    {fields.filter((f) => f.value && f.value.trim() !== "").length}/{fields.length}
+                  </span>
+                </div>
+                <div className="flex items-center justify-between p-3 bg-white rounded-lg border">
+                  <span className="text-gray-600 font-medium">Estado:</span>
+                  <span
+                    className={`font-bold text-lg ${
+                      validationResult?.valid ? "text-green-600" : "text-red-600"
+                    }`}
+                  >
+                    {validationResult?.valid ? "✅ Válido" : "⚠️ Requiere revisión"}
+                  </span>
+                </div>
               </div>
             </div>
           </div>
