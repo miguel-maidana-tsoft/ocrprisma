@@ -1,6 +1,5 @@
 const Tesseract = require("tesseract.js");
 const sharp = require("sharp");
-const pdf = require("pdf-poppler");
 const fs = require("fs-extra");
 const path = require("path");
 
