@@ -48,29 +48,73 @@ body {
   min-height: 100vh;
   background: linear-gradient(135deg, #0057B8 0%, #00A3E0 50%, #F8FAFC 100%);
   padding: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@media (max-height: 800px) {
+  .prisma-container {
+    padding: 0.5rem;
+    align-items: flex-start;
+    padding-top: 1rem;
+  }
 }
 
 @media (min-width: 768px) {
   .prisma-container {
+    padding: 1.5rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .prisma-container {
     padding: 2rem;
+  }
+}
+
+@media (min-width: 1440px) {
+  .prisma-container {
+    padding: 2.5rem;
   }
 }
 
 /* Card principal PRISMA */
 .prisma-card {
   background: var(--prisma-white);
-  border-radius: 24px;
+  border-radius: 16px;
   box-shadow: 0 20px 60px rgba(0, 87, 184, 0.1);
-  overflow: hidden;
+  overflow: visible;
   backdrop-filter: blur(10px);
   border: 1px solid rgba(255, 255, 255, 0.2);
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+@media (max-height: 800px) {
+  .prisma-card {
+    border-radius: 12px;
+  }
+}
+
+@media (min-width: 768px) {
+  .prisma-card {
+    border-radius: 20px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .prisma-card {
+    border-radius: 24px;
+  }
 }
 
 /* Header PRISMA */
 .prisma-header {
   background: var(--gradient-primary);
   color: var(--prisma-white);
-  padding: 2rem 1.5rem;
+  padding: 1.5rem 1rem;
   text-align: center;
   position: relative;
   overflow: hidden;
@@ -92,9 +136,21 @@ body {
   z-index: 1;
 }
 
+@media (max-height: 800px) {
+  .prisma-header {
+    padding: 1rem 0.75rem;
+  }
+}
+
 @media (min-width: 768px) {
   .prisma-header {
-    padding: 3rem 2rem;
+    padding: 2rem 1.5rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .prisma-header {
+    padding: 2.5rem 2rem;
   }
 }
 
@@ -107,13 +163,28 @@ body {
   font-weight: 700;
   margin-bottom: 0.5rem;
   text-transform: uppercase;
-  letter-spacing: 2px;
+  letter-spacing: 1.5px;
+}
+
+@media (max-height: 800px) {
+  .prisma-logo {
+    font-size: 1.25rem;
+    gap: 0.5rem;
+    margin-bottom: 0.25rem;
+  }
 }
 
 @media (min-width: 768px) {
   .prisma-logo {
-    font-size: 2rem;
+    font-size: 1.75rem;
     gap: 1rem;
+    letter-spacing: 2px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .prisma-logo {
+    font-size: 2rem;
   }
 }
 
@@ -121,9 +192,10 @@ body {
 .btn-prisma {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 0.5rem;
-  padding: 0.75rem 1.5rem;
-  border-radius: 12px;
+  padding: 0.75rem 1.25rem;
+  border-radius: 10px;
   font-weight: 600;
   font-family: var(--font-secondary);
   transition: all 0.3s ease;
@@ -133,6 +205,8 @@ body {
   font-size: 0.875rem;
   position: relative;
   overflow: hidden;
+  width: 100%;
+  min-height: 44px; /* Mínimo táctil en móviles */
 }
 
 .btn-prisma:disabled {
@@ -163,6 +237,25 @@ body {
   transform: translateY(-1px);
 }
 
+/* Responsive para botones */
+@media (max-height: 800px) {
+  .btn-prisma {
+    padding: 0.625rem 1rem;
+    font-size: 0.8125rem;
+    min-height: 40px;
+    border-radius: 8px;
+  }
+}
+
+@media (min-width: 640px) {
+  .btn-prisma {
+    padding: 0.875rem 1.5rem;
+    font-size: 0.9375rem;
+    width: auto;
+    border-radius: 12px;
+  }
+}
+
 @media (min-width: 768px) {
   .btn-prisma {
     padding: 1rem 2rem;
@@ -170,15 +263,28 @@ body {
   }
 }
 
+@media (min-width: 1024px) {
+  .btn-prisma {
+    padding: 1.125rem 2.25rem;
+    font-size: 1.0625rem;
+  }
+}
+
 /* Dropzone PRISMA */
 .dropzone-prisma {
-  border: 3px dashed var(--prisma-primary);
-  border-radius: 20px;
+  border: 2px dashed var(--prisma-primary);
+  border-radius: 12px;
   background: linear-gradient(135deg, rgba(0, 87, 184, 0.02) 0%, rgba(0, 163, 224, 0.05) 100%);
   transition: all 0.3s ease;
   cursor: pointer;
   position: relative;
   overflow: hidden;
+  min-height: 100px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 0.75rem;
 }
 
 .dropzone-prisma::before {
@@ -207,13 +313,49 @@ body {
   background: rgba(255, 53, 71, 0.05);
 }
 
+/* Responsive para dropzone */
+@media (max-height: 800px) {
+  .dropzone-prisma {
+    min-height: 80px;
+    padding: 0.5rem;
+    border-radius: 8px;
+  }
+}
+
+@media (min-width: 640px) {
+  .dropzone-prisma {
+    border-width: 2.5px;
+    border-radius: 14px;
+    min-height: 120px;
+    padding: 1rem;
+  }
+}
+
+@media (min-width: 768px) {
+  .dropzone-prisma {
+    border-width: 3px;
+    border-radius: 16px;
+    min-height: 140px;
+    padding: 1.25rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .dropzone-prisma {
+    border-radius: 20px;
+    min-height: 160px;
+    padding: 1.5rem;
+  }
+}
+
 /* Cards de datos */
 .data-card {
   background: var(--prisma-white);
-  border-radius: 16px;
-  padding: 1.5rem;
+  border-radius: 10px;
+  padding: 0.75rem;
   border: 1px solid rgba(0, 87, 184, 0.1);
   transition: all 0.3s ease;
+  margin-bottom: 0.75rem;
 }
 
 .data-card:hover {
@@ -221,9 +363,34 @@ body {
   box-shadow: 0 10px 30px rgba(0, 87, 184, 0.15);
 }
 
+/* Responsive para cards */
+@media (max-height: 800px) {
+  .data-card {
+    padding: 0.5rem;
+    margin-bottom: 0.5rem;
+    border-radius: 8px;
+  }
+}
+
+@media (min-width: 640px) {
+  .data-card {
+    border-radius: 12px;
+    padding: 1rem;
+    margin-bottom: 1rem;
+  }
+}
+
 @media (min-width: 768px) {
   .data-card {
-    padding: 2rem;
+    border-radius: 14px;
+    padding: 1.25rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .data-card {
+    border-radius: 16px;
+    padding: 1.5rem;
   }
 }
 
@@ -351,7 +518,7 @@ body {
 }
 
 /* Responsive utilities */
-@media (max-width: 640px) {
+@media (max-width: 639px) {
   .mobile-stack {
     display: flex;
     flex-direction: column;
@@ -370,6 +537,115 @@ body {
     padding-left: 1rem;
     padding-right: 1rem;
   }
+  
+  .mobile-py-3 {
+    padding-top: 0.75rem;
+    padding-bottom: 0.75rem;
+  }
+  
+  .mobile-text-sm {
+    font-size: 0.875rem;
+  }
+  
+  .mobile-hidden {
+    display: none;
+  }
+}
+
+/* Tablet responsive */
+@media (min-width: 640px) and (max-width: 1023px) {
+  .tablet-grid-2 {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+  }
+  
+  .tablet-px-6 {
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+  }
+  
+  .tablet-py-4 {
+    padding-top: 1rem;
+    padding-bottom: 1rem;
+  }
+}
+
+/* Desktop responsive */
+@media (min-width: 1024px) {
+  .desktop-grid-3 {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+  }
+  
+  .desktop-grid-4 {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.5rem;
+  }
+  
+  .desktop-px-8 {
+    padding-left: 2rem;
+    padding-right: 2rem;
+  }
+  
+  .desktop-py-6 {
+    padding-top: 1.5rem;
+    padding-bottom: 1.5rem;
+  }
+}
+
+/* Large desktop responsive */
+@media (min-width: 1440px) {
+  .large-desktop-px-12 {
+    padding-left: 3rem;
+    padding-right: 3rem;
+  }
+  
+  .large-desktop-py-8 {
+    padding-top: 2rem;
+    padding-bottom: 2rem;
+  }
+  
+  .large-desktop-text-lg {
+    font-size: 1.125rem;
+  }
+}
+
+/* Laptop/Notebook optimizations */
+@media (min-width: 1024px) and (max-width: 1439px) {
+  .laptop-compact {
+    padding: 0.75rem;
+  }
+  
+  .laptop-tight-spacing {
+    gap: 1rem;
+  }
+  
+  .laptop-reduced-height {
+    min-height: auto;
+    max-height: none;
+  }
+}
+
+/* Compact mode for smaller screens */
+.compact-mode {
+  padding: 0.5rem !important;
+  margin: 0.25rem !important;
+}
+
+.compact-mode .data-card {
+  padding: 0.75rem !important;
+  margin-bottom: 0.5rem !important;
+}
+
+.compact-mode .prisma-header {
+  padding: 1rem 0.75rem !important;
+}
+
+.compact-mode .app-content {
+  padding: 0.75rem !important;
 }
 
 /* Utilidades PRISMA */
@@ -397,4 +673,121 @@ body {
 .dropzone-reject {
   border-color: var(--prisma-error);
   background: rgba(255, 53, 71, 0.05);
+}
+
+/* Contenido responsive principal */
+.app-content {
+  padding: 0.75rem;
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+@media (min-width: 640px) {
+  .app-content {
+    padding: 1rem;
+  }
+}
+
+@media (min-width: 768px) {
+  .app-content {
+    padding: 1.25rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .app-content {
+    padding: 1.5rem;
+  }
+}
+
+/* Grid sistema responsive */
+.grid-responsive {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: 1fr;
+}
+
+@media (min-width: 640px) {
+  .grid-responsive {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.25rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .grid-responsive {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+  }
+}
+
+/* Texto responsive */
+.text-responsive {
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+@media (min-width: 640px) {
+  .text-responsive {
+    font-size: 0.9375rem;
+  }
+}
+
+@media (min-width: 768px) {
+  .text-responsive {
+    font-size: 1rem;
+    line-height: 1.6;
+  }
+}
+
+@media (min-width: 1024px) {
+  .text-responsive {
+    font-size: 1.0625rem;
+  }
+}
+
+/* Spacing responsive */
+.spacing-responsive {
+  margin-bottom: 0.75rem;
+}
+
+@media (min-width: 640px) {
+  .spacing-responsive {
+    margin-bottom: 1rem;
+  }
+}
+
+@media (min-width: 768px) {
+  .spacing-responsive {
+    margin-bottom: 1.25rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .spacing-responsive {
+    margin-bottom: 1.5rem;
+  }
+}
+
+/* Máximo ancho para evitar que se extienda demasiado en pantallas grandes */
+.max-width-responsive {
+  max-width: 100%;
+}
+
+@media (min-width: 768px) {
+  .max-width-responsive {
+    max-width: 90%;
+  }
+}
+
+@media (min-width: 1024px) {
+  .max-width-responsive {
+    max-width: 80%;
+  }
+}
+
+@media (min-width: 1440px) {
+  .max-width-responsive {
+    max-width: 70%;
+  }
 }

@@ -186,38 +186,39 @@ function App() {
       />
 
       {/* Container principal */}
-      <div className="max-w-7xl mx-auto">
-        <div className="prisma-card">
+      <div className="w-full max-w-none mx-auto">
+        <div className="prisma-card laptop-compact">
           {/* Header PRISMA */}
           <header className="prisma-header">
-            <div className="flex items-center justify-between flex-wrap gap-4">
+            <div className="flex items-center justify-between flex-wrap gap-2 sm:gap-4">
               <div className="prisma-logo">
-                <div className="w-12 h-12 bg-white bg-opacity-20 rounded-lg flex items-center justify-center backdrop-blur-sm">
-                  <Scan className="w-7 h-7 text-white" />
+                <div className="w-8 h-8 sm:w-10 sm:h-10 lg:w-12 lg:h-12 bg-white bg-opacity-20 rounded-lg flex items-center justify-center backdrop-blur-sm">
+                  <Scan className="w-4 h-4 sm:w-6 sm:h-6 lg:w-7 lg:h-7 text-white" />
                 </div>
                 <div className="mobile-text-center">
-                  <h1 className="text-gradient-prisma">OCR PRISMA</h1>
-                  <p className="text-white text-opacity-90 text-sm font-normal">
+                  <h1 className="text-gradient-prisma text-sm sm:text-base lg:text-lg">OCR PRISMA</h1>
+                  <p className="text-white text-opacity-90 text-xs font-normal">
                     Procesamiento Inteligente de Facturas
                   </p>
                 </div>
               </div>
 
-              <div className="flex items-center gap-3 mobile-stack">
+              <div className="flex items-center gap-1 sm:gap-2 mobile-stack">
                 <button
                   onClick={() => setShowDetails(!showDetails)}
-                  className="btn-prisma btn-prisma-secondary text-sm"
+                  className="btn-prisma btn-prisma-secondary text-xs py-2 px-3"
                 >
-                  <Info className="w-4 h-4" />
-                  <span className="hidden sm:inline">Empresas soportadas</span>
+                  <Info className="w-3 h-3 sm:w-4 sm:h-4" />
+                  <span className="hidden sm:inline">Empresas</span>
+                  <span className="sm:hidden">Info</span>
                 </button>
 
                 {(selectedFile || invoiceData) && (
                   <button
                     onClick={handleReset}
-                    className="btn-prisma btn-prisma-secondary text-sm"
+                    className="btn-prisma btn-prisma-secondary text-xs py-2 px-3"
                   >
-                    <RefreshCw className="w-4 h-4" />
+                    <RefreshCw className="w-3 h-3 sm:w-4 sm:h-4" />
                     <span>Nuevo</span>
                   </button>
                 )}
@@ -227,15 +228,15 @@ function App() {
 
           {/* Empresas soportadas */}
           {showDetails && (
-            <div className="bg-white border-b border-gray-100 mobile-px-4">
-              <div className="p-6">
-                <h3 className="text-lg font-semibold text-gray-900 mb-4">
+            <div className="bg-white border-b border-gray-100 app-content">
+              <div className="spacing-responsive">
+                <h3 className="text-lg font-semibold text-gray-900 mb-4 text-responsive">
                   Empresas Soportadas ({supportedCompanies.length})
                 </h3>
-                <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3">
+                <div className="grid-responsive">
                   {supportedCompanies.map((company, index) => (
-                    <div key={index} className="data-card p-3">
-                      <span className="font-semibold text-gray-900 block">
+                    <div key={index} className="data-card">
+                      <span className="font-semibold text-gray-900 block text-responsive">
                         {company.name}
                       </span>
                       <span className="text-xs text-gray-600 badge-info mt-1 inline-block">
@@ -249,13 +250,13 @@ function App() {
           )}
 
           {/* Main Content */}
-          <main className="p-6 lg:p-8">
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+          <main className="app-content laptop-compact">
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-3 sm:gap-4 lg:gap-6 laptop-tight-spacing">
               {/* Columna izquierda - Upload y Procesamiento */}
-              <div className="space-y-6 animate-fade-in-up">
+              <div className="space-y-3 sm:space-y-4 animate-fade-in-up">
                 {/* Upload */}
                 <div className="data-card">
-                  <h2 className="text-xl font-bold text-gradient-prisma mb-6">
+                  <h2 className="text-base sm:text-lg font-bold text-gradient-prisma mb-3 sm:mb-4 text-responsive">
                     1. Cargar Factura
                   </h2>
 
@@ -278,13 +279,13 @@ function App() {
                   )}
 
                   {selectedFile && !processing && !invoiceData && (
-                    <div className="mt-6">
+                    <div className="mt-3 sm:mt-4">
                       <button
                         onClick={handleProcessFile}
-                        className="btn-prisma btn-prisma-primary w-full"
+                        className="btn-prisma btn-prisma-primary w-full py-2.5"
                       >
-                        <Scan className="w-5 h-5" />
-                        <span>Procesar con OCR</span>
+                        <Scan className="w-4 h-4" />
+                        <span className="text-sm font-medium">Procesar con OCR</span>
                       </button>
                     </div>
                   )}
@@ -303,10 +304,10 @@ function App() {
               </div>
 
               {/* Columna derecha - Datos y Acciones */}
-              <div className="space-y-6 animate-slide-in-right">
+              <div className="space-y-3 sm:space-y-4 animate-slide-in-right">
                 {/* Datos extraídos */}
                 <div>
-                  <h2 className="text-xl font-bold text-gradient-prisma mb-6">
+                  <h2 className="text-base sm:text-lg font-bold text-gradient-prisma mb-3 sm:mb-4 text-responsive">
                     2. Revisar Datos
                   </h2>
 
@@ -322,18 +323,18 @@ function App() {
                 {/* Acciones */}
                 {invoiceData && !processing && (
                   <div className="data-card animate-scale-in">
-                    <h3 className="text-xl font-bold text-gradient-prisma mb-6">
+                    <h3 className="text-lg sm:text-xl font-bold text-gradient-prisma mb-4 sm:mb-6 text-responsive">
                       3. Continuar al Pago
                     </h3>
 
-                    <div className="space-y-4">
+                    <div className="space-y-3 sm:space-y-4">
                       {/* Validar datos */}
                       <button
                         onClick={() => handleValidateData()}
                         className="btn-prisma btn-prisma-secondary w-full"
                       >
-                        <CheckCircle className="w-5 h-5" />
-                        <span>Validar Datos</span>
+                        <CheckCircle className="w-4 h-4 sm:w-5 sm:h-5" />
+                        <span className="text-responsive">Validar Datos</span>
                       </button>
 
                       {/* Proceder al pago */}
@@ -342,14 +343,14 @@ function App() {
                         disabled={!validationResult?.valid}
                         className="btn-prisma btn-prisma-primary w-full disabled:opacity-50 disabled:cursor-not-allowed"
                       >
-                        <CreditCard className="w-5 h-5" />
-                        <span>Proceder al Pago</span>
-                        <ArrowRight className="w-4 h-4" />
+                        <CreditCard className="w-4 h-4 sm:w-5 sm:h-5" />
+                        <span className="text-responsive">Proceder al Pago</span>
+                        <ArrowRight className="w-3 h-3 sm:w-4 sm:h-4" />
                       </button>
 
                       {!validationResult?.valid && validationResult?.errors && (
-                        <div className="p-4 bg-yellow-50 border border-yellow-200 rounded-lg">
-                          <p className="text-sm text-yellow-800 text-center font-medium">
+                        <div className="p-3 sm:p-4 bg-yellow-50 border border-yellow-200 rounded-lg">
+                          <p className="text-xs sm:text-sm text-yellow-800 text-center font-medium">
                             Corrige los errores antes de continuar al pago
                           </p>
                         </div>
@@ -358,28 +359,28 @@ function App() {
 
                     {/* Resumen */}
                     {invoiceData && (
-                      <div className="mt-6 pt-6 border-t border-gray-200">
-                        <div className="bg-gradient-to-r from-blue-50 to-purple-50 rounded-lg p-6">
-                          <h4 className="font-bold text-gray-900 mb-4 flex items-center gap-2">
-                            <CreditCard className="w-5 h-5 text-blue-600" />
+                      <div className="mt-4 sm:mt-6 pt-4 sm:pt-6 border-t border-gray-200">
+                        <div className="bg-gradient-to-r from-blue-50 to-purple-50 rounded-lg p-4 sm:p-6">
+                          <h4 className="font-bold text-gray-900 mb-3 sm:mb-4 flex items-center gap-2 text-responsive">
+                            <CreditCard className="w-4 h-4 sm:w-5 sm:h-5 text-blue-600" />
                             Resumen del Pago
                           </h4>
-                          <div className="space-y-3">
+                          <div className="space-y-2 sm:space-y-3">
                             <div className="flex justify-between items-center py-2 border-b border-white border-opacity-50">
-                              <span className="text-gray-600 font-medium">Empresa:</span>
-                              <span className="font-bold text-gray-900">
+                              <span className="text-gray-600 font-medium text-responsive">Empresa:</span>
+                              <span className="font-bold text-gray-900 text-responsive">
                                 {invoiceData.empresa || "No detectado"}
                               </span>
                             </div>
                             <div className="flex justify-between items-center py-2 border-b border-white border-opacity-50">
-                              <span className="text-gray-600 font-medium">Monto:</span>
-                              <span className="font-bold text-2xl text-green-600">
+                              <span className="text-gray-600 font-medium text-responsive">Monto:</span>
+                              <span className="font-bold text-xl sm:text-2xl text-green-600">
                                 ${invoiceData.monto || "0.00"}
                               </span>
                             </div>
                             <div className="flex justify-between items-center py-2">
-                              <span className="text-gray-600 font-medium">Vencimiento:</span>
-                              <span className="font-bold text-gray-900">
+                              <span className="text-gray-600 font-medium text-responsive">Vencimiento:</span>
+                              <span className="font-bold text-gray-900 text-responsive">
                                 {invoiceData.vencimiento || "No detectado"}
                               </span>
                             </div>
@@ -393,19 +394,19 @@ function App() {
             </div>
 
             {/* Footer PRISMA */}
-            <footer className="mt-12 pt-8 border-t border-gray-200 text-center">
-              <div className="space-y-4">
-                <div className="flex items-center justify-center gap-3">
-                  <div className="w-8 h-8 bg-gradient-to-br from-blue-500 to-purple-600 rounded-lg flex items-center justify-center">
-                    <Scan className="w-4 h-4 text-white" />
+            <footer className="mt-8 sm:mt-12 pt-6 sm:pt-8 border-t border-gray-200 text-center">
+              <div className="space-y-3 sm:space-y-4">
+                <div className="flex items-center justify-center gap-2 sm:gap-3">
+                  <div className="w-6 h-6 sm:w-8 sm:h-8 bg-gradient-to-br from-blue-500 to-purple-600 rounded-lg flex items-center justify-center">
+                    <Scan className="w-3 h-3 sm:w-4 sm:h-4 text-white" />
                   </div>
-                  <span className="font-bold text-gradient-prisma text-lg">PRISMA</span>
+                  <span className="text-gradient-prisma font-bold text-sm sm:text-base">
+                    PRISMA OCR
+                  </span>
                 </div>
-                <p className="text-gray-600 font-medium">
-                  Desarrollado con Tesseract.js e IA para procesamiento automático de facturas
-                </p>
-                <p className="text-sm text-gray-500">
-                  Soporta imágenes JPG, PNG, GIF y archivos PDF hasta 50MB
+                <p className="text-gray-600 text-xs sm:text-sm max-w-md mx-auto text-responsive">
+                  Tecnología avanzada de reconocimiento óptico de caracteres para 
+                  el procesamiento automático de facturas de servicios.
                 </p>
                 <div className="flex items-center justify-center gap-2 text-xs text-gray-400">
                   <span>Powered by</span>
