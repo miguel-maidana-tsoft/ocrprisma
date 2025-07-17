@@ -17,8 +17,7 @@
 ### Sistemas Operativos Soportados
 - ✅ **Windows 10/11** (Desarrollo principal)
 - ✅ **macOS 10.15+** (Compatible)
-- ✅ **Ubuntu 20.04+** (Para deployment)
-- ✅ **Docker** (Containerización)
+- ✅ **Ubuntu 20.04+** (Para desarrollo Linux)
 
 ---
 
@@ -450,43 +449,6 @@ while true; do
   curl -f http://localhost:5001/health || echo "Service down!"
   sleep 60
 done
-```
-
----
-
-## 📦 Deployment
-
-### Preparación para Producción
-
-```bash
-# 1. Build del frontend
-cd client
-npm run build
-
-# 2. Configurar variables de entorno
-cd ../server
-echo "NODE_ENV=production
-PORT=5001
-MAX_FILE_SIZE=52428800" > .env.production
-
-# 3. Instalar solo dependencias de producción
-npm install --only=production
-
-# 4. Ejecutar
-npm start
-```
-
-### Docker (Opcional)
-
-```bash
-# Build de imagen Docker
-docker build -t ocrprisma .
-
-# Ejecutar contenedor
-docker run -p 5001:5001 ocrprisma
-
-# Con variables de entorno
-docker run -p 5001:5001 -e NODE_ENV=production ocrprisma
 ```
 
 ---

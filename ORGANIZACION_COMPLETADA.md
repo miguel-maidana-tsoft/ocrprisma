@@ -23,12 +23,7 @@ He completado exitosamente la **organización total de la documentación** y la 
 │   ├── 📄 DOCS_ORIGINAL.md         # Docs técnicas originales
 │   └── 📄 DOCUMENTACION_COMPLETA_ORIGINAL.md
 │
-├── 📁 deployment/                  # Guías de despliegue
-│   ├── 📄 README.md
-│   ├── 📄 DEPLOYMENT_RAILWAY.md
-│   └── 📄 GUIA_DEPLOYMENT.md
-│
-└── 📁 tecnical/                    # Documentación técnica avanzada
+└── 📁 technical/                   # Documentación técnica avanzada
     ├── 📄 README.md
     └── 📄 TECNOLOGIAS_IMPLEMENTADAS.md
 ```

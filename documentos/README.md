@@ -12,12 +12,6 @@ Esta carpeta contiene toda la documentación técnica y empresarial del proyecto
   - API documentation
   - Testing y debugging
 
-- **`deployment/`** - Guías de despliegue
-  - Railway deployment
-  - Render deployment
-  - Docker configuration
-  - Production settings
-
 - **`technical/`** - Documentación técnica avanzada
   - Stack tecnológico detallado
   - Integración de librerías
