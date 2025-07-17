@@ -17,13 +17,19 @@ const InvoiceDataDisplay = ({
   onValidate,
   processing = false,
   validationResult = null,
+  showDetails = false
 }) => {
   const [editMode, setEditMode] = useState(false);
   const [editedData, setEditedData] = useState({});
   const [hasChanges, setHasChanges] = useState(false);
 
+  console.log('📋 InvoiceDataDisplay props:', { invoiceData, validationResult, showDetails });
+  console.log('📋 InvoiceData type:', typeof invoiceData, 'value:', invoiceData);
+  console.log('📋 InvoiceData truthy check:', !!invoiceData);
+
   useEffect(() => {
     if (invoiceData) {
+      console.log('📝 Setting edited data from:', invoiceData);
       setEditedData({
         empresa: invoiceData.empresa || "",
         codigo_pago: invoiceData.codigo_pago || "",
@@ -74,6 +80,7 @@ const InvoiceDataDisplay = ({
   };
 
   if (!invoiceData) {
+    console.log('❌ InvoiceDataDisplay: No data to display, invoiceData is:', invoiceData);
     return (
       <div className="data-card text-center animate-fade-in-up">
         <div className="py-12">
@@ -90,6 +97,8 @@ const InvoiceDataDisplay = ({
       </div>
     );
   }
+
+  console.log('✅ InvoiceDataDisplay: Rendering data for:', invoiceData);
 
   const fields = [
     {
@@ -329,21 +338,11 @@ const InvoiceDataDisplay = ({
                 <CheckCircle className="w-5 h-5 text-blue-600" />
                 Resumen de Extracción
               </h4>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div className="grid grid-cols-1 gap-4">
                 <div className="flex items-center justify-between p-3 bg-white rounded-lg border">
                   <span className="text-gray-600 font-medium">Campos detectados:</span>
                   <span className="font-bold text-lg text-blue-600">
                     {fields.filter((f) => f.value && f.value.trim() !== "").length}/{fields.length}
-                  </span>
-                </div>
-                <div className="flex items-center justify-between p-3 bg-white rounded-lg border">
-                  <span className="text-gray-600 font-medium">Estado:</span>
-                  <span
-                    className={`font-bold text-lg ${
-                      validationResult?.valid ? "text-green-600" : "text-red-600"
-                    }`}
-                  >
-                    {validationResult?.valid ? "✅ Válido" : "⚠️ Requiere revisión"}
                   </span>
                 </div>
               </div>

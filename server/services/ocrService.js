@@ -146,8 +146,10 @@ class OCRService {
       const convertResult = await new Promise((resolve, reject) => {
         const args = [
           "-png", // formato PNG
-          "-r",
-          "150", // resolución 150 DPI
+          "-r", "100", // reducir resolución para mayor velocidad
+          "-f", "1", // solo primera página
+          "-l", "1", // máximo 1 página para evitar timeouts
+          "-cropbox", // usar cropbox para mejor área
           pdfPath, // archivo PDF de entrada
           outputPrefix, // prefijo de archivos de salida
         ];
@@ -190,7 +192,7 @@ class OCRService {
         .filter((file) => file.startsWith(baseName) && file.endsWith(".png"))
         .sort(); // ordenar para procesar páginas en orden
 
-      console.log(`📄 Imágenes generadas: ${imageFiles.length}`);
+      console.log(`📄 Imágenes generadas: ${imageFiles.length} (limitado para velocidad)`);
 
       if (imageFiles.length === 0) {
         throw new Error("No se generaron imágenes del PDF");
@@ -200,26 +202,36 @@ class OCRService {
       let totalConfidence = 0;
       let pageCount = 0;
 
-      // Procesar cada página generada
-      for (let i = 0; i < imageFiles.length; i++) {
+      // Procesar solo la primera página para mayor velocidad
+      const maxPages = Math.min(1, imageFiles.length); // Limitar a 1 página
+      
+      for (let i = 0; i < maxPages; i++) {
         const imagePath = path.join(outputDir, imageFiles[i]);
 
         if (await fs.pathExists(imagePath)) {
           console.log(`🔍 Procesando página ${i + 1}: ${imageFiles[i]}`);
           
-          // Procesar la página directamente como imagen (sin recursión)
-          const processedImagePath = await this.preprocessImage(imagePath);
-          const ocrResult = await this.performOCR(processedImagePath, this.tesseractOptions);
-          
-          fullText += `\n--- PÁGINA ${i + 1} ---\n${ocrResult.text}\n`;
-          totalConfidence += ocrResult.confidence;
-          pageCount++;
+          try {
+            // Usar configuración rápida para PDF - sin preprocesamiento pesado
+            const ocrResult = await this.performOCR(imagePath, {
+              ...this.tesseractOptions,
+              tessedit_pageseg_mode: Tesseract.PSM.AUTO,
+              // Configuración optimizada para velocidad
+              classify_enable_learning: 0,
+              classify_enable_adaptive_matcher: 0,
+              textord_min_linesize: 2.5,
+            });
+            
+            fullText += `\n--- PÁGINA ${i + 1} ---\n${ocrResult.text}\n`;
+            totalConfidence += ocrResult.confidence;
+            pageCount++;
 
-          // Limpiar imágenes temporales
-          if (processedImagePath !== imagePath) {
-            await fs.remove(processedImagePath);
+            // Limpiar imagen inmediatamente
+            await fs.remove(imagePath);
+          } catch (error) {
+            console.error(`❌ Error procesando página ${i + 1}:`, error);
+            await fs.remove(imagePath); // limpiar en caso de error
           }
-          await fs.remove(imagePath);
         }
       }
 
@@ -232,7 +244,67 @@ class OCRService {
       };
     } catch (error) {
       console.error("❌ Error procesando PDF:", error);
+      
+      // En caso de error, intentar extracción básica de texto si es posible
+      try {
+        console.log("🔄 Intentando extracción de texto básica...");
+        const basicText = await this.extractBasicTextFromPDF(pdfPath);
+        if (basicText && basicText.length > 0) {
+          return {
+            text: basicText,
+            ocrConfidence: 70 // confianza moderada para texto extraído
+          };
+        }
+      } catch (basicError) {
+        console.log("❌ Extracción básica también falló:", basicError.message);
+      }
+      
       throw new Error(`Error procesando PDF: ${error.message}`);
+    }
+  }
+
+  /**
+   * Método de fallback para extraer texto básico de PDF
+   */
+  async extractBasicTextFromPDF(pdfPath) {
+    try {
+      console.log("📋 Intentando extracción básica de texto de PDF...");
+      
+      // Intentar usar pdf-poppler para extraer texto directamente
+      const popplerPath = "C:\\poppler\\poppler-24.08.0\\Library\\bin\\pdftotext.exe";
+      const { spawn } = require("child_process");
+      
+      return new Promise((resolve, reject) => {
+        const args = ["-layout", pdfPath, "-"]; // -layout preserva formato, - para stdout
+        
+        const process = spawn(popplerPath, args, { timeout: 10000 });
+        let stdout = "";
+        let stderr = "";
+
+        process.stdout.on("data", (data) => {
+          stdout += data.toString();
+        });
+
+        process.stderr.on("data", (data) => {
+          stderr += data.toString();
+        });
+
+        process.on("close", (code) => {
+          if (code === 0 && stdout.length > 0) {
+            console.log("✅ Texto extraído directamente del PDF");
+            resolve(stdout);
+          } else {
+            reject(new Error(`pdftotext falló con código ${code}: ${stderr}`));
+          }
+        });
+
+        process.on("error", (error) => {
+          reject(error);
+        });
+      });
+    } catch (error) {
+      console.error("❌ Error en extracción básica:", error);
+      return "";
     }
   }
 
@@ -531,7 +603,7 @@ class OCRService {
   evaluateCompanyConfidence(company) {
     const companies = [
       { name: "AYSA", patterns: [/AYSA/gi, /Agua y Saneamientos/gi], score: 95 },
-      { name: "EDESUR", patterns: [/EDESUR/gi, /Empresa Distribuidora Sur/gi], score: 95 },
+      { name: "EDESUR", patterns: [/EDESUR/gi, /Empresa Distribuidora Sur/gi, /Distribuidora Sur/gi], score: 95 },
       { name: "EDENOR", patterns: [/EDENOR/gi, /Empresa Distribuidora Norte/gi], score: 95 },
       { name: "MOVISTAR", patterns: [/MOVISTAR/gi, /TELEFONICA/gi], score: 90 },
       { name: "CLARO", patterns: [/CLARO/gi, /AMX/gi], score: 90 },
@@ -541,7 +613,13 @@ class OCRService {
     ];
 
     const foundCompany = companies.find(comp => comp.name === company);
-    return foundCompany ? foundCompany.score : 60; // 60% para empresas no reconocidas
+    if (foundCompany) {
+      console.log(`✅ Confianza de empresa ${company}: ${foundCompany.score}%`);
+      return foundCompany.score;
+    }
+    
+    console.log(`⚠️ Empresa no reconocida: ${company}, asignando confianza base 60%`);
+    return 60; // 60% para empresas no reconocidas
   }
 
   /**
@@ -655,9 +733,22 @@ class OCRService {
    * Extrae nombre de empresa usando patrones conocidos
    */
   extractCompany(text) {
+    console.log("🔍 Analizando texto para detectar empresa...");
+    console.log("📄 Texto para análisis (primeros 500 caracteres):", text.substring(0, 500));
+    
     const companies = [
       { name: "AYSA", patterns: [/AYSA/i, /Agua y Saneamientos/i] },
-      { name: "EDESUR", patterns: [/EDESUR/i, /Empresa Distribuidora Sur/i] },
+      { 
+        name: "EDESUR", 
+        patterns: [
+          /EDESUR/i, 
+          /Empresa\s*Distribuidora\s*Sur/i,
+          /E\s*D\s*E\s*S\s*U\s*R/i, // Para OCR que separa letras
+          /Distribuidora\s*Sur/i,
+          /EDESUR\s*S\.?A\.?/i,
+          /Liquidación\s*de\s*Servicios\s*Públicos.*EDESUR/is // Patrón específico para facturas EDESUR
+        ] 
+      },
       { name: "EDENOR", patterns: [/EDENOR/i, /Empresa Distribuidora Norte/i] },
       { name: "MOVISTAR", patterns: [/MOVISTAR/i, /TELEFONICA/i] },
       { name: "CLARO", patterns: [/CLARO/i, /AMX/i] },
@@ -671,12 +762,25 @@ class OCRService {
     for (const company of companies) {
       for (const pattern of company.patterns) {
         if (pattern.test(text)) {
-          console.log(`🏢 Empresa detectada: ${company.name}`);
+          console.log(`🏢 Empresa detectada: ${company.name} (patrón: ${pattern})`);
           return company.name;
         }
       }
     }
 
+    // Si no se detecta ninguna empresa conocida, buscar patrones genéricos
+    console.log("⚠️ No se detectó empresa conocida, buscando patrones genéricos...");
+    
+    // Buscar palabras clave que indiquen el tipo de servicio
+    if (/electricidad|energía|distribuidora|kwh|medidor/i.test(text)) {
+      console.log("🔌 Detectado servicio de electricidad, podría ser EDESUR");
+      // Si hay indicios de electricidad y no se detectó otra empresa, asumir EDESUR
+      if (!/EDENOR|EDELAP/i.test(text)) {
+        return "EDESUR";
+      }
+    }
+
+    console.log("❌ No se pudo detectar la empresa");
     return "";
   }
 
@@ -684,21 +788,32 @@ class OCRService {
    * Extrae código de pago/cliente
    */
   extractPaymentCode(text) {
+    console.log("🔍 Buscando código de pago...");
+    
     const patterns = [
-      /(?:código|codigo|cód|cod|cliente|nro\.?\s*cliente|número\s*cliente)[:\s]*([0-9]{6,20})/gi,
-      /(?:servicio|cuenta|ref|referencia)[:\s]*([0-9]{6,20})/gi,
-      /\b([0-9]{8,20})\b/g, // Números largos genéricos
+      // Patrón específico para PERSONAL - Referente de pago
+      /(?:referente\s*de\s*pago)[:\s]*([0-9]{6,20})/gi,
+      /(?:referente)[:\s]*([0-9]{6,20})/gi,
+      // Patrón específico para EDESUR - Cliente
+      /(?:cliente)[:\s]*([0-9]{6,20})/gi,
+      /(?:nro\.?\s*cliente|número\s*cliente)[:\s]*([0-9]{6,20})/gi,
+      /(?:n°\s*cliente)[:\s]*([0-9]{6,20})/gi,
+      // Otros patrones existentes
+      /(?:código|codigo|cód|cod|servicio|cuenta|ref|referencia)[:\s]*([0-9]{6,20})/gi,
+      // Patrón para números largos en EDESUR (suelen estar cerca del inicio)
+      /\b([0-9]{8,20})\b/g, // Números largos genéricos (último recurso)
     ];
 
     for (const pattern of patterns) {
       const matches = [...text.matchAll(pattern)];
       if (matches.length > 0) {
         const code = matches[0][1] || matches[0][0];
-        console.log(`🔢 Código encontrado: ${code}`);
+        console.log(`🔢 Código encontrado: ${code} (patrón: ${pattern})`);
         return code;
       }
     }
 
+    console.log("❌ No se encontró código de pago");
     return "";
   }
 
@@ -706,24 +821,224 @@ class OCRService {
    * Extrae monto a pagar
    */
   extractAmount(text) {
+    console.log("🔍 Buscando monto a pagar...");
+    
+    // Primero detectar la empresa para aplicar el formato correcto
+    const detectedCompany = this.extractCompany(text);
+    console.log(`🏢 Empresa detectada para formato de monto: ${detectedCompany}`);
+    
     const patterns = [
-      /(?:total|importe|monto|pagar|pesos?)[:\s]*\$?\s*([0-9]{1,3}(?:[.,][0-9]{3})*[.,][0-9]{2})/gi,
-      /\$\s*([0-9]{1,3}(?:[.,][0-9]{3})*[.,][0-9]{2})/g,
-      /([0-9]{1,3}(?:[.,][0-9]{3})*[.,][0-9]{2})\s*(?:pesos?|\$)/gi,
+      // Patrón específico para PERSONAL y facturas argentinas - TOTAL A PAGAR
+      /(?:total\s*a\s*pagar)[:\s]*\$?\s*([0-9]{1,3}(?:[.,][0-9]{3})*[.,][0-9]{2,5})\b/gi,
+      // Patrón específico para EDESUR - TOTAL con formato específico
+      /(?:total)[:\s]*\$?\s*([0-9]{1,3}(?:[.,][0-9]{3})*[.,][0-9]{2,5})\b/gi,
+      /(?:importe|monto|pagar|pesos?)[:\s]*\$?\s*([0-9]{1,3}(?:[.,][0-9]{3})*[.,][0-9]{2,5})\b/gi,
+      // Buscar $ seguido de número
+      /\$\s*([0-9]{1,3}(?:[.,][0-9]{3})*[.,][0-9]{2,5})\b/g,
+      // Número seguido de $ o pesos
+      /\b([0-9]{1,3}(?:[.,][0-9]{3})*[.,][0-9]{2,5})\s*(?:pesos?|\$)/gi,
+      // Patrón adicional para números simples con solo coma decimal (formato argentino)
+      /(?:total\s*a\s*pagar|total|importe|monto|pagar)[:\s]*\$?\s*([0-9]{1,6},[0-9]{2})\b/gi,
+      // Patrón más flexible para capturar números problemáticos del OCR
+      /\b([0-9]{1,3}(?:[.,][0-9]{3})*[.,][0-9]{2,5})\b/g,
     ];
+
+    const foundAmounts = [];
 
     for (const pattern of patterns) {
       const matches = [...text.matchAll(pattern)];
-      if (matches.length > 0) {
-        let amount = matches[0][1];
-        // Normalizar formato de número (usar punto como decimal)
-        amount = amount.replace(",", ".");
-        console.log(`💰 Monto encontrado: ${amount}`);
-        return amount;
+      for (const match of matches) {
+        let amount = match[1];
+        
+        // Limpiar y normalizar el formato según la empresa
+        const normalizedAmount = this.normalizeAmountByCompany(amount, detectedCompany);
+        
+        // Validar que el monto sea razonable y tenga formato correcto
+        if (this.isValidAmount(normalizedAmount)) {
+          foundAmounts.push({
+            value: normalizedAmount,
+            originalValue: amount,
+            pattern: pattern.toString(),
+            confidence: this.calculateAmountConfidence(normalizedAmount, match[0]),
+            fullMatch: match[0],
+            company: detectedCompany
+          });
+        }
       }
     }
 
+    // Ordenar por confianza y tomar el mejor
+    if (foundAmounts.length > 0) {
+      foundAmounts.sort((a, b) => b.confidence - a.confidence);
+      const bestAmount = foundAmounts[0];
+      
+      if (bestAmount.originalValue !== bestAmount.value) {
+        console.log(`💰 Monto encontrado: ${bestAmount.value} (original OCR: ${bestAmount.originalValue}, empresa: ${bestAmount.company}, confianza: ${bestAmount.confidence}%, contexto: "${bestAmount.fullMatch}")`);
+      } else {
+        console.log(`💰 Monto encontrado: ${bestAmount.value} (empresa: ${bestAmount.company}, confianza: ${bestAmount.confidence}%, contexto: "${bestAmount.fullMatch}")`);
+      }
+      
+      // Log de todos los montos encontrados para debugging
+      if (foundAmounts.length > 1) {
+        console.log("🔍 Otros montos encontrados:", foundAmounts.slice(1).map(a => `${a.value} (${a.confidence}%)`));
+      }
+      
+      return bestAmount.value;
+    }
+
+    console.log("❌ No se encontró monto válido");
     return "";
+  }
+
+  /**
+   * Normaliza el formato del monto según la empresa detectada
+   */
+  normalizeAmountByCompany(amount, company) {
+    if (!amount) return "";
+    
+    console.log(`🔧 Normalizando monto: "${amount}" para empresa: ${company}`);
+    
+    // Definir formatos por empresa
+    const companyFormats = {
+      'EDESUR': 'US', // Formato estadounidense: 29,802.92 (coma = miles, punto = decimal)
+      'EDENOR': 'US', // Formato estadounidense
+      'PERSONAL': 'AR', // Formato argentino: 29.802,92 (punto = miles, coma = decimal)
+      'MOVISTAR': 'AR', // Formato argentino
+      'CLARO': 'AR', // Formato argentino
+      'AYSA': 'AR', // Formato argentino
+      'METROGAS': 'AR', // Formato argentino
+      'NATURGY': 'AR', // Formato argentino
+    };
+    
+    const format = companyFormats[company] || 'AR'; // Default argentino
+    console.log(`💱 Aplicando formato ${format} para empresa ${company}`);
+    
+    if (format === 'US') {
+      // Formato estadounidense: 29,802.92
+      // Coma = separador de miles, punto = decimal
+      if (amount.includes(',') && amount.includes('.')) {
+        // Verificar si es formato US válido (ej: 29,802.92)
+        const parts = amount.split('.');
+        if (parts.length === 2 && parts[1].length <= 2) {
+          // Es formato US: eliminar comas (miles) y mantener punto (decimal)
+          amount = amount.replace(/,/g, '');
+          console.log(`🇺🇸 Formato US detectado: ${amount}`);
+        } else {
+          // Podría ser formato AR mal interpretado
+          amount = amount.replace(/\./g, '').replace(',', '.');
+          console.log(`🇦🇷 Reinterpretado como formato AR: ${amount}`);
+        }
+      } else if (amount.includes(',') && !amount.includes('.')) {
+        // Solo coma, podría ser separador de miles: 29,802
+        // O decimal argentino: 29,80
+        const commaIndex = amount.lastIndexOf(',');
+        const afterComma = amount.substring(commaIndex + 1);
+        
+        if (afterComma.length === 2) {
+          // Probablemente decimal: 29,80 -> 29.80
+          amount = amount.replace(',', '.');
+          console.log(`💰 Interpretado como decimal: ${amount}`);
+        } else {
+          // Probablemente separador de miles: 29,802 -> 29802
+          amount = amount.replace(/,/g, '');
+          console.log(`🔢 Interpretado como miles: ${amount}`);
+        }
+      }
+    } else {
+      // Formato argentino: 29.802,92
+      // Punto = separador de miles, coma = decimal
+      if (amount.includes(',') && amount.includes('.')) {
+        // Formato AR: 26.070,01 -> 26070.01
+        amount = amount.replace(/\./g, '').replace(',', '.');
+        console.log(`🇦🇷 Formato AR detectado: ${amount}`);
+      } else if (amount.includes(',') && !amount.includes('.')) {
+        // Solo coma: 26070,01 -> 26070.01
+        amount = amount.replace(',', '.');
+        console.log(`🇦🇷 Decimal AR: ${amount}`);
+      }
+    }
+    
+    // Limpiar y corregir decimales problemáticos del OCR
+    const parts = amount.split('.');
+    if (parts.length === 2) {
+      let decimals = parts[1];
+      
+      // Si tiene más de 2 decimales, intentar corregir errores comunes del OCR
+      if (decimals.length > 2) {
+        if (decimals.length >= 2) {
+          const firstTwoDecimals = decimals.substring(0, 2);
+          const remainingDecimals = decimals.substring(2);
+          
+          // Si los dígitos restantes son obviamente errores de OCR
+          if (remainingDecimals.match(/^0+$/)) {
+            // Todo ceros -> usar solo los primeros 2
+            amount = parts[0] + '.' + firstTwoDecimals;
+          } else if (remainingDecimals.match(/^[2-9]+$/)) {
+            // Dígitos repetitivos como 292, 333, etc. -> probablemente error
+            amount = parts[0] + '.' + firstTwoDecimals;
+          } else if (decimals.length > 3) {
+            // Más de 3 decimales -> claramente error de OCR
+            amount = parts[0] + '.' + firstTwoDecimals;
+          } else {
+            // 3 decimales -> usar solo los primeros 2
+            amount = parts[0] + '.' + firstTwoDecimals;
+          }
+        }
+      }
+    }
+    
+    console.log(`✅ Monto normalizado: "${amount}"`);
+    return amount;
+  }
+
+  /**
+   * Valida si un monto tiene formato correcto
+   */
+  isValidAmount(amount) {
+    if (!amount || amount.trim() === "") return false;
+    
+    // Verificar formato numérico válido
+    const numericAmount = parseFloat(amount);
+    if (isNaN(numericAmount)) return false;
+    
+    // Verificar rango razonable (entre $0.01 y $999,999.99)
+    if (numericAmount <= 0 || numericAmount >= 1000000) return false;
+    
+    return true;
+  }
+
+  /**
+   * Calcula confianza específica para un monto encontrado
+   */
+  calculateAmountConfidence(amount, fullMatch) {
+    let confidence = 60; // Base
+    
+    // Bonus por contexto (palabras clave)
+    if (/total|pagar|importe|monto/i.test(fullMatch)) {
+      confidence += 20;
+    }
+    
+    // Bonus por símbolo de peso
+    if (fullMatch.includes('$')) {
+      confidence += 15;
+    }
+    
+    // Bonus por formato correcto (exactamente 2 decimales)
+    const parts = amount.split('.');
+    if (parts.length === 2 && parts[1].length === 2) {
+      confidence += 15;
+    } else if (parts.length === 1) {
+      // Número entero también es válido
+      confidence += 10;
+    }
+    
+    // Penalización por números muy grandes o muy pequeños
+    const numericAmount = parseFloat(amount);
+    if (numericAmount < 1 || numericAmount > 100000) {
+      confidence -= 10;
+    }
+    
+    return Math.min(100, confidence);
   }
 
   /**
@@ -731,7 +1046,10 @@ class OCRService {
    */
   extractDueDate(text) {
     const patterns = [
-      /(?:vence|vencimiento|hasta|limite)[:\s]*([0-9]{1,2})[\/\-]([0-9]{1,2})[\/\-]([0-9]{2,4})/gi,
+      // Patrón específico para PERSONAL y facturas argentinas - VENCIMIENTO
+      /(?:vencimiento)[:\s]*([0-9]{1,2})[\/\-]([0-9]{1,2})[\/\-]([0-9]{2,4})/gi,
+      /(?:vence|hasta|limite)[:\s]*([0-9]{1,2})[\/\-]([0-9]{1,2})[\/\-]([0-9]{2,4})/gi,
+      // Patrón general para fechas
       /([0-9]{1,2})[\/\-]([0-9]{1,2})[\/\-]([0-9]{2,4})/g,
     ];
 
@@ -752,7 +1070,7 @@ class OCRService {
 
         if (diffDays > -90 && diffDays < 365) {
           // Entre 90 días atrás y 1 año adelante
-          console.log(`📅 Fecha de vencimiento encontrada: ${isoDate}`);
+          console.log(`📅 Fecha de vencimiento encontrada: ${isoDate} (patrón: ${pattern})`);
           return isoDate;
         }
       }

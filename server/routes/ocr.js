@@ -14,6 +14,10 @@ router.post("/process", async (req, res) => {
   const startTime = Date.now();
   let filePath = null;
 
+  // Aumentar timeout para procesamiento de PDF
+  req.setTimeout(90000); // 90 segundos
+  res.setTimeout(90000); // 90 segundos
+
   try {
     const { fileId, extractFields = true } = req.body;
 
@@ -181,6 +185,8 @@ router.post("/validate", async (req, res) => {
     }
 
     const isValid = errors.length === 0;
+
+    console.log('🔍 Validation result:', { isValid, errors, warnings, data: req.body });
 
     res.json({
       valid: isValid,

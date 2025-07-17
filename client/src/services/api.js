@@ -143,6 +143,7 @@ export const invoiceService = {
 
       return {
         success: true,
+        data: ocrResult.data, // Los datos extraídos del OCR
         fileId,
         uploadResult,
         ocrResult,
@@ -187,6 +188,22 @@ export const invoiceService = {
     } catch (error) {
       console.error("Error preparando datos de pago:", error);
       throw error;
+    }
+  },
+
+  /**
+   * Validar datos de factura extraídos
+   */
+  validateInvoiceData: async (invoiceData) => {
+    try {
+      return await ocrService.validateInvoiceData(invoiceData);
+    } catch (error) {
+      console.error("Error validando datos de factura:", error);
+      return {
+        valid: false,
+        errors: [{ field: 'general', message: 'Error en validación' }],
+        warnings: []
+      };
     }
   },
 };
