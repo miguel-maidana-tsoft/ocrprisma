@@ -1,33 +1,49 @@
-# 📚 DOCUMENTACIÓN UNIFICADA - OCR PRISMA
+# 📚 DOCUMENTACIÓN - OCR PRISMA
 
-## 📁 Estructura de Documentación
+## 📁 Índice de Documentación
 
-Esta carpeta contiene toda la documentación técnica y empresarial del proyecto OCR PRISMA, organizada de manera profesional para la licitación.
+Esta carpeta contiene toda la documentación técnica y empresarial del proyecto OCR PRISMA, organizada de manera profesional.
 
-### 📂 Carpetas
+### 📂 Estructura de Carpetas
 
-- **`desarrollo/`** - Documentación técnica y de desarrollo
-  - Arquitectura del sistema
-  - Guías de instalación y configuración
-  - API documentation
-  - Testing y debugging
+#### `/desarrollo/` - Documentación de Desarrollo
+- **`GUIA_INSTALACION.md`** - Guía completa de instalación y configuración
+- **`DOCS_ORIGINAL.md`** - Documentación técnica original
+- **`DOCUMENTACION_COMPLETA_ORIGINAL.md`** - Documentación histórica completa
 
-- **`technical/`** - Documentación técnica avanzada
-  - Stack tecnológico detallado
-  - Integración de librerías
-  - Performance optimizations
-  - Security considerations
+#### `/technical/` - Documentación Técnica Especializada  
+- **`TECNOLOGIAS_IMPLEMENTADAS.md`** - Stack tecnológico detallado y implementación
 
-### 📋 Documentos Principales
+#### `/deployment/` - Documentación de Deployment
+- **`DEPLOYMENT.md`** - Guía básica de deployment
+- **`GUIA_DEPLOYMENT.md`** - Guía completa de deployment
+- ⚠️ **Solo para referencia futura** - El proyecto actual es para desarrollo local
 
-1. **`DOCUMENTACION_MASTER.md`** - Documentación maestra unificada
-2. **`ARQUITECTURA_TECNICA.md`** - Arquitectura y stack tecnológico
-3. **`GUIA_INSTALACION.md`** - Guía completa de instalación
+### 📋 Documentos Principales en esta Carpeta
 
-## 🎯 Para la Licitación PRISMA
+1. **`DOCUMENTACION_MASTER.md`** - 📖 **Documentación maestra unificada** (PRINCIPAL)
+2. **`ARQUITECTURA_TECNICA.md`** - 🏗️ Arquitectura y diseño del sistema
+3. **`HISTORIAL_ORGANIZACION.md`** - 📜 Historial de organización del proyecto
 
-La documentación está diseñada específicamente para demostrar:
-- ✅ Expertise técnico completo
+## 🎯 Acceso Rápido por Propósito
+
+### Para Desarrolladores 👨‍💻
+- Ver: `/desarrollo/GUIA_INSTALACION.md`
+- Consultar: `DOCUMENTACION_MASTER.md`
+- Stack técnico: `/technical/TECNOLOGIAS_IMPLEMENTADAS.md`
+
+### Para Licitación PRISMA 🏆
+- Ver carpeta: `../funcionalidad/`
+- Documento clave: `../funcionalidad/PRESENTACION_PRISMA.md`
+
+### Para Deployment/Producción 🚀
+- Ver: `/deployment/` (solo para referencia futura)
+
+## 📖 Cómo Navegar
+
+1. **Empezar por**: `DOCUMENTACION_MASTER.md` (visión general completa)
+2. **Para instalar**: `/desarrollo/GUIA_INSTALACION.md`
+3. **Para presentar**: `../funcionalidad/PRESENTACION_PRISMA.md`
 - ✅ Solución robusta y escalable
 - ✅ Tecnologías de vanguardia
 - ✅ Implementación profesional
