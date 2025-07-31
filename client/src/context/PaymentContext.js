@@ -1,11 +1,11 @@
-import React, { createContext, useContext, useState, useCallback } from 'react';
+import React, { createContext, useContext, useState, useCallback } from "react";
 
 const PaymentContext = createContext();
 
 export const usePayment = () => {
   const context = useContext(PaymentContext);
   if (!context) {
-    throw new Error('usePayment must be used within a PaymentProvider');
+    throw new Error("usePayment must be used within a PaymentProvider");
   }
   return context;
 };
@@ -13,53 +13,53 @@ export const usePayment = () => {
 export const PaymentProvider = ({ children }) => {
   const [currentService, setCurrentService] = useState(null);
   const [paymentFlow, setPaymentFlow] = useState({
-    step: 'service', // service -> ocr -> confirmation -> completed
+    step: "service", // service -> ocr -> confirmation -> completed
     serviceData: null,
     ocrData: null,
-    paymentData: null
+    paymentData: null,
   });
 
   const startPaymentFlow = useCallback((service) => {
     setCurrentService(service);
     setPaymentFlow({
-      step: 'service',
+      step: "service",
       serviceData: service,
       ocrData: null,
-      paymentData: null
+      paymentData: null,
     });
   }, []);
 
   const updatePaymentStep = useCallback((step, data = null) => {
-    setPaymentFlow(prev => ({
+    setPaymentFlow((prev) => ({
       ...prev,
       step,
-      ...(data && { [`${step}Data`]: data })
+      ...(data && { [`${step}Data`]: data }),
     }));
   }, []);
 
   const completeOCR = useCallback((ocrResult) => {
-    setPaymentFlow(prev => ({
+    setPaymentFlow((prev) => ({
       ...prev,
-      step: 'confirmation',
-      ocrData: ocrResult
+      step: "confirmation",
+      ocrData: ocrResult,
     }));
   }, []);
 
   const confirmPayment = useCallback((paymentDetails) => {
-    setPaymentFlow(prev => ({
+    setPaymentFlow((prev) => ({
       ...prev,
-      step: 'completed',
-      paymentData: paymentDetails
+      step: "completed",
+      paymentData: paymentDetails,
     }));
   }, []);
 
   const resetPaymentFlow = useCallback(() => {
     setCurrentService(null);
     setPaymentFlow({
-      step: 'service',
+      step: "service",
       serviceData: null,
       ocrData: null,
-      paymentData: null
+      paymentData: null,
     });
   }, []);
 
@@ -70,13 +70,11 @@ export const PaymentProvider = ({ children }) => {
     updatePaymentStep,
     completeOCR,
     confirmPayment,
-    resetPaymentFlow
+    resetPaymentFlow,
   };
 
   return (
-    <PaymentContext.Provider value={value}>
-      {children}
-    </PaymentContext.Provider>
+    <PaymentContext.Provider value={value}>{children}</PaymentContext.Provider>
   );
 };
 

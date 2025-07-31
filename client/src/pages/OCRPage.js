@@ -1,5 +1,5 @@
 import React, { useState, useCallback, useEffect } from "react";
-import { useParams, useLocation, useNavigate } from 'react-router-dom';
+import { useParams, useLocation, useNavigate } from "react-router-dom";
 import { Toaster, toast } from "react-hot-toast";
 import {
   Scan,
@@ -43,11 +43,11 @@ const OCRPage = () => {
 
   // Debug: Log state changes
   useEffect(() => {
-    console.log('📋 InvoiceData changed:', invoiceData);
+    console.log("📋 InvoiceData changed:", invoiceData);
   }, [invoiceData]);
 
   useEffect(() => {
-    console.log('✅ ValidationResult changed:', validationResult);
+    console.log("✅ ValidationResult changed:", validationResult);
   }, [validationResult]);
 
   // Estados de UI
@@ -88,10 +88,10 @@ const OCRPage = () => {
         if (currentProgress >= 100) {
           currentProgress = 100;
           clearInterval(interval);
-          setProgress(prev => ({ ...prev, [stepName]: 100 }));
+          setProgress((prev) => ({ ...prev, [stepName]: 100 }));
           resolve();
         } else {
-          setProgress(prev => ({ ...prev, [stepName]: currentProgress }));
+          setProgress((prev) => ({ ...prev, [stepName]: currentProgress }));
         }
       }, duration / 20);
     });
@@ -108,69 +108,57 @@ const OCRPage = () => {
 
     try {
       // Paso 1: Subir archivo
-      console.log('🚀 Starting upload step');
+      console.log("🚀 Starting upload step");
       await simulateProgress("upload", 1500);
-      
+
       // Paso 2: Procesamiento OCR
-      console.log('🔍 Starting OCR step');
+      console.log("🔍 Starting OCR step");
       await simulateProgress("ocr", 3000);
-      
+
       // Paso 3: Extracción de datos
-      console.log('⚡ Starting extraction step');
-      await simulateProgress("extraction", 1500);      // Llamada real al API
-      const result = await invoiceService.processInvoice(selectedFile);
+      console.log("⚡ Starting extraction step");
+      await simulateProgress("extraction", 1500); // Llamada real al API
       
-      console.log('🔍 API Response:', result);
-      console.log('📊 OCR Result:', result.ocrResult);
-      
-      // Extraer datos del OCR real
+      const result = await ocrService.processImage(selectedFile);
+
+      console.log("🔍 API Response:", result);
+      console.log("📊 OCR Result:", result.data);
+
+      // Extraer datos del OCR
       let invoiceDataToUse = null;
-      if (result.ocrResult?.invoiceData) {
-        console.log('📊 Datos extraídos:', result.ocrResult.invoiceData);
-        const ocrData = result.ocrResult.invoiceData;
-        
+      if (result.data) {
+        console.log("📊 Datos extraídos:", result.data);
         invoiceDataToUse = {
-          // Datos principales extraídos por OCR
-          empresa: ocrData.empresa,
-          codigo_pago: ocrData.codigo_pago,
-          monto: ocrData.monto,
-          vencimiento: ocrData.vencimiento,
-          
-          // Datos adicionales para el contexto de pago
-          customerNumber: ocrData.codigo_pago,
-          dueDate: ocrData.vencimiento,
-          period: 'Período detectado automáticamente',
-          barcode: 'Detectado por OCR',
-          confidence: ocrData.confidence || 90,
-          
-          // Asegurar que el monto sea numérico para cálculos
-          numericAmount: parseFloat(ocrData.monto.replace(/[^0-9.,]/g, '').replace(',', '.'))
+          ...result.data,
+          numericAmount: parseFloat(
+            (result.data.amount || "0").replace(/[^0-9.,]/g, "").replace(",", ".")
+          ),
         };
-        
-        console.log('📊 Created invoice data:', invoiceDataToUse);
+        console.log("📊 Created invoice data:", invoiceDataToUse);
       } else {
-        console.log('❌ No OCR data received from API');
-        throw new Error('No se pudieron extraer datos de la factura');
+        console.log("❌ No OCR data received from API");
+        throw new Error("No se pudieron extraer datos de la factura");
       }
-      
+
       setInvoiceData(invoiceDataToUse);
-      
+
       // Paso 4: Completado
-      console.log('✅ Setting complete step');
+      console.log("✅ Setting complete step");
       setCurrentStep("complete");
-      
+
       // Validar automáticamente
       if (invoiceDataToUse) {
-        console.log('🔍 About to validate data:', invoiceDataToUse);
-        const validation = await invoiceService.validateInvoiceData(invoiceDataToUse);
-        console.log('✅ Validation Result:', validation);
+        console.log("🔍 About to validate data:", invoiceDataToUse);
+        const validation = await invoiceService.validateInvoiceData(
+          invoiceDataToUse
+        );
+        console.log("✅ Validation Result:", validation);
         setValidationResult(validation);
       } else {
-        console.log('❌ No data received from API');
+        console.log("❌ No data received from API");
       }
 
       toast.success("¡Factura procesada exitosamente!");
-      
     } catch (error) {
       console.error("Error procesando archivo:", error);
       setProcessingError(error.message || "Error procesando el archivo");
@@ -184,8 +172,8 @@ const OCRPage = () => {
   // Proceder al pago
   const handleProceedToPayment = () => {
     if (invoiceData && validationResult?.valid) {
-      console.log('🚀 Proceeding to payment with data:', invoiceData);
-      
+      console.log("🚀 Proceeding to payment with data:", invoiceData);
+
       // Si no hay servicio específico, crear uno basado en los datos del OCR
       let serviceToUse = service;
       if (!serviceToUse && invoiceData.empresa) {
@@ -193,34 +181,46 @@ const OCRPage = () => {
         serviceToUse = {
           id: invoiceData.empresa.toLowerCase(),
           name: invoiceData.empresa,
-          category: 'Detectado automáticamente',
-          icon: '⚡', // Ícono por defecto
-          color: 'bg-blue-500',
+          category: "Detectado automáticamente",
+          icon: "⚡", // Ícono por defecto
+          color: "bg-blue-500",
           description: `Factura de ${invoiceData.empresa}`,
           amount: `$${invoiceData.monto}`,
-          numericAmount: invoiceData.numericAmount || parseFloat((invoiceData.monto || '0').replace(/[^0-9.,]/g, '').replace(',', '.')),
-          status: 'detected'
+          numericAmount:
+            invoiceData.numericAmount ||
+            parseFloat(
+              (invoiceData.monto || "0")
+                .replace(/[^0-9.,]/g, "")
+                .replace(",", ".")
+            ),
+          status: "detected",
         };
-        
+
         // Iniciar el flujo de pago con el servicio detectado
         startPaymentFlow(serviceToUse);
       }
-      
+
       // Asegurar que todos los datos necesarios estén presentes
       const ocrDataForContext = {
         ...invoiceData,
         // Asegurar campos necesarios para el pago
-        amount: invoiceData.numericAmount || parseFloat((invoiceData.monto || '0').replace(/[^0-9.,]/g, '').replace(',', '.')),
+        amount:
+          invoiceData.numericAmount ||
+          parseFloat(
+            (invoiceData.monto || "0")
+              .replace(/[^0-9.,]/g, "")
+              .replace(",", ".")
+          ),
         customerNumber: invoiceData.customerNumber || invoiceData.codigo_pago,
         dueDate: invoiceData.dueDate || invoiceData.vencimiento,
-        period: invoiceData.period || 'Periodo actual',
-        barcode: invoiceData.barcode || 'N/A'
+        period: invoiceData.period || "Periodo actual",
+        barcode: invoiceData.barcode || "N/A",
       };
-      
+
       // Completar el paso OCR en el contexto
       completeOCR(ocrDataForContext);
       // Navegar a confirmación
-      navigate('/payment-confirm');
+      navigate("/payment-confirm");
     }
   };
 
@@ -239,7 +239,7 @@ const OCRPage = () => {
   const handleBackToService = () => {
     const targetServiceId = service?.id || serviceId;
     navigate(`/service/${targetServiceId}`, {
-      state: { service: service }
+      state: { service: service },
     });
   };
 
@@ -247,15 +247,14 @@ const OCRPage = () => {
     <Layout user={user}>
       <div className="min-h-screen bg-gradient-to-br from-blue-50 to-indigo-100">
         <Toaster position="top-right" />
-        
+
         <div className="container mx-auto px-4 py-8">
           <div className="max-w-4xl mx-auto">
-            
             {/* Breadcrumb y Back Button */}
             <div className="mb-6">
               <div className="flex items-center space-x-2 text-sm text-gray-500 mb-4">
-                <button 
-                  onClick={() => navigate('/dashboard')}
+                <button
+                  onClick={() => navigate("/dashboard")}
                   className="hover:text-blue-600 transition-colors"
                 >
                   Dashboard
@@ -263,7 +262,7 @@ const OCRPage = () => {
                 <span>/</span>
                 {service ? (
                   <>
-                    <button 
+                    <button
                       onClick={handleBackToService}
                       className="hover:text-blue-600 transition-colors"
                     >
@@ -273,10 +272,10 @@ const OCRPage = () => {
                   </>
                 ) : null}
                 <span className="text-gray-900 font-medium">
-                  {service ? 'Subir Factura' : 'Pagar con OCR'}
+                  {service ? "Subir Factura" : "Pagar con OCR"}
                 </span>
               </div>
-              
+
               {service && (
                 <button
                   onClick={handleBackToService}
@@ -292,7 +291,9 @@ const OCRPage = () => {
             {service && (
               <div className="bg-white rounded-lg border border-gray-200 p-6 mb-8">
                 <div className="flex items-center space-x-4">
-                  <div className={`w-12 h-12 rounded-lg ${service.color} flex items-center justify-center text-white text-xl`}>
+                  <div
+                    className={`w-12 h-12 rounded-lg ${service.color} flex items-center justify-center text-white text-xl`}
+                  >
                     {service.icon}
                   </div>
                   <div>
@@ -300,7 +301,8 @@ const OCRPage = () => {
                       Subir Factura - {service.name}
                     </h1>
                     <p className="text-gray-600 mt-1">
-                      Sube tu factura y nuestro sistema extraerá automáticamente los datos
+                      Sube tu factura y nuestro sistema extraerá automáticamente
+                      los datos
                     </p>
                   </div>
                 </div>
@@ -315,11 +317,10 @@ const OCRPage = () => {
                     <Scan className="w-6 h-6 text-white" />
                   </div>
                   <div>
-                    <h1 className="text-2xl font-bold">
-                      Pagar con OCR
-                    </h1>
+                    <h1 className="text-2xl font-bold">Pagar con OCR</h1>
                     <p className="text-blue-100 mt-1">
-                      Detectaremos automáticamente la empresa y el monto de tu factura
+                      Detectaremos automáticamente la empresa y el monto de tu
+                      factura
                     </p>
                   </div>
                 </div>
@@ -328,7 +329,6 @@ const OCRPage = () => {
 
             {/* Main Content */}
             <main className="space-y-6">
-              
               {/* Header Principal */}
               <div className="text-center bg-white rounded-xl shadow-sm border border-gray-200 p-6 sm:p-8">
                 <div className="flex items-center justify-center gap-3 mb-4">
@@ -340,21 +340,21 @@ const OCRPage = () => {
                   </h1>
                 </div>
                 <p className="text-gray-600 text-responsive max-w-2xl mx-auto">
-                  Procesamiento inteligente de facturas con tecnología de vanguardia.
-                  Sube tu archivo y obtén los datos extraídos automáticamente.
+                  Procesamiento inteligente de facturas con tecnología de
+                  vanguardia. Sube tu archivo y obtén los datos extraídos
+                  automáticamente.
                 </p>
               </div>
 
               {/* Upload Section */}
               <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6 sm:p-8">
-                
                 {!selectedFile ? (
                   <div>
                     <h2 className="text-xl sm:text-2xl font-bold text-gray-900 mb-4 sm:mb-6 text-center">
                       📄 Selecciona tu Factura
                     </h2>
                     <FileUpload onFileSelect={handleFileSelect} />
-                    
+
                     {/* Empresas soportadas */}
                     {supportedCompanies.length > 0 && (
                       <div className="mt-6 sm:mt-8 p-4 sm:p-6 bg-blue-50 rounded-lg border border-blue-200">
@@ -368,7 +368,9 @@ const OCRPage = () => {
                               key={index}
                               className="flex items-center gap-2 p-2 sm:p-3 bg-white rounded-lg border border-blue-200"
                             >
-                              <span className="text-lg sm:text-xl">{company.icon}</span>
+                              <span className="text-lg sm:text-xl">
+                                {company.icon}
+                              </span>
                               <span className="font-medium text-blue-900 text-xs sm:text-sm">
                                 {company.name}
                               </span>
@@ -380,7 +382,6 @@ const OCRPage = () => {
                   </div>
                 ) : (
                   <div className="space-y-6 sm:space-y-8">
-                    
                     {/* File Preview */}
                     <div>
                       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-4 sm:mb-6">
@@ -426,7 +427,9 @@ const OCRPage = () => {
                         <h3 className="font-bold text-red-900 mb-2 text-responsive">
                           ❌ Error de Procesamiento
                         </h3>
-                        <p className="text-red-800 text-responsive mb-4">{processingError}</p>
+                        <p className="text-red-800 text-responsive mb-4">
+                          {processingError}
+                        </p>
                         <button
                           onClick={handleProcessFile}
                           className="bg-red-600 hover:bg-red-700 text-white font-medium py-2 px-4 rounded-lg transition-colors text-responsive"
@@ -473,7 +476,7 @@ const OCRPage = () => {
                             Continuar al Pago
                             <ArrowRight className="w-5 h-5" />
                           </button>
-                          
+
                           <button
                             onClick={handleReset}
                             className="px-6 sm:px-8 py-3 sm:py-4 border border-gray-300 text-gray-700 rounded-xl hover:bg-gray-50 transition-colors text-responsive"
@@ -483,13 +486,14 @@ const OCRPage = () => {
                         </div>
 
                         {/* Validation Errors */}
-                        {!validationResult?.valid && validationResult?.errors && (
-                          <div className="p-3 sm:p-4 bg-yellow-50 border border-yellow-200 rounded-lg">
-                            <p className="text-xs sm:text-sm text-yellow-800 text-center font-medium">
-                              Corrige los errores antes de continuar al pago
-                            </p>
-                          </div>
-                        )}
+                        {!validationResult?.valid &&
+                          validationResult?.errors && (
+                            <div className="p-3 sm:p-4 bg-yellow-50 border border-yellow-200 rounded-lg">
+                              <p className="text-xs sm:text-sm text-yellow-800 text-center font-medium">
+                                Corrige los errores antes de continuar al pago
+                              </p>
+                            </div>
+                          )}
                       </div>
                     )}
 
@@ -503,19 +507,27 @@ const OCRPage = () => {
                           </h4>
                           <div className="space-y-2 sm:space-y-3">
                             <div className="flex justify-between items-center py-2 border-b border-white border-opacity-50">
-                              <span className="text-gray-600 font-medium text-responsive">Empresa:</span>
+                              <span className="text-gray-600 font-medium text-responsive">
+                                Empresa:
+                              </span>
                               <span className="font-bold text-gray-900 text-responsive">
-                                {invoiceData.empresa || service?.name || "No detectado"}
+                                {invoiceData.empresa ||
+                                  service?.name ||
+                                  "No detectado"}
                               </span>
                             </div>
                             <div className="flex justify-between items-center py-2 border-b border-white border-opacity-50">
-                              <span className="text-gray-600 font-medium text-responsive">Monto:</span>
+                              <span className="text-gray-600 font-medium text-responsive">
+                                Monto:
+                              </span>
                               <span className="font-bold text-xl sm:text-2xl text-green-600">
                                 ${invoiceData.monto || "0.00"}
                               </span>
                             </div>
                             <div className="flex justify-between items-center py-2">
-                              <span className="text-gray-600 font-medium text-responsive">Vencimiento:</span>
+                              <span className="text-gray-600 font-medium text-responsive">
+                                Vencimiento:
+                              </span>
                               <span className="font-bold text-gray-900 text-responsive">
                                 {invoiceData.vencimiento || "No detectado"}
                               </span>
@@ -540,12 +552,14 @@ const OCRPage = () => {
                     </span>
                   </div>
                   <p className="text-gray-600 text-xs sm:text-sm max-w-md mx-auto text-responsive">
-                    Tecnología avanzada de reconocimiento óptico de caracteres para 
-                    el procesamiento automático de facturas de servicios.
+                    Tecnología avanzada de reconocimiento óptico de caracteres
+                    para el procesamiento automático de facturas de servicios.
                   </p>
                   <div className="flex items-center justify-center gap-2 text-xs text-gray-400">
                     <span>Powered by</span>
-                    <span className="font-semibold text-gradient-prisma">PRISMA MEDIOS DE PAGO</span>
+                    <span className="font-semibold text-gradient-prisma">
+                      PRISMA MEDIOS DE PAGO
+                    </span>
                   </div>
                 </div>
               </footer>

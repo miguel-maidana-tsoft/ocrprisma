@@ -7,14 +7,17 @@ Esta carpeta contiene toda la documentación técnica y empresarial del proyecto
 ### 📂 Estructura de Carpetas
 
 #### `/desarrollo/` - Documentación de Desarrollo
+
 - **`GUIA_INSTALACION.md`** - Guía completa de instalación y configuración
 - **`DOCS_ORIGINAL.md`** - Documentación técnica original
 - **`DOCUMENTACION_COMPLETA_ORIGINAL.md`** - Documentación histórica completa
 
-#### `/technical/` - Documentación Técnica Especializada  
+#### `/technical/` - Documentación Técnica Especializada
+
 - **`TECNOLOGIAS_IMPLEMENTADAS.md`** - Stack tecnológico detallado y implementación
 
 #### `/deployment/` - Documentación de Deployment
+
 - **`DEPLOYMENT.md`** - Guía básica de deployment
 - **`GUIA_DEPLOYMENT.md`** - Guía completa de deployment
 - ⚠️ **Solo para referencia futura** - El proyecto actual es para desarrollo local
@@ -28,15 +31,18 @@ Esta carpeta contiene toda la documentación técnica y empresarial del proyecto
 ## 🎯 Acceso Rápido por Propósito
 
 ### Para Desarrolladores 👨‍💻
+
 - Ver: `/desarrollo/GUIA_INSTALACION.md`
 - Consultar: `DOCUMENTACION_MASTER.md`
 - Stack técnico: `/technical/TECNOLOGIAS_IMPLEMENTADAS.md`
 
 ### Para Licitación PRISMA 🏆
+
 - Ver carpeta: `../funcionalidad/`
 - Documento clave: `../funcionalidad/PRESENTACION_PRISMA.md`
 
 ### Para Deployment/Producción 🚀
+
 - Ver: `/deployment/` (solo para referencia futura)
 
 ## 📖 Cómo Navegar
@@ -44,6 +50,7 @@ Esta carpeta contiene toda la documentación técnica y empresarial del proyecto
 1. **Empezar por**: `DOCUMENTACION_MASTER.md` (visión general completa)
 2. **Para instalar**: `/desarrollo/GUIA_INSTALACION.md`
 3. **Para presentar**: `../funcionalidad/PRESENTACION_PRISMA.md`
+
 - ✅ Solución robusta y escalable
 - ✅ Tecnologías de vanguardia
 - ✅ Implementación profesional
@@ -51,4 +58,4 @@ Esta carpeta contiene toda la documentación técnica y empresarial del proyecto
 
 ---
 
-*Documentación generada para OCR PRISMA - Julio 2025*
+_Documentación generada para OCR PRISMA - Julio 2025_

@@ -76,16 +76,22 @@ router.post("/process", async (req, res) => {
       extractedText:
         ocrResult.text.substring(0, 1000) +
         (ocrResult.text.length > 1000 ? "..." : ""),
-      ocrConfidence: ocrResult.ocrConfidence
+      ocrConfidence: ocrResult.ocrConfidence,
     };
 
     // Extraer campos específicos si se solicita
     if (extractFields) {
-      const invoiceData = ocrService.extractInvoiceData(ocrResult.text, ocrResult.ocrConfidence);
+      const invoiceData = ocrService.extractInvoiceData(
+        ocrResult.text,
+        ocrResult.ocrConfidence
+      );
       result.invoiceData = invoiceData;
       result.fieldsExtracted = Object.keys(invoiceData).filter(
         (key) =>
-          key !== "confidence" && key !== "details" && invoiceData[key] && invoiceData[key] !== ""
+          key !== "confidence" &&
+          key !== "details" &&
+          invoiceData[key] &&
+          invoiceData[key] !== ""
       ).length;
     }
 
@@ -186,7 +192,12 @@ router.post("/validate", async (req, res) => {
 
     const isValid = errors.length === 0;
 
-    console.log('🔍 Validation result:', { isValid, errors, warnings, data: req.body });
+    console.log("🔍 Validation result:", {
+      isValid,
+      errors,
+      warnings,
+      data: req.body,
+    });
 
     res.json({
       valid: isValid,

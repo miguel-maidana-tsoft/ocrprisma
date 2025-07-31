@@ -1,9 +1,9 @@
-import React, { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
-import { usePayment } from '../context/PaymentContext';
-import { useAuth } from '../context/AuthContext';
-import Layout from '../components/shared/Layout';
-import { SERVICE_PROCESSING_FEE } from '../utils/mockData';
+import React, { useState } from "react";
+import { useNavigate } from "react-router-dom";
+import { usePayment } from "../context/PaymentContext";
+import { useAuth } from "../context/AuthContext";
+import Layout from "../components/shared/Layout";
+import { SERVICE_PROCESSING_FEE } from "../utils/mockData";
 
 const PaymentConfirm = () => {
   const navigate = useNavigate();
@@ -14,33 +14,33 @@ const PaymentConfirm = () => {
   // Si no hay datos de pago, redirigir al dashboard
   React.useEffect(() => {
     if (!currentService) {
-      navigate('/dashboard');
+      navigate("/dashboard");
     }
   }, [currentService, navigate]);
 
   const handleConfirmPayment = async () => {
     setIsProcessing(true);
-    
+
     // Simular procesamiento del pago
-    await new Promise(resolve => setTimeout(resolve, 2000));
-    
+    await new Promise((resolve) => setTimeout(resolve, 2000));
+
     // Navegar a página de éxito
-    navigate('/payment-success');
+    navigate("/payment-success");
   };
 
   const handleCancel = () => {
     resetPaymentFlow();
-    navigate('/dashboard');
+    navigate("/dashboard");
   };
 
   const handleBackToOCR = () => {
-    navigate('/ocr');
+    navigate("/ocr");
   };
 
   const formatAmount = (amount) => {
-    return new Intl.NumberFormat('es-AR', {
-      style: 'currency',
-      currency: 'ARS'
+    return new Intl.NumberFormat("es-AR", {
+      style: "currency",
+      currency: "ARS",
     }).format(amount);
   };
 
@@ -49,18 +49,30 @@ const PaymentConfirm = () => {
   }
 
   const ocrData = paymentFlow.ocrData;
-  console.log('🧾 OCR Data in PaymentConfirm:', ocrData);
-  
+  console.log("🧾 OCR Data in PaymentConfirm:", ocrData);
+
   // Usar el monto del OCR si está disponible, sino usar el del servicio
-  const baseAmount = ocrData?.amount || ocrData?.numericAmount || 
-               (ocrData?.monto ? parseFloat(ocrData.monto.replace(/[^0-9.,]/g, '').replace(',', '.')) : null) ||
-               currentService.numericAmount || 15000;
-  
+  const baseAmount =
+    ocrData?.amount ||
+    ocrData?.numericAmount ||
+    (ocrData?.monto
+      ? parseFloat(ocrData.monto.replace(/[^0-9.,]/g, "").replace(",", "."))
+      : null) ||
+    currentService.numericAmount ||
+    15000;
+
   // Agregar el costo del servicio de procesamiento OCR
   const processingFee = SERVICE_PROCESSING_FEE.numericAmount;
   const totalAmount = baseAmount + processingFee;
-  
-  console.log('💰 Base amount:', baseAmount, 'Processing fee:', processingFee, 'Total:', totalAmount);
+
+  console.log(
+    "💰 Base amount:",
+    baseAmount,
+    "Processing fee:",
+    processingFee,
+    "Total:",
+    totalAmount
+  );
 
   return (
     <Layout>
@@ -72,7 +84,8 @@ const PaymentConfirm = () => {
               Confirmar Pago
             </h1>
             <p className="text-gray-600">
-              Revisa los datos extraídos automáticamente con OCR antes de proceder
+              Revisa los datos extraídos automáticamente con OCR antes de
+              proceder
             </p>
             {ocrData && (
               <div className="mt-2 inline-flex items-center px-3 py-1 rounded-full text-sm font-medium bg-green-100 text-green-800">
@@ -84,7 +97,6 @@ const PaymentConfirm = () => {
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
             {/* Payment Details */}
             <div className="lg:col-span-2 space-y-6">
-              
               {/* Service Information */}
               <div className="bg-white rounded-lg shadow-sm p-6">
                 <h2 className="text-xl font-semibold text-gray-900 mb-4 flex items-center">
@@ -98,11 +110,15 @@ const PaymentConfirm = () => {
                   </div>
                   <div className="flex justify-between">
                     <span className="text-gray-600">Categoría:</span>
-                    <span className="font-medium">{currentService.category}</span>
+                    <span className="font-medium">
+                      {currentService.category}
+                    </span>
                   </div>
                   <div className="flex justify-between">
                     <span className="text-gray-600">Cliente:</span>
-                    <span className="font-medium">{ocrData?.customerNumber || 'No especificado'}</span>
+                    <span className="font-medium">
+                      {ocrData?.customerNumber || "No especificado"}
+                    </span>
                   </div>
                 </div>
               </div>
@@ -166,7 +182,9 @@ const PaymentConfirm = () => {
                     <span className="text-white text-xs font-bold">BANK</span>
                   </div>
                   <div>
-                    <p className="font-medium">{user?.bank || 'Banco Seleccionado'}</p>
+                    <p className="font-medium">
+                      {user?.bank || "Banco Seleccionado"}
+                    </p>
                     <p className="text-sm text-gray-600">**** **** **** 1234</p>
                   </div>
                 </div>
@@ -179,19 +197,27 @@ const PaymentConfirm = () => {
                 <h2 className="text-xl font-semibold text-gray-900 mb-4">
                   Resumen de Pago
                 </h2>
-                
+
                 <div className="space-y-3 mb-6">
                   <div className="flex justify-between">
                     <span className="text-gray-600">Monto factura (OCR):</span>
-                    <span className="font-medium">{formatAmount(baseAmount)}</span>
+                    <span className="font-medium">
+                      {formatAmount(baseAmount)}
+                    </span>
                   </div>
                   <div className="flex justify-between">
-                    <span className="text-gray-600">Costo de servicio OCR:</span>
-                    <span className="font-medium">{formatAmount(processingFee)}</span>
+                    <span className="text-gray-600">
+                      Costo de servicio OCR:
+                    </span>
+                    <span className="font-medium">
+                      {formatAmount(processingFee)}
+                    </span>
                   </div>
                   <div className="border-t pt-3">
                     <div className="flex justify-between">
-                      <span className="text-lg font-semibold text-gray-900">Total a pagar:</span>
+                      <span className="text-lg font-semibold text-gray-900">
+                        Total a pagar:
+                      </span>
                       <span className="text-lg font-bold text-blue-600">
                         {formatAmount(totalAmount)}
                       </span>
@@ -199,7 +225,8 @@ const PaymentConfirm = () => {
                   </div>
                   {ocrData && (
                     <div className="mt-2 text-xs text-gray-500 text-center">
-                      💡 Monto detectado automáticamente: ${ocrData.monto || baseAmount}
+                      💡 Monto detectado automáticamente: $
+                      {ocrData.monto || baseAmount}
                     </div>
                   )}
                 </div>
@@ -228,8 +255,8 @@ const PaymentConfirm = () => {
                     disabled={isProcessing}
                     className={`w-full py-3 px-4 rounded-lg text-white font-medium text-center transition-colors ${
                       isProcessing
-                        ? 'bg-gray-400 cursor-not-allowed'
-                        : 'bg-blue-600 hover:bg-blue-700 active:bg-blue-800'
+                        ? "bg-gray-400 cursor-not-allowed"
+                        : "bg-blue-600 hover:bg-blue-700 active:bg-blue-800"
                     }`}
                   >
                     {isProcessing ? (
@@ -238,10 +265,10 @@ const PaymentConfirm = () => {
                         Procesando...
                       </div>
                     ) : (
-                      '💳 Confirmar Pago'
+                      "💳 Confirmar Pago"
                     )}
                   </button>
-                  
+
                   <button
                     onClick={handleBackToOCR}
                     disabled={isProcessing}
@@ -249,7 +276,7 @@ const PaymentConfirm = () => {
                   >
                     ← Editar Datos OCR
                   </button>
-                  
+
                   <button
                     onClick={handleCancel}
                     disabled={isProcessing}

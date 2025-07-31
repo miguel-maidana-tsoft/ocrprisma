@@ -1,12 +1,12 @@
 // Route definitions and navigation utilities
 export const routes = {
-  LOGIN: '/login',
-  DASHBOARD: '/dashboard',
-  SERVICE_DETAIL: '/service/:serviceId',
-  OCR_UPLOAD: '/service/:serviceId/upload',
-  PAYMENT_CONFIRM: '/service/:serviceId/confirm',
-  PAYMENT_SUCCESS: '/service/:serviceId/success',
-  HOME: '/'
+  LOGIN: "/login",
+  DASHBOARD: "/dashboard",
+  SERVICE_DETAIL: "/service/:serviceId",
+  OCR_UPLOAD: "/service/:serviceId/upload",
+  PAYMENT_CONFIRM: "/service/:serviceId/confirm",
+  PAYMENT_SUCCESS: "/service/:serviceId/success",
+  HOME: "/",
 };
 
 // Generate dynamic routes
@@ -14,7 +14,7 @@ export const generateRoute = {
   serviceDetail: (serviceId) => `/service/${serviceId}`,
   ocrUpload: (serviceId) => `/service/${serviceId}/upload`,
   paymentConfirm: (serviceId) => `/service/${serviceId}/confirm`,
-  paymentSuccess: (serviceId) => `/service/${serviceId}/success`
+  paymentSuccess: (serviceId) => `/service/${serviceId}/success`,
 };
 
 // Navigation helpers

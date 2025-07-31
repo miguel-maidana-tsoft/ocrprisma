@@ -6,6 +6,7 @@ const rateLimit = require("express-rate-limit");
 const path = require("path");
 const uploadRoutes = require("./routes/upload");
 const ocrRoutes = require("./routes/ocr");
+const ocrEnhancedRoutes = require("./routes/ocrEnhanced");
 
 const app = express();
 const PORT = process.env.PORT || 5002;
@@ -49,6 +50,7 @@ app.use(express.urlencoded({ extended: true, limit: "50mb" }));
 // Rutas
 app.use("/api/upload", uploadRoutes);
 app.use("/api/ocr", ocrRoutes);
+app.use("/api/ocr-enhanced", ocrEnhancedRoutes);
 
 // Ruta de salud del servidor
 app.get("/api/health", (req, res) => {
@@ -60,12 +62,12 @@ app.get("/api/health", (req, res) => {
 });
 
 // Serve static files from client build (production)
-if (process.env.NODE_ENV === 'production') {
-  app.use(express.static(path.join(__dirname, '../client/build')));
-  
+if (process.env.NODE_ENV === "production") {
+  app.use(express.static(path.join(__dirname, "../client/build")));
+
   // Handle React routing
-  app.get('*', (req, res) => {
-    res.sendFile(path.join(__dirname, '../client/build', 'index.html'));
+  app.get("*", (req, res) => {
+    res.sendFile(path.join(__dirname, "../client/build", "index.html"));
   });
 }
 

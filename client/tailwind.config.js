@@ -6,7 +6,7 @@ module.exports = {
       colors: {
         prisma: {
           primary: "#0057B8",
-          secondary: "#00A3E0", 
+          secondary: "#00A3E0",
           accent: "#FF6B35",
           success: "#00C851",
           warning: "#FFB000",

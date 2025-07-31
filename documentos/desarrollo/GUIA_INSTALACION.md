@@ -3,18 +3,21 @@
 ## 📋 Requisitos del Sistema
 
 ### Hardware Mínimo
+
 - **CPU**: Intel i3 / AMD Ryzen 3 o superior
 - **RAM**: 4GB mínimo (8GB recomendado)
 - **Almacenamiento**: 2GB espacio libre
 - **Internet**: Para descarga de dependencias
 
 ### Software Base
+
 - **Node.js**: Versión 16.x o superior
 - **npm**: Versión 8.x o superior (incluido con Node.js)
 - **Git**: Para clonado del repositorio
 - **Visual Studio Code**: Recomendado para desarrollo
 
 ### Sistemas Operativos Soportados
+
 - ✅ **Windows 10/11** (Desarrollo principal)
 - ✅ **macOS 10.15+** (Compatible)
 - ✅ **Ubuntu 20.04+** (Para desarrollo Linux)
@@ -26,6 +29,7 @@
 ### 1. Instalación de Node.js
 
 #### Windows
+
 ```bash
 # Descargar desde https://nodejs.org
 # Instalar versión LTS (Long Term Support)
@@ -35,6 +39,7 @@ npm --version   # Debe mostrar v8.x.x o superior
 ```
 
 #### macOS
+
 ```bash
 # Usando Homebrew (recomendado)
 brew install node@18
@@ -43,6 +48,7 @@ brew install node@18
 ```
 
 #### Ubuntu/Linux
+
 ```bash
 # Usando NodeSource repository
 curl -fsSL https://deb.nodesource.com/setup_18.x | sudo -E bash -
@@ -56,6 +62,7 @@ npm --version
 ### 2. Instalación de Poppler (Para PDFs)
 
 #### Windows
+
 ```bash
 # Opción 1: Winget (Windows Package Manager)
 winget install poppler
@@ -70,6 +77,7 @@ pdftoppm -h  # Debe mostrar help del comando
 ```
 
 #### macOS
+
 ```bash
 # Usando Homebrew
 brew install poppler
@@ -79,6 +87,7 @@ pdftoppm -h
 ```
 
 #### Ubuntu/Linux
+
 ```bash
 # Instalar Poppler utils
 sudo apt-get update
@@ -104,6 +113,7 @@ ls -la
 ### 4. Instalación de Dependencias
 
 #### Método Automático (Recomendado)
+
 ```bash
 # Script que instala todo automáticamente
 npm run install-all
@@ -115,6 +125,7 @@ npm run install-all
 ```
 
 #### Método Manual
+
 ```bash
 # Instalar dependencias del servidor
 cd server
@@ -143,6 +154,7 @@ AUTO_CLEANUP=true" > .env
 ### 6. Verificación de Instalación
 
 #### Test de Health Check
+
 ```bash
 # Ejecutar test de salud del sistema
 cd server
@@ -157,6 +169,7 @@ node test/test-health.js
 ```
 
 #### Test de OCR Completo
+
 ```bash
 # Test con imagen de ejemplo
 node test/demo-completa.js
@@ -171,6 +184,7 @@ node test/demo-completa.js
 ### Configuración de Tesseract
 
 #### Modelos de Idioma
+
 ```bash
 # Los modelos se descargan automáticamente
 # Ubicación: node_modules/tesseract.js-core/
@@ -180,13 +194,15 @@ node test/demo-completa.js
 ```
 
 #### Configuración Custom OCR
+
 ```javascript
 // server/services/ocrService.js - Personalizar configuración
 const customTesseractOptions = {
   logger: (m) => console.log(m),
   tessedit_pageseg_mode: Tesseract.PSM.AUTO,
   tessedit_ocr_engine_mode: Tesseract.OEM.LSTM_ONLY,
-  tessedit_char_whitelist: '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz.,-/:$()[]{}ñÑáéíóúÁÉÍÓÚ ',
+  tessedit_char_whitelist:
+    "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz.,-/:$()[]{}ñÑáéíóúÁÉÍÓÚ ",
   // Personalizar según necesidades específicas
 };
 ```
@@ -211,7 +227,7 @@ export POPPLER_PATH="/usr/bin"  # Linux/macOS
 set POPPLER_PATH="C:\Program Files\poppler-24.08.0\Library\bin"  # Windows
 
 # Configuración en código
-const popplerPath = process.env.POPPLER_PATH || 
+const popplerPath = process.env.POPPLER_PATH ||
   "C:\\Program Files\\poppler-24.08.0\\Library\\bin\\pdftoppm.exe";
 ```
 
@@ -222,6 +238,7 @@ const popplerPath = process.env.POPPLER_PATH ||
 ### Desarrollo (Modo Dev)
 
 #### Opción 1: Ejecutar Todo Automáticamente
+
 ```bash
 # Desde la raíz del proyecto
 npm run dev
@@ -234,6 +251,7 @@ npm run dev
 ```
 
 #### Opción 2: Ejecutar Separado
+
 ```bash
 # Terminal 1: Backend
 cd server
@@ -313,6 +331,7 @@ node test/benchmark-ocr.js
 ### Problemas Comunes
 
 #### 1. Error "pdftoppm not found"
+
 ```bash
 # Problema: Poppler no está en PATH
 # Solución Windows:
@@ -326,6 +345,7 @@ brew install poppler  # macOS
 ```
 
 #### 2. Error "Cannot resolve module tesseract.js"
+
 ```bash
 # Problema: Dependencias no instaladas correctamente
 # Solución:
@@ -335,6 +355,7 @@ npm install
 ```
 
 #### 3. Error "Port 3000 already in use"
+
 ```bash
 # Problema: Puerto ocupado
 # Solución 1: Cambiar puerto
@@ -347,6 +368,7 @@ netstat -ano | findstr :3000   # Windows (luego taskkill /PID xxxx /F)
 ```
 
 #### 4. Error de memoria con archivos grandes
+
 ```bash
 # Problema: Archivos PDF muy grandes
 # Solución: Aumentar límite de memoria Node.js
@@ -354,6 +376,7 @@ node --max-old-space-size=4096 index.js
 ```
 
 #### 5. OCR con baja accuracy
+
 ```bash
 # Problema: Imagen de baja calidad
 # Solución: Verificar preprocesamiento
@@ -365,6 +388,7 @@ node --max-old-space-size=4096 index.js
 ### Logs y Debugging
 
 #### Habilitar Logs Detallados
+
 ```bash
 # Variables de entorno para debugging
 export DEBUG=*                    # Todos los logs
@@ -373,6 +397,7 @@ export TESSERACT_DEBUG=true       # Logs de Tesseract
 ```
 
 #### Ubicación de Logs
+
 ```
 server/logs/
 ├── error.log          # Errores del sistema
@@ -382,6 +407,7 @@ server/logs/
 ```
 
 #### Monitoreo en Tiempo Real
+
 ```bash
 # Seguir logs en tiempo real
 tail -f server/logs/combined.log
@@ -397,6 +423,7 @@ tail -f server/logs/error.log
 ### Optimización de Performance
 
 #### 1. Configuración de Node.js
+
 ```bash
 # Variables de entorno para production
 export NODE_ENV=production
@@ -405,20 +432,22 @@ export NODE_OPTIONS="--max-old-space-size=2048"  # 2GB RAM max
 ```
 
 #### 2. Optimización de Tesseract
+
 ```javascript
 // Configuración optimizada para producción
 const productionConfig = {
   tessedit_pageseg_mode: Tesseract.PSM.AUTO,
   tessedit_ocr_engine_mode: Tesseract.OEM.LSTM_ONLY,
-  tessjs_create_hocr: '0',          // Deshabilitar HOCR
-  tessjs_create_tsv: '0',           // Deshabilitar TSV
-  tessjs_create_box: '0',           // Deshabilitar BOX
-  tessjs_create_unlv: '0',          // Deshabilitar UNLV
-  tessjs_create_osd: '0',           // Deshabilitar OSD
+  tessjs_create_hocr: "0", // Deshabilitar HOCR
+  tessjs_create_tsv: "0", // Deshabilitar TSV
+  tessjs_create_box: "0", // Deshabilitar BOX
+  tessjs_create_unlv: "0", // Deshabilitar UNLV
+  tessjs_create_osd: "0", // Deshabilitar OSD
 };
 ```
 
 #### 3. Configuración de Sharp
+
 ```javascript
 // Configuración optimizada para imágenes
 sharp.cache({ items: 100, memory: 50, files: 20 });
@@ -428,11 +457,12 @@ sharp.concurrency(4); // Limitar procesamiento concurrente
 ### Monitoreo de Sistema
 
 #### 1. Métricas de Performance
+
 ```javascript
 // Middleware de métricas
 app.use((req, res, next) => {
   const start = Date.now();
-  res.on('finish', () => {
+  res.on("finish", () => {
     const duration = Date.now() - start;
     console.log(`${req.method} ${req.path} - ${duration}ms`);
   });
@@ -441,6 +471,7 @@ app.use((req, res, next) => {
 ```
 
 #### 2. Health Checks Automáticos
+
 ```bash
 # Crear script de monitoreo
 # scripts/health-monitor.sh
@@ -453,4 +484,4 @@ done
 
 ---
 
-*Guía completa de instalación - OCR PRISMA - Julio 2025*
+_Guía completa de instalación - OCR PRISMA - Julio 2025_

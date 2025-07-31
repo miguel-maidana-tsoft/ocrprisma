@@ -1,11 +1,5 @@
 import React from "react";
-import {
-  CheckCircle,
-  Clock,
-  Upload,
-  Search,
-  Zap,
-} from "lucide-react";
+import { CheckCircle, Clock, Upload, Search, Zap } from "lucide-react";
 
 const ProcessingSteps = ({ currentStep, progress = {}, error = null }) => {
   const steps = [
@@ -67,15 +61,25 @@ const ProcessingSteps = ({ currentStep, progress = {}, error = null }) => {
   };
 
   const getStepClasses = (status) => {
-    const baseClasses = "flex items-center p-6 rounded-xl border-2 transition-all duration-300 shadow-sm ";
+    const baseClasses =
+      "flex items-center p-6 rounded-xl border-2 transition-all duration-300 shadow-sm ";
 
     switch (status) {
       case "completed":
-        return baseClasses + "bg-gradient-to-r from-green-50 to-emerald-50 border-green-200 text-green-800";
+        return (
+          baseClasses +
+          "bg-gradient-to-r from-green-50 to-emerald-50 border-green-200 text-green-800"
+        );
       case "active":
-        return baseClasses + "bg-gradient-to-r from-blue-50 to-purple-50 border-blue-300 text-blue-800 shadow-lg transform scale-105";
+        return (
+          baseClasses +
+          "bg-gradient-to-r from-blue-50 to-purple-50 border-blue-300 text-blue-800 shadow-lg transform scale-105"
+        );
       case "error":
-        return baseClasses + "bg-gradient-to-r from-red-50 to-pink-50 border-red-200 text-red-800";
+        return (
+          baseClasses +
+          "bg-gradient-to-r from-red-50 to-pink-50 border-red-200 text-red-800"
+        );
       default:
         return baseClasses + "bg-gray-50 border-gray-200 text-gray-600";
     }
@@ -182,8 +186,8 @@ const ProcessingSteps = ({ currentStep, progress = {}, error = null }) => {
                 <div className="flex justify-center py-3">
                   <div
                     className={`w-1 h-8 rounded-full ${
-                      status === "completed" 
-                        ? "bg-gradient-to-b from-green-300 to-green-500" 
+                      status === "completed"
+                        ? "bg-gradient-to-b from-green-300 to-green-500"
                         : "bg-gray-200"
                     }`}
                   />
@@ -201,9 +205,13 @@ const ProcessingSteps = ({ currentStep, progress = {}, error = null }) => {
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">
                 <Clock className="w-5 h-5 text-blue-600" />
-                <span className="text-gray-700 font-medium">Tiempo estimado total:</span>
+                <span className="text-gray-700 font-medium">
+                  Tiempo estimado total:
+                </span>
               </div>
-              <span className="font-bold text-blue-700 text-lg">~5-10 segundos</span>
+              <span className="font-bold text-blue-700 text-lg">
+                ~5-10 segundos
+              </span>
             </div>
           </div>
         </div>

@@ -1,13 +1,13 @@
-import React from 'react';
-import { useNavigate } from 'react-router-dom';
-import { Clock, ChevronRight } from 'lucide-react';
+import React from "react";
+import { useNavigate } from "react-router-dom";
+import { Clock, ChevronRight } from "lucide-react";
 
 const ServiceCard = ({ service }) => {
   const navigate = useNavigate();
 
   const handlePayService = () => {
-    navigate(`/service/${service.id}`, { 
-      state: { service } 
+    navigate(`/service/${service.id}`, {
+      state: { service },
     });
   };
 
@@ -17,7 +17,9 @@ const ServiceCard = ({ service }) => {
         <div className="flex items-start justify-between">
           {/* Service Info */}
           <div className="flex items-center space-x-3">
-            <div className={`w-12 h-12 rounded-lg ${service.color} flex items-center justify-center text-white text-xl`}>
+            <div
+              className={`w-12 h-12 rounded-lg ${service.color} flex items-center justify-center text-white text-xl`}
+            >
               {service.icon}
             </div>
             <div>

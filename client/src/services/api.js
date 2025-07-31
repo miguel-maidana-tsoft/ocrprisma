@@ -43,220 +43,358 @@ api.interceptors.response.use(
 // Servicio de OCR
 export const ocrService = {
   /**
-   * Subir archivo para procesamiento
+   * Subir archivo para procesamiento (versión original)
    */
   uploadFile: async (file) => {
     const formData = new FormData();
     formData.append("file", file);
 
-    const response = await api.post("/upload", formData, {
-      headers: {
-        "Content-Type": "multipart/form-data",
-      },
-    });
-
-    return response.data;
+    try {
+      const response = await api.post("/upload", formData, {
+        headers: {
+          "Content-Type": "multipart/form-data",
+        },
+      });
+      return response.data;
+    } catch (error) {
+      throw new Error(
+        error.response?.data?.message || "Error subiendo archivo"
+      );
+    }
   },
 
   /**
-   * Procesar archivo con OCR
+   * Procesar imagen con OCR Enhanced (nueva funcionalidad)
+   */
+  processImageEnhanced: async (file) => {
+    const formData = new FormData();
+    formData.append("file", file);
+
+    try {
+      console.log("🚀 Procesando con OCR Enhanced...");
+      const response = await api.post("/ocr-enhanced/process", formData, {
+        headers: {
+          "Content-Type": "multipart/form-data",
+        },
+        timeout: 120000, // 2 minutos para procesamiento enhanced
+      });
+      return response.data;
+    } catch (error) {
+      throw new Error(
+        error.response?.data?.message ||
+          "Error procesando archivo con OCR Enhanced"
+      );
+    }
+  },
+
+  /**
+   * Obtener lista de empresas disponibles
+   */
+  getEmpresas: async () => {
+    try {
+      const response = await api.get("/ocr-enhanced/empresas");
+      return response.data;
+    } catch (error) {
+      throw new Error(
+        error.response?.data?.message || "Error obteniendo empresas"
+      );
+    }
+  },
+
+  /**
+   * Buscar empresa por criterios
+   */
+  buscarEmpresa: async (criterios) => {
+    try {
+      const response = await api.post(
+        "/ocr-enhanced/buscar-empresa",
+        criterios
+      );
+      return response.data;
+    } catch (error) {
+      throw new Error(
+        error.response?.data?.message || "Error buscando empresa"
+      );
+    }
+  },
+
+  /**
+   * Validar ID de cliente
+   */
+  validarId: async (empresaId, idCliente) => {
+    try {
+      const response = await api.post("/ocr-enhanced/validar-id", {
+        empresaId,
+        idCliente,
+      });
+      return response.data;
+    } catch (error) {
+      throw new Error(error.response?.data?.message || "Error validando ID");
+    }
+  },
+
+  /**
+   * Obtener estadísticas del servicio
+   */
+  getEstadisticas: async () => {
+    try {
+      const response = await api.get("/ocr-enhanced/estadisticas");
+      return response.data;
+    } catch (error) {
+      throw new Error(
+        error.response?.data?.message || "Error obteniendo estadísticas"
+      );
+    }
+  },
+
+  /**
+   * Verificar salud del servicio Enhanced
+   */
+  healthCheckEnhanced: async () => {
+    try {
+      const response = await api.get("/ocr-enhanced/health");
+      return response.data;
+    } catch (error) {
+      throw new Error(
+        error.response?.data?.message || "Error verificando salud del servicio"
+      );
+    }
+  },
+
+  /**
+   * Procesar archivo con OCR (versión original)
    */
   processFile: async (fileId, extractFields = true) => {
-    const response = await api.post("/ocr/process", {
-      fileId,
-      extractFields,
-    });
-
-    return response.data;
+    try {
+      const response = await api.post("/ocr/process", {
+        fileId,
+        extractFields,
+      });
+      return response.data;
+    } catch (error) {
+      throw new Error(
+        error.response?.data?.message || "Error procesando archivo"
+      );
+    }
   },
 
   /**
    * Validar datos de factura
    */
   validateInvoiceData: async (data) => {
-    const response = await api.post("/ocr/validate", data);
-    return response.data;
+    try {
+      const response = await api.post("/ocr/validate", data);
+      return response.data;
+    } catch (error) {
+      throw new Error(error.response?.data?.message || "Error validando datos");
+    }
   },
 
   /**
-   * Obtener empresas soportadas
+   * Obtener empresas soportadas (versión original)
    */
   getSupportedCompanies: async () => {
-    const response = await api.get("/ocr/companies");
-    return response.data;
+    try {
+      const response = await api.get("/ocr/companies");
+      return response.data;
+    } catch (error) {
+      throw new Error(
+        error.response?.data?.message || "Error obteniendo empresas soportadas"
+      );
+    }
   },
 
   /**
    * Eliminar archivo temporal
    */
   deleteFile: async (fileId) => {
-    const response = await api.delete(`/upload/${fileId}`);
-    return response.data;
-  },
-
-  /**
-   * Verificar salud del servidor
-   */
-  healthCheck: async () => {
-    const response = await api.get("/health");
-    return response.data;
-  },
-};
-
-// Servicio completo de procesamiento de facturas
-export const invoiceService = {
-  /**
-   * Proceso completo: subir y procesar archivo
-   */
-  processInvoice: async (file, onProgress = () => {}) => {
     try {
-      onProgress({
-        step: "upload",
-        progress: 0,
-        message: "Subiendo archivo...",
-      });
-
-      // 1. Subir archivo
-      const uploadResult = await ocrService.uploadFile(file);
-      const fileId = uploadResult.file.id;
-
-      onProgress({
-        step: "upload",
-        progress: 100,
-        message: "Archivo subido exitosamente",
-      });
-      onProgress({
-        step: "ocr",
-        progress: 0,
-        message: "Procesando con OCR...",
-      });
-
-      // 2. Procesar con OCR
-      const ocrResult = await ocrService.processFile(fileId, true);
-
-      onProgress({ step: "ocr", progress: 100, message: "OCR completado" });
-      onProgress({
-        step: "extraction",
-        progress: 100,
-        message: "Datos extraídos",
-      });
-
-      return {
-        success: true,
-        data: ocrResult.data, // Los datos extraídos del OCR
-        fileId,
-        uploadResult,
-        ocrResult,
-      };
+      const response = await api.delete(`/upload/${fileId}`);
+      return response.data;
     } catch (error) {
-      console.error("Error en procesamiento de factura:", error);
-
-      const errorMessage =
-        error.response?.data?.error || error.message || "Error desconocido";
-      const errorCode = error.response?.data?.code || "UNKNOWN_ERROR";
-
-      throw {
-        message: errorMessage,
-        code: errorCode,
-        status: error.response?.status,
-        originalError: error,
-      };
-    }
-  },
-
-  /**
-   * Validar y preparar datos para pago
-   */
-  preparePaymentData: async (invoiceData) => {
-    try {
-      const validation = await ocrService.validateInvoiceData(invoiceData);
-
-      if (!validation.valid) {
-        throw {
-          message: "Datos de factura inválidos",
-          code: "VALIDATION_ERROR",
-          errors: validation.errors,
-          warnings: validation.warnings,
-        };
-      }
-
-      return {
-        valid: true,
-        paymentData: validation.data,
-        warnings: validation.warnings,
-      };
-    } catch (error) {
-      console.error("Error preparando datos de pago:", error);
-      throw error;
-    }
-  },
-
-  /**
-   * Validar datos de factura extraídos
-   */
-  validateInvoiceData: async (invoiceData) => {
-    try {
-      return await ocrService.validateInvoiceData(invoiceData);
-    } catch (error) {
-      console.error("Error validando datos de factura:", error);
-      return {
-        valid: false,
-        errors: [{ field: 'general', message: 'Error en validación' }],
-        warnings: []
-      };
+      throw new Error(
+        error.response?.data?.message || "Error eliminando archivo"
+      );
     }
   },
 };
 
-// Utilidades
+// Servicio de pagos
+export const paymentService = {
+  /**
+   * Procesar pago de servicios
+   */
+  processPayment: async (paymentData) => {
+    try {
+      const response = await api.post("/payments/process", paymentData);
+      return response.data;
+    } catch (error) {
+      throw new Error(error.response?.data?.message || "Error procesando pago");
+    }
+  },
+
+  /**
+   * Obtener historial de pagos
+   */
+  getPaymentHistory: async () => {
+    try {
+      const response = await api.get("/payments/history");
+      return response.data;
+    } catch (error) {
+      throw new Error(
+        error.response?.data?.message || "Error obteniendo historial"
+      );
+    }
+  },
+
+  /**
+   * Verificar estado de pago
+   */
+  checkPaymentStatus: async (paymentId) => {
+    try {
+      const response = await api.get(`/payments/status/${paymentId}`);
+      return response.data;
+    } catch (error) {
+      throw new Error(
+        error.response?.data?.message || "Error verificando estado de pago"
+      );
+    }
+  },
+};
+
+// Servicio de servicios públicos
+export const servicesService = {
+  /**
+   * Obtener servicios disponibles
+   */
+  getAvailableServices: async () => {
+    try {
+      const response = await api.get("/services");
+      return response.data;
+    } catch (error) {
+      throw new Error(
+        error.response?.data?.message || "Error obteniendo servicios"
+      );
+    }
+  },
+
+  /**
+   * Obtener detalles de un servicio
+   */
+  getServiceDetails: async (serviceId) => {
+    try {
+      const response = await api.get(`/services/${serviceId}`);
+      return response.data;
+    } catch (error) {
+      throw new Error(
+        error.response?.data?.message ||
+          "Error obteniendo detalles del servicio"
+      );
+    }
+  },
+};
+
+// Verificaciones de salud
+export const healthService = {
+  /**
+   * Verificar salud general del API
+   */
+  checkHealth: async () => {
+    try {
+      const response = await api.get("/health");
+      return response.data;
+    } catch (error) {
+      throw new Error("Error verificando salud del servicio");
+    }
+  },
+};
+
+// Servicio de utilidades de archivo
 export const fileUtils = {
   /**
-   * Validar archivo antes de subir
+   * Verificar tamaño de archivo
    */
-  validateFile: (file) => {
-    const allowedTypes = [
-      "image/jpeg",
-      "image/jpg",
-      "image/png",
-      "image/gif",
-      "application/pdf",
-    ];
-    const maxSize = 50 * 1024 * 1024; // 50MB
+  checkFileSize: (file, maxSizeMB = 50) => {
+    const maxSize = maxSizeMB * 1024 * 1024; // Convert to bytes
+    return file.size <= maxSize;
+  },
 
-    if (!allowedTypes.includes(file.type)) {
+  /**
+   * Verificar tipo de archivo
+   */
+  checkFileType: (
+    file,
+    allowedTypes = ["image/jpeg", "image/png", "image/gif", "application/pdf"]
+  ) => {
+    return allowedTypes.includes(file.type);
+  },
+
+  /**
+   * Validar archivo completo (tamaño y tipo)
+   */
+  validateFile: (file, maxSizeMB = 50) => {
+    // Verificar tipo
+    if (!fileUtils.checkFileType(file)) {
       throw new Error(
-        "Tipo de archivo no soportado. Solo se permiten imágenes (JPEG, PNG, GIF) y PDF."
+        "Tipo de archivo no soportado. Solo se permiten imágenes JPG, PNG, GIF y archivos PDF."
       );
     }
 
-    if (file.size > maxSize) {
-      throw new Error("El archivo es demasiado grande. Máximo 50MB.");
+    // Verificar tamaño
+    if (!fileUtils.checkFileSize(file, maxSizeMB)) {
+      throw new Error(
+        `El archivo es demasiado grande. Tamaño máximo: ${maxSizeMB}MB`
+      );
     }
 
     return true;
   },
 
   /**
-   * Formatear tamaño de archivo
+   * Obtener información del archivo
    */
-  formatFileSize: (bytes) => {
-    if (bytes === 0) return "0 Bytes";
-    const k = 1024;
-    const sizes = ["Bytes", "KB", "MB", "GB"];
-    const i = Math.floor(Math.log(bytes) / Math.log(k));
-    return parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + " " + sizes[i];
+  getFileInfo: (file) => {
+    return {
+      name: file.name,
+      size: file.size,
+      type: file.type,
+      lastModified: file.lastModified,
+      sizeMB: (file.size / 1024 / 1024).toFixed(2),
+    };
+  },
+};
+
+// Servicio de facturas
+export const invoiceService = {
+  /**
+   * Procesar factura completa
+   */
+  processInvoice: async (file) => {
+    try {
+      // Primero subir el archivo
+      const uploadResult = await ocrService.uploadFile(file);
+      // Luego procesarlo
+      const processResult = await ocrService.processFile(uploadResult.fileId);
+      return processResult;
+    } catch (error) {
+      throw new Error(
+        error.response?.data?.message || "Error procesando factura"
+      );
+    }
   },
 
   /**
-   * Obtener tipo de archivo para mostrar
+   * Validar datos de factura extraídos
    */
-  getFileTypeDisplay: (file) => {
-    if (file.type.startsWith("image/")) {
-      return "Imagen";
-    } else if (file.type === "application/pdf") {
-      return "PDF";
+  validateInvoiceData: async (data) => {
+    try {
+      const response = await api.post("/ocr/validate", data);
+      return response.data;
+    } catch (error) {
+      throw new Error(
+        error.response?.data?.message || "Error validando datos de factura"
+      );
     }
-    return "Archivo";
   },
 };
 

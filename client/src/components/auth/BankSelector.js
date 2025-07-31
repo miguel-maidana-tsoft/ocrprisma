@@ -1,5 +1,5 @@
-import React from 'react';
-import { ChevronDown } from 'lucide-react';
+import React from "react";
+import { ChevronDown } from "lucide-react";
 
 const BankSelector = ({ selectedBank, onBankChange, banks }) => {
   return (
@@ -14,7 +14,7 @@ const BankSelector = ({ selectedBank, onBankChange, banks }) => {
           className="w-full appearance-none bg-white border border-gray-300 rounded-md px-4 py-3 pr-10 text-gray-900 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
         >
           <option value="">Seleccionar banco</option>
-          {banks.map(bank => (
+          {banks.map((bank) => (
             <option key={bank.id} value={bank.id}>
               {bank.name}
             </option>

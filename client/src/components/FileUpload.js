@@ -73,7 +73,8 @@ const FileUpload = ({ onFileSelect, disabled = false, error = null }) => {
   });
 
   const getDropzoneClassName = () => {
-    let className = "dropzone-prisma min-h-[280px] flex flex-col items-center justify-center p-8 text-center ";
+    let className =
+      "dropzone-prisma min-h-[280px] flex flex-col items-center justify-center p-8 text-center ";
 
     if (disabled) {
       className += "opacity-60 cursor-not-allowed ";
@@ -122,11 +123,15 @@ const FileUpload = ({ onFileSelect, disabled = false, error = null }) => {
             <div className="grid grid-cols-3 gap-4 mt-8">
               <div className="flex flex-col items-center p-4 rounded-lg bg-gradient-to-br from-blue-50 to-blue-100 hover:from-blue-100 hover:to-blue-200 transition-all cursor-pointer">
                 <Camera className="w-8 h-8 text-blue-600 mb-2" />
-                <span className="text-sm font-medium text-blue-800">Cámara</span>
+                <span className="text-sm font-medium text-blue-800">
+                  Cámara
+                </span>
               </div>
               <div className="flex flex-col items-center p-4 rounded-lg bg-gradient-to-br from-green-50 to-green-100 hover:from-green-100 hover:to-green-200 transition-all cursor-pointer">
                 <Image className="w-8 h-8 text-green-600 mb-2" />
-                <span className="text-sm font-medium text-green-800">Galería</span>
+                <span className="text-sm font-medium text-green-800">
+                  Galería
+                </span>
               </div>
               <div className="flex flex-col items-center p-4 rounded-lg bg-gradient-to-br from-red-50 to-red-100 hover:from-red-100 hover:to-red-200 transition-all cursor-pointer">
                 <FileText className="w-8 h-8 text-red-600 mb-2" />
@@ -138,7 +143,9 @@ const FileUpload = ({ onFileSelect, disabled = false, error = null }) => {
           {/* Formatos soportados */}
           {!disabled && !isDragActive && (
             <div className="text-sm text-gray-500 mt-6 space-y-1">
-              <p className="font-medium">📄 Formatos soportados: JPEG, PNG, GIF, PDF</p>
+              <p className="font-medium">
+                📄 Formatos soportados: JPEG, PNG, GIF, PDF
+              </p>
               <p>📏 Tamaño máximo: 50MB</p>
             </div>
           )}
@@ -183,13 +190,16 @@ export const FilePreview = ({ file, onRemove, processing = false }) => {
               {file.name}
             </p>
             <p className="text-sm text-gray-600 mt-1">
-              {fileUtils.formatFileSize(file.size)} • {fileUtils.getFileTypeDisplay(file)}
+              {fileUtils.formatFileSize(file.size)} •{" "}
+              {fileUtils.getFileTypeDisplay(file)}
             </p>
           </div>
           {processing && (
             <div className="flex items-center space-x-3">
               <div className="spinner-prisma w-6 h-6"></div>
-              <span className="text-sm font-medium text-blue-600">Procesando...</span>
+              <span className="text-sm font-medium text-blue-600">
+                Procesando...
+              </span>
             </div>
           )}
         </div>

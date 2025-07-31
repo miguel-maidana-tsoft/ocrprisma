@@ -17,19 +17,28 @@ const InvoiceDataDisplay = ({
   onValidate,
   processing = false,
   validationResult = null,
-  showDetails = false
+  showDetails = false,
 }) => {
   const [editMode, setEditMode] = useState(false);
   const [editedData, setEditedData] = useState({});
   const [hasChanges, setHasChanges] = useState(false);
 
-  console.log('📋 InvoiceDataDisplay props:', { invoiceData, validationResult, showDetails });
-  console.log('📋 InvoiceData type:', typeof invoiceData, 'value:', invoiceData);
-  console.log('📋 InvoiceData truthy check:', !!invoiceData);
+  console.log("📋 InvoiceDataDisplay props:", {
+    invoiceData,
+    validationResult,
+    showDetails,
+  });
+  console.log(
+    "📋 InvoiceData type:",
+    typeof invoiceData,
+    "value:",
+    invoiceData
+  );
+  console.log("📋 InvoiceData truthy check:", !!invoiceData);
 
   useEffect(() => {
     if (invoiceData) {
-      console.log('📝 Setting edited data from:', invoiceData);
+      console.log("📝 Setting edited data from:", invoiceData);
       setEditedData({
         empresa: invoiceData.empresa || "",
         codigo_pago: invoiceData.codigo_pago || "",
@@ -80,7 +89,10 @@ const InvoiceDataDisplay = ({
   };
 
   if (!invoiceData) {
-    console.log('❌ InvoiceDataDisplay: No data to display, invoiceData is:', invoiceData);
+    console.log(
+      "❌ InvoiceDataDisplay: No data to display, invoiceData is:",
+      invoiceData
+    );
     return (
       <div className="data-card text-center animate-fade-in-up">
         <div className="py-12">
@@ -98,7 +110,7 @@ const InvoiceDataDisplay = ({
     );
   }
 
-  console.log('✅ InvoiceDataDisplay: Rendering data for:', invoiceData);
+  console.log("✅ InvoiceDataDisplay: Rendering data for:", invoiceData);
 
   const fields = [
     {
@@ -141,13 +153,23 @@ const InvoiceDataDisplay = ({
           <div>
             <h3 className="text-xl font-bold text-white mb-2 flex items-center gap-2">
               <CreditCard className="w-6 h-6" />
-              Datos Extraídos
+              Datos Extraídos {invoiceData.procesamiento_version && <span className="text-sm opacity-75">({invoiceData.procesamiento_version})</span>}
             </h3>
             {invoiceData.confidence !== undefined && (
               <div className="flex items-center">
-                <span className={`badge-prisma ${getConfidenceColor(invoiceData.confidence)} text-white bg-white bg-opacity-20`}>
-                  {getConfidenceText(invoiceData.confidence)} ({invoiceData.confidence}%)
+                <span
+                  className={`badge-prisma ${getConfidenceColor(
+                    invoiceData.confidence
+                  )} text-white bg-white bg-opacity-20`}
+                >
+                  {getConfidenceText(invoiceData.confidence)} (
+                  {invoiceData.confidence}%)
                 </span>
+                {invoiceData.procesamiento_tiempo && (
+                  <span className="ml-2 text-sm opacity-75">
+                    Procesado en {invoiceData.procesamiento_tiempo}ms
+                  </span>
+                )}
               </div>
             )}
           </div>
@@ -192,7 +214,9 @@ const InvoiceDataDisplay = ({
         {processing && (
           <div className="flex items-center justify-center py-12">
             <div className="spinner-prisma"></div>
-            <span className="ml-4 text-gray-600 font-medium">Procesando datos con IA...</span>
+            <span className="ml-4 text-gray-600 font-medium">
+              Procesando datos con IA...
+            </span>
           </div>
         )}
 
@@ -340,9 +364,15 @@ const InvoiceDataDisplay = ({
               </h4>
               <div className="grid grid-cols-1 gap-4">
                 <div className="flex items-center justify-between p-3 bg-white rounded-lg border">
-                  <span className="text-gray-600 font-medium">Campos detectados:</span>
+                  <span className="text-gray-600 font-medium">
+                    Campos detectados:
+                  </span>
                   <span className="font-bold text-lg text-blue-600">
-                    {fields.filter((f) => f.value && f.value.trim() !== "").length}/{fields.length}
+                    {
+                      fields.filter((f) => f.value && f.value.trim() !== "")
+                        .length
+                    }
+                    /{fields.length}
                   </span>
                 </div>
               </div>

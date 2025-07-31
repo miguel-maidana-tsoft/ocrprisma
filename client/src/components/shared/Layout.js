@@ -1,13 +1,11 @@
-import React from 'react';
-import Header from './Header';
+import React from "react";
+import Header from "./Header";
 
 const Layout = ({ children, showHeader = true }) => {
   return (
     <div className="min-h-screen bg-gray-50">
       {showHeader && <Header />}
-      <main className={showHeader ? "pt-0" : ""}>
-        {children}
-      </main>
+      <main className={showHeader ? "pt-0" : ""}>{children}</main>
     </div>
   );
 };

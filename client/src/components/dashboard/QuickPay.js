@@ -1,16 +1,18 @@
-import React, { useState } from 'react';
-import { Search, Filter } from 'lucide-react';
+import React, { useState } from "react";
+import { Search, Filter } from "lucide-react";
 
 const QuickPay = ({ services, onServiceSelect }) => {
-  const [searchTerm, setSearchTerm] = useState('');
-  const [selectedCategory, setSelectedCategory] = useState('');
+  const [searchTerm, setSearchTerm] = useState("");
+  const [selectedCategory, setSelectedCategory] = useState("");
 
-  const categories = [...new Set(services.map(s => s.category))];
-  
-  const filteredServices = services.filter(service => {
-    const matchesSearch = service.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
-                         service.description.toLowerCase().includes(searchTerm.toLowerCase());
-    const matchesCategory = !selectedCategory || service.category === selectedCategory;
+  const categories = [...new Set(services.map((s) => s.category))];
+
+  const filteredServices = services.filter((service) => {
+    const matchesSearch =
+      service.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
+      service.description.toLowerCase().includes(searchTerm.toLowerCase());
+    const matchesCategory =
+      !selectedCategory || service.category === selectedCategory;
     return matchesSearch && matchesCategory;
   });
 
@@ -52,8 +54,10 @@ const QuickPay = ({ services, onServiceSelect }) => {
               className="w-full pl-10 pr-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 appearance-none"
             >
               <option value="">Todos los rubros</option>
-              {categories.map(category => (
-                <option key={category} value={category}>{category}</option>
+              {categories.map((category) => (
+                <option key={category} value={category}>
+                  {category}
+                </option>
               ))}
             </select>
           </div>
@@ -74,7 +78,7 @@ const QuickPay = ({ services, onServiceSelect }) => {
             Resultados ({filteredServices.length})
           </h4>
           <div className="space-y-2">
-            {filteredServices.slice(0, 5).map(service => (
+            {filteredServices.slice(0, 5).map((service) => (
               <button
                 key={service.id}
                 onClick={() => onServiceSelect(service)}

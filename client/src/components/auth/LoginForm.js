@@ -1,17 +1,17 @@
-import React, { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
-import { ChevronDown } from 'lucide-react';
-import { useAuth } from '../../context/AuthContext';
-import { mockBanks, mockUser } from '../../utils/mockData';
-import BankSelector from './BankSelector';
+import React, { useState } from "react";
+import { useNavigate } from "react-router-dom";
+import { ChevronDown } from "lucide-react";
+import { useAuth } from "../../context/AuthContext";
+import { mockBanks, mockUser } from "../../utils/mockData";
+import BankSelector from "./BankSelector";
 
 const LoginForm = () => {
-  const [selectedBank, setSelectedBank] = useState('bbva');
-  const [documentType, setDocumentType] = useState('dni');
-  const [documentNumber, setDocumentNumber] = useState('12345678');
-  const [password, setPassword] = useState('');
+  const [selectedBank, setSelectedBank] = useState("bbva");
+  const [documentType, setDocumentType] = useState("dni");
+  const [documentNumber, setDocumentNumber] = useState("12345678");
+  const [password, setPassword] = useState("");
   const [loading, setLoading] = useState(false);
-  const [activeTab, setActiveTab] = useState('document'); // 'document' or 'user'
+  const [activeTab, setActiveTab] = useState("document"); // 'document' or 'user'
 
   const { login } = useAuth();
   const navigate = useNavigate();
@@ -22,24 +22,26 @@ const LoginForm = () => {
 
     // Simulate login process
     setTimeout(() => {
-      const selectedBankData = mockBanks.find(bank => bank.id === selectedBank);
+      const selectedBankData = mockBanks.find(
+        (bank) => bank.id === selectedBank
+      );
       const userData = {
         ...mockUser,
-        bank: selectedBankData?.name || 'BBVA',
-        document: `${documentType.toUpperCase()} ${documentNumber}`
+        bank: selectedBankData?.name || "BBVA",
+        document: `${documentType.toUpperCase()} ${documentNumber}`,
       };
-      
-      login(userData, 'mock-jwt-token');
-      navigate('/dashboard');
+
+      login(userData, "mock-jwt-token");
+      navigate("/dashboard");
       setLoading(false);
     }, 1500);
   };
 
   const documentTypes = [
-    { value: 'dni', label: 'DNI' },
-    { value: 'cuil', label: 'CUIL' },
-    { value: 'cuit', label: 'CUIT' },
-    { value: 'passport', label: 'Pasaporte' }
+    { value: "dni", label: "DNI" },
+    { value: "cuil", label: "CUIL" },
+    { value: "cuit", label: "CUIT" },
+    { value: "passport", label: "Pasaporte" },
   ];
 
   return (
@@ -47,9 +49,9 @@ const LoginForm = () => {
       {/* Header */}
       <div className="text-center mb-8">
         <div className="flex justify-center mb-4">
-          <img 
-            src="/pagoMisCuentas.png" 
-            alt="PagoMisCuentas" 
+          <img
+            src="/pagoMisCuentas.png"
+            alt="PagoMisCuentas"
             className="h-12 w-auto"
           />
         </div>
@@ -61,21 +63,21 @@ const LoginForm = () => {
       {/* Tabs */}
       <div className="flex mb-6 bg-gray-100 rounded-lg p-1">
         <button
-          onClick={() => setActiveTab('document')}
+          onClick={() => setActiveTab("document")}
           className={`flex-1 py-2 px-4 rounded-md text-sm font-medium transition-colors ${
-            activeTab === 'document'
-              ? 'bg-white text-blue-600 shadow-sm'
-              : 'text-gray-600 hover:text-gray-900'
+            activeTab === "document"
+              ? "bg-white text-blue-600 shadow-sm"
+              : "text-gray-600 hover:text-gray-900"
           }`}
         >
           DOCUMENTO
         </button>
         <button
-          onClick={() => setActiveTab('user')}
+          onClick={() => setActiveTab("user")}
           className={`flex-1 py-2 px-4 rounded-md text-sm font-medium transition-colors ${
-            activeTab === 'user'
-              ? 'bg-white text-blue-600 shadow-sm'
-              : 'text-gray-600 hover:text-gray-900'
+            activeTab === "user"
+              ? "bg-white text-blue-600 shadow-sm"
+              : "text-gray-600 hover:text-gray-900"
           }`}
         >
           USUARIO
@@ -84,14 +86,14 @@ const LoginForm = () => {
 
       <form onSubmit={handleSubmit} className="space-y-6">
         {/* Bank Selection */}
-        <BankSelector 
+        <BankSelector
           selectedBank={selectedBank}
           onBankChange={setSelectedBank}
           banks={mockBanks}
         />
 
         {/* Document Section */}
-        {activeTab === 'document' && (
+        {activeTab === "document" && (
           <>
             {/* Document Type and Number */}
             <div>
@@ -105,7 +107,7 @@ const LoginForm = () => {
                     onChange={(e) => setDocumentType(e.target.value)}
                     className="appearance-none bg-white border border-gray-300 rounded-md px-3 py-3 pr-8 text-gray-900 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
                   >
-                    {documentTypes.map(type => (
+                    {documentTypes.map((type) => (
                       <option key={type.value} value={type.value}>
                         {type.label}
                       </option>
@@ -144,7 +146,7 @@ const LoginForm = () => {
         )}
 
         {/* User Section */}
-        {activeTab === 'user' && (
+        {activeTab === "user" && (
           <>
             <div>
               <label className="block text-sm font-medium text-gray-700 mb-2">
@@ -188,13 +190,13 @@ const LoginForm = () => {
             disabled={loading}
             className={`flex-1 py-3 px-4 rounded-md font-medium transition-colors ${
               loading
-                ? 'bg-gray-400 text-white cursor-not-allowed'
-                : 'bg-blue-600 hover:bg-blue-700 text-white'
+                ? "bg-gray-400 text-white cursor-not-allowed"
+                : "bg-blue-600 hover:bg-blue-700 text-white"
             }`}
           >
-            {loading ? 'Ingresando...' : 'INGRESAR'}
+            {loading ? "Ingresando..." : "INGRESAR"}
           </button>
-          
+
           <button
             type="button"
             className="px-6 py-3 border border-gray-300 rounded-md text-gray-700 hover:bg-gray-50 font-medium transition-colors"
