@@ -118,7 +118,7 @@ const OCRPage = () => {
       // Paso 3: Extracción de datos
       console.log("⚡ Starting extraction step");
       await simulateProgress("extraction", 1500); // Llamada real al API
-      
+
       const result = await ocrService.processImage(selectedFile);
 
       console.log("🔍 API Response:", result);
@@ -131,7 +131,9 @@ const OCRPage = () => {
         invoiceDataToUse = {
           ...result.data,
           numericAmount: parseFloat(
-            (result.data.amount || "0").replace(/[^0-9.,]/g, "").replace(",", ".")
+            (result.data.amount || "0")
+              .replace(/[^0-9.,]/g, "")
+              .replace(",", ".")
           ),
         };
         console.log("📊 Created invoice data:", invoiceDataToUse);

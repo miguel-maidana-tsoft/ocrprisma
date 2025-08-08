@@ -1,5 +1,5 @@
 const OCRService = require("./ocrService");
-const EmpresaService = require("./empresaService");
+const EmpresaService = require("./empresaServiceSQLite");
 
 class OCRServiceEnhanced extends OCRService {
   constructor() {
@@ -120,10 +120,14 @@ class OCRServiceEnhanced extends OCRService {
       console.log(
         `🔍 Verificando empresa detectada por OCR básico: "${basicData.empresa}"`
       );
-      const resultadoNombre = this.empresaService.buscarPorNombre(
+      const resultadoNombre = await this.empresaService.buscarPorNombre(
         basicData.empresa
       );
-      if (resultadoNombre) {
+      if (
+        resultadoNombre &&
+        resultadoNombre.empresa &&
+        resultadoNombre.empresa.nombre
+      ) {
         console.log(
           `✅ Empresa encontrada en BD: ${resultadoNombre.empresa.nombre}`
         );
@@ -152,7 +156,7 @@ class OCRServiceEnhanced extends OCRService {
     console.log(`🔍 Palabras clave extraídas: ${palabrasClave.join(", ")}`);
 
     for (const palabra of palabrasClave) {
-      const resultado = this.empresaService.buscarPorNombre(palabra);
+      const resultado = await this.empresaService.buscarPorNombre(palabra);
       if (resultado) {
         console.log(
           `✅ Match por palabra clave "${palabra}": ${resultado.empresa.nombre}`
@@ -168,7 +172,9 @@ class OCRServiceEnhanced extends OCRService {
     // Estrategia 3: Búsqueda por CUIT si se detecta
     const cuitDetectado = this.extraerCuit(text);
     if (cuitDetectado) {
-      const resultadoCuit = this.empresaService.buscarPorCuit(cuitDetectado);
+      const resultadoCuit = await this.empresaService.buscarPorCuit(
+        cuitDetectado
+      );
       if (resultadoCuit) {
         candidatos.push({
           ...resultadoCuit,
@@ -181,8 +187,9 @@ class OCRServiceEnhanced extends OCRService {
     // Estrategia 4: Búsqueda por código si se detecta
     const codigoDetectado = this.extraerCodigoEmpresa(text);
     if (codigoDetectado) {
-      const resultadoCodigo =
-        this.empresaService.buscarPorCodigo(codigoDetectado);
+      const resultadoCodigo = await this.empresaService.buscarPorCodigo(
+        codigoDetectado
+      );
       if (resultadoCodigo) {
         candidatos.push({
           ...resultadoCodigo,
@@ -466,13 +473,13 @@ class OCRServiceEnhanced extends OCRService {
   /**
    * Obtiene estadísticas del servicio
    */
-  obtenerEstadisticas() {
+  async obtenerEstadisticas() {
     return {
       ocrEnhanced: {
         inicializado: this.initialized,
         version: "2.0",
       },
-      empresaService: this.empresaService.obtenerEstadisticas(),
+      empresaService: await this.empresaService.obtenerEstadisticas(),
     };
   }
 }

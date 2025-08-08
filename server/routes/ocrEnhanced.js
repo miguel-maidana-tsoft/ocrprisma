@@ -98,50 +98,22 @@ router.post("/process", upload.single("file"), async (req, res) => {
 
     console.log(`⏱️ Procesamiento completado en ${processingTime}ms`);
 
-    // Preparar respuesta enriquecida
+    // Preparar respuesta según especificaciones del cliente
     const response = {
       success: true,
       data: {
-        // Información del archivo
-        archivo: {
-          nombre: req.file.originalname,
-          tamaño: req.file.size,
-          tipo: req.file.mimetype,
-        },
-
-        // Empresa detectada
-        empresa:
+        id_cliente: resultado.datos.codigo_pago,
+        sigla_empresa:
+          resultado.datos.empresa_codigo ||
+          (resultado.empresa && resultado.empresa.empresa
+            ? resultado.empresa.empresa.codigo
+            : null),
+        nombre_empresa:
           resultado.empresa && resultado.empresa.empresa
-            ? {
-                nombre: resultado.empresa.empresa.nombre,
-                cuit: resultado.empresa.empresa.cuit,
-                codigo: resultado.empresa.empresa.codigo,
-                confianza: resultado.empresa.confianza,
-                estrategia: resultado.empresa.estrategia,
-              }
-            : {
-                nombre: null,
-                encontrada: false,
-                empresa_detectada_ocr:
-                  resultado.empresa?.empresaDetectadaOCR ||
-                  resultado.datos?.empresa_detectada_ocr,
-                mensaje:
-                  resultado.empresa?.mensaje ||
-                  resultado.datos?.mensaje_error ||
-                  "Empresa no identificada",
-              },
-
-        // Datos extraídos
-        factura: resultado.datos,
-
-        // Metadatos del procesamiento
-        procesamiento: {
-          tiempo: processingTime,
-          timestamp: new Date().toISOString(),
-          confianza_ocr: resultado.ocrConfidence,
-          confianza_final: resultado.datos.confidence,
-          version: "Enhanced 2.0",
-        },
+            ? resultado.empresa.empresa.nombre
+            : resultado.datos.empresa,
+        monto_pagar: resultado.datos.monto,
+        fecha_vencimiento: resultado.datos.vencimiento,
       },
       message: "Procesamiento OCR Enhanced completado exitosamente",
     };
@@ -185,7 +157,7 @@ router.get("/empresas", async (req, res) => {
       });
     }
 
-    const empresas = ocrServiceEnhanced.empresaService.obtenerTodas();
+    const empresas = await ocrServiceEnhanced.empresaService.obtenerTodas();
 
     res.json({
       success: true,
@@ -233,7 +205,7 @@ router.post("/buscar-empresa", async (req, res) => {
       });
     }
 
-    const resultados = ocrServiceEnhanced.empresaService.buscarEmpresa({
+    const resultados = await ocrServiceEnhanced.empresaService.buscarEmpresa({
       nombre,
       cuit,
       codigo,
@@ -289,7 +261,7 @@ router.post("/validar-id", async (req, res) => {
     }
 
     // Buscar empresa
-    const empresas = ocrServiceEnhanced.empresaService.obtenerTodas();
+    const empresas = await ocrServiceEnhanced.empresaService.obtenerTodas();
     const empresa = empresas.find((emp) => emp.id === parseInt(empresaId));
 
     if (!empresa) {
@@ -339,7 +311,7 @@ router.get("/estadisticas", async (req, res) => {
       });
     }
 
-    const estadisticas = ocrServiceEnhanced.obtenerEstadisticas();
+    const estadisticas = await ocrServiceEnhanced.obtenerEstadisticas();
 
     res.json({
       success: true,

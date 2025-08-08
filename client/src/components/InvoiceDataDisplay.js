@@ -153,7 +153,12 @@ const InvoiceDataDisplay = ({
           <div>
             <h3 className="text-xl font-bold text-white mb-2 flex items-center gap-2">
               <CreditCard className="w-6 h-6" />
-              Datos Extraídos {invoiceData.procesamiento_version && <span className="text-sm opacity-75">({invoiceData.procesamiento_version})</span>}
+              Datos Extraídos{" "}
+              {invoiceData.procesamiento_version && (
+                <span className="text-sm opacity-75">
+                  ({invoiceData.procesamiento_version})
+                </span>
+              )}
             </h3>
             {invoiceData.confidence !== undefined && (
               <div className="flex items-center">

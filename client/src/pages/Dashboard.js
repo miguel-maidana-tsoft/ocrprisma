@@ -120,7 +120,8 @@ const Dashboard = () => {
                 <div>
                   <h3 className="text-xl font-bold">Pagar con OCR</h3>
                   <p className="text-blue-100">
-                    Escanea tu factura con la cámara o sube una foto para extraer automáticamente los datos de pago
+                    Escanea tu factura con la cámara o sube una foto para
+                    extraer automáticamente los datos de pago
                   </p>
                 </div>
               </div>
