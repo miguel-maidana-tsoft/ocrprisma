@@ -1,199 +1,192 @@
-# OCR PRISMA - Sistema de Procesamiento de Facturas
+# 📄 PRISMA OCR - API Comercial de Procesamiento de Facturas
 
-Sistema completo de OCR para extracción automática de datos de facturas usando Tesseract.js e IA.
+[![Node.js](https://img.shields.io/badge/Node.js-18+-green.svg)](https://nodejs.org/)
+[![Express](https://img.shields.io/badge/Express-4.x-blue.svg)](https://expressjs.com/)
+[![Tesseract](https://img.shields.io/badge/Tesseract-5.x-orange.svg)](https://tesseract-ocr.github.io/)
+[![SQLite](https://img.shields.io/badge/SQLite-3.x-lightblue.svg)](https://sqlite.org/)
+[![Swagger](https://img.shields.io/badge/API-Swagger-green.svg)](https://swagger.io/)
 
-## 🚀 Características
+> **API REST profesional** para procesamiento automático de facturas de servicios públicos usando **OCR avanzado con IA**. Extrae datos estructurados de facturas de Edesur, Aysa, Metrogas, Telecom y más empresas argentinas.
 
-- **OCR Avanzado**: Procesamiento de imágenes y PDFs con Tesseract.js
-- **IA Inteligente**: Extracción automática de datos clave (empresa, monto, vencimiento, código)
-- **Interfaz Moderna**: UI intuitiva con React y Tailwind CSS
-- **Tiempo Real**: Seguimiento del progreso de procesamiento
-- **Validación**: Verificación automática de datos extraídos
-- **Soporte Multi-formato**: JPG, PNG, GIF, PDF hasta 50MB
-- **Empresas Argentinas**: Optimizado para AYSA, EDESUR, MOVISTAR, etc.
+## 🚀 Características Principales
 
-## 📋 Requisitos
+- **🤖 OCR Inteligente**: Procesamiento avanzado con Tesseract + IA para máxima precisión
+- **🏢 Multi-empresa**: Soporte para 10+ empresas de servicios públicos argentinas
+- **📊 API REST Completa**: 5 endpoints documentados con Swagger UI interactivo
+- **🔐 Autenticación Robusta**: Sistema de API Keys con validación
+- **📁 Multi-formato**: Soporte para JPG, PNG, WEBP, TIFF, PDF (hasta 50MB)
+- **💾 Base de Datos**: SQLite integrada con información de empresas
+- **🔍 Logging Avanzado**: Sistema completo de monitoreo y debugging
+- **⚡ Alto Rendimiento**: Procesamiento optimizado con limpieza automática
 
-- Node.js 16+
-- npm o yarn
-- 4GB RAM mínimo (para procesamiento OCR)
+## 📋 Tabla de Contenidos
 
-## 🛠️ Instalación
+- [🎯 Inicio Rápido](#-inicio-rápido)
+- [📚 Documentación API](#-documentación-api)
+- [🛠️ Instalación Completa](#️-instalación-completa)
+- [🏗️ Arquitectura](#️-arquitectura)
+- [🔧 Configuración](#-configuración)
+- [💼 Uso Comercial](#-uso-comercial)
+- [🧪 Testing](#-testing)
+- [🐛 Troubleshooting](#-troubleshooting)
+- [📞 Soporte](#-soporte)
 
-### 1. Clonar repositorio
+## 🎯 Inicio Rápido
+
+### ⚡ Demo en 3 minutos
 
 ```bash
-git clone <url-del-repo>
+# 1. Clonar y instalar
+git clone <repository-url>
+cd OCRPRISMA
+npm run install-all
+
+# 2. Iniciar servicios
+npm run dev
+
+# 3. Abrir Swagger UI
+# http://localhost:5002/api/commercial/docs/
+```
+
+### 🔑 Primera Prueba
+
+1. **Abrir Swagger UI**: `http://localhost:5002/api/commercial/docs/`
+2. **Configurar API Key**: Usar `PRISMA_DEMO_2025`
+3. **Probar Health Check**: `GET /api/commercial/health`
+4. **Procesar Factura**: `POST /api/commercial/ocr-process`
+
+## 📚 Documentación API
+
+### 🌐 Swagger UI Interactivo
+- **URL**: `http://localhost:5002/api/commercial/docs/`
+- **Descripción**: Documentación completa con testing en vivo
+- **Autenticación**: API Key en header `X-API-Key`
+
+### 📖 Endpoints Principales
+
+| Método | Endpoint | Descripción | Autenticación |
+|--------|----------|-------------|---------------|
+| `GET` | `/health` | Health check del servicio | ✅ API Key |
+| `GET` | `/info` | Información del servicio | ✅ API Key |
+| `GET` | `/empresas` | Lista empresas soportadas | ✅ API Key |
+| `POST` | `/ocr-process` | **Principal**: Procesar factura | ✅ API Key |
+| `POST` | `/test-upload` | Testing de upload de archivos | ✅ API Key |
+
+### 🔐 API Keys Disponibles
+
+```bash
+# Desarrollo y Testing
+PRISMA_DEMO_2025      # Demo general
+CLIENTE_TEST_KEY      # Testing de clientes
+POSTMAN_TEST_KEY      # Testing con Postman
+```
+
+### 📄 Ejemplo de Respuesta OCR
+
+```json
+{
+  "id_cliente": "01234670",
+  "sigla_empresa": "ESUR",
+  "nombre_empresa": "Edesur",
+  "monto_pagar": "29802.92",
+  "fecha_vencimiento": "2025-07-25",
+  "_metadata": {
+    "procesamiento_tiempo_ms": 2543,
+    "archivo_procesado": "factura.jpg",
+    "tamaño_archivo_bytes": 172000,
+    "api_key_usado": "PRISMA_DEMO_2025",
+    "timestamp": "2025-08-08T19:30:00.000Z"
+  }
+}
+```
+
+## 🛠️ Instalación Completa
+
+### 📋 Requisitos del Sistema
+
+```bash
+# Software Requerido
+Node.js >= 18.0.0
+npm >= 9.0.0
+Git
+Windows 10/11 (recomendado)
+
+# Dependencias Externas
+Tesseract OCR 5.x
+Poppler Utils (para PDFs)
+ImageMagick (opcional)
+```
+
+### � Instalación Paso a Paso
+
+1. **Clonar Repositorio**
+```bash
+git clone <repository-url>
 cd OCRPRISMA
 ```
 
-### 2. Instalar dependencias
-
+2. **Instalar Dependencias**
 ```bash
+# Instalar todas las dependencias (cliente + servidor)
 npm run install-all
+
+# O instalar por separado
+cd server && npm install
+cd ../client && npm install
 ```
 
-### 3. Configurar variables de entorno
-
+3. **Configurar Tesseract**
 ```bash
-# En la carpeta server
-cp .env.example .env
+# El sistema usa Tesseract para OCR
+# Debe estar instalado en el sistema
+# Archivos de idioma incluidos: eng.traineddata, spa.traineddata
 ```
 
-### 4. Ejecutar en desarrollo
+4. **Configurar Poppler (para PDFs)**
+```bash
+# Para procesar PDFs, se requiere poppler
+# Windows: Descargar poppler-utils
+# Configurar PATH o ubicar en C:\poppler\
+```
+
+5. **Inicializar Base de Datos**
+```bash
+# La base de datos SQLite se crea automáticamente
+# Incluye 10 empresas argentinas pre-cargadas
+cd server && npm run dev  # Inicializa automáticamente
+```
+
+### 🚀 Iniciar Servicios
 
 ```bash
+# Desarrollo (con hot-reload)
 npm run dev
+
+# Producción
+npm run start
+
+# Solo servidor
+cd server && npm run dev
+
+# Solo cliente
+cd client && npm start
 ```
 
-Esto iniciará:
-
-- Backend en http://localhost:5000
-- Frontend en http://localhost:3000
-
-## 📁 Estructura del Proyecto
-
-```
-OCRPRISMA/
-├── server/                 # Backend (Node.js + Express)
-│   ├── routes/            # Rutas de API
-│   ├── services/          # Servicios (OCR, IA)
-│   ├── uploads/           # Archivos temporales
-│   └── index.js           # Servidor principal
-├── client/                # Frontend (React)
-│   ├── src/
-│   │   ├── components/    # Componentes React
-│   │   ├── services/      # Cliente API
-│   │   └── App.js         # Componente principal
-│   └── public/
-└── package.json           # Scripts principales
-```
-
-## 🔧 API Endpoints
-
-### Upload
-
-- `POST /api/upload` - Subir archivo
-- `DELETE /api/upload/:fileId` - Eliminar archivo
-
-### OCR
-
-- `POST /api/ocr/process` - Procesar archivo con OCR
-- `POST /api/ocr/validate` - Validar datos extraídos
-- `GET /api/ocr/companies` - Empresas soportadas
-
-### Salud
-
-- `GET /api/health` - Estado del servidor
-
-## 📱 Uso
-
-### 1. Cargar Archivo
-
-- Arrastra y suelta o selecciona una factura
-- Soporta imágenes y PDFs hasta 50MB
-
-### 2. Procesamiento Automático
-
-- El sistema extrae texto con OCR
-- IA identifica datos clave automáticamente
-- Progreso en tiempo real
-
-### 3. Revisión y Corrección
-
-- Revisa los datos extraídos
-- Edita campos si es necesario
-- Valida antes de continuar
-
-### 4. Proceder al Pago
-
-- Confirma datos válidos
-- Integra con tu sistema de pagos
-
-## 🏢 Empresas Soportadas
-
-- **Servicios**: AYSA
-- **Electricidad**: EDESUR, EDENOR
-- **Telefonía**: MOVISTAR, CLARO, PERSONAL
-- **Gas**: METROGAS, NATURGY
-- **Internet/TV**: TELECENTRO, FIBERTEL
-
-## ⚡ Rendimiento
-
-- **Tiempo de procesamiento**: < 3 segundos promedio
-- **Precisión**: 80%+ en facturas comunes
-- **Tamaño máximo**: 50MB por archivo
-- **Formatos**: JPG, PNG, GIF, PDF
-
-## 🔒 Seguridad
-
-- Rate limiting (100 requests/15min)
-- Validación de tipos de archivo
-- Limpieza automática de archivos temporales
-- Headers de seguridad (Helmet.js)
-- Sanitización de inputs
-
-## 📊 Monitoreo
-
-El sistema incluye:
-
-- Logs detallados de procesamiento
-- Métricas de tiempo de respuesta
-- Tracking de errores
-- Health check endpoint
-
-## 🚀 Producción
-
-### Variables de entorno importantes:
+### 🌐 URLs de Acceso
 
 ```bash
-NODE_ENV=production
-CORS_ORIGIN=https://tu-dominio.com
-MAX_FILE_SIZE=52428800
-AUTO_CLEANUP=true
+# API REST
+http://localhost:5002/api/commercial/
+
+# Swagger UI
+http://localhost:5002/api/commercial/docs/
+
+# Cliente React (opcional)
+http://localhost:3000/
 ```
-
-### Build del frontend:
-
-```bash
-cd client && npm run build
-```
-
-### PM2 para el backend:
-
-```bash
-pm2 start server/index.js --name ocrprisma
-```
-
-## 🤝 Contribución
-
-1. Fork el proyecto
-2. Crea una rama feature (`git checkout -b feature/nueva-caracteristica`)
-3. Commit tus cambios (`git commit -am 'Agregar nueva característica'`)
-4. Push a la rama (`git push origin feature/nueva-caracteristica`)
-5. Abre un Pull Request
-
-## 📝 Licencia
-
-MIT License - ver archivo LICENSE para detalles.
-
-## 🐛 Reportar Problemas
-
-Si encuentras algún problema:
-
-1. Verifica que las dependencias estén instaladas correctamente
-2. Revisa los logs del servidor en la consola
-3. Asegúrate de que el archivo esté en formato soportado
-4. Abre un issue en GitHub con detalles del error
-
-## 📞 Soporte
-
-Para soporte técnico o preguntas:
-
-- Email: miguel.maidana@tsoft.com
-- Issues: GitHub Issues
-- Documentación: Wiki del proyecto
 
 ---
 
-Desarrollado con ❤️ por Miguel Maidana - TSOFT
+**🚀 ¡Comienza a procesar facturas en minutos!**
+
+[📖 Guía de Instalación](./docs/INSTALLATION.md) | [🔧 API Reference](./docs/API.md) | [🏗️ Arquitectura](./docs/ARCHITECTURE.md)
