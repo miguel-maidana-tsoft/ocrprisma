@@ -121,7 +121,7 @@ const OCREnhanced = () => {
         {/* Empresas Disponibles */}
         <div className="bg-gray-50 border border-gray-200 rounded-lg p-4 mb-6">
           <h3 className="text-lg font-semibold text-gray-800 mb-3">
-            🏢 Empresas en Base de Datos
+            Empresas en Base de Datos
           </h3>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-2 max-h-40 overflow-y-auto">
             {empresas.map((empresa, index) => (
@@ -207,7 +207,7 @@ const OCREnhanced = () => {
           {/* Datos del Cliente - Formato Simple */}
           <div className="border-2 border-green-300 rounded-lg p-6 mb-6 bg-green-50">
             <h3 className="text-xl font-bold text-green-800 mb-4 flex items-center">
-              ✅ Datos Para el Cliente (POC)
+              Datos Para el Cliente (POC)
             </h3>
 
             <div className="bg-gray-800 text-green-300 p-4 rounded-lg font-mono text-sm overflow-x-auto">
@@ -219,7 +219,7 @@ const OCREnhanced = () => {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             <div className="bg-blue-50 border border-blue-200 rounded-lg p-4">
               <h4 className="font-bold text-blue-800 mb-2 flex items-center">
-                🏢 ID Cliente
+                ID Cliente
               </h4>
               <div className="text-2xl font-bold text-blue-900">
                 {resultado.id_cliente || "No detectado"}
@@ -237,7 +237,7 @@ const OCREnhanced = () => {
 
             <div className="bg-indigo-50 border border-indigo-200 rounded-lg p-4">
               <h4 className="font-bold text-indigo-800 mb-2 flex items-center">
-                🏢 Nombre Empresa
+                Nombre Empresa
               </h4>
               <div className="text-xl font-bold text-indigo-900">
                 {resultado.nombre_empresa || "No detectada"}
@@ -283,7 +283,7 @@ const OCREnhanced = () => {
                 resultado.nombre_empresa &&
                 resultado.monto_pagar &&
                 resultado.fecha_vencimiento
-                  ? "✅ Todos los campos extraídos"
+                  ? " Todos los campos extraídos"
                   : "⚠️ Extracción parcial"}
               </div>
             </div>
@@ -296,11 +296,11 @@ const OCREnhanced = () => {
             </h3>
             <div className="text-blue-700">
               <p className="mb-2">
-                ✅ <strong>Formato Listo:</strong> Los datos están en el formato
+                <strong>Formato Listo:</strong> Los datos están en el formato
                 exacto solicitado por el cliente.
               </p>
               <p className="mb-2">
-                🔧 <strong>Integración:</strong> Este JSON puede ser consumido
+                <strong>Integración:</strong> Este JSON puede ser consumido
                 directamente por la aplicación del cliente.
               </p>
               <p>

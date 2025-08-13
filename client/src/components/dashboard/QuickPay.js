@@ -66,7 +66,7 @@ const QuickPay = ({ services, onServiceSelect }) => {
         {/* Quick Actions */}
         <div className="pt-2">
           <button className="text-blue-600 hover:text-blue-700 text-sm font-medium">
-            🔍 Buscar una empresa
+            Buscar una empresa
           </button>
         </div>
       </div>

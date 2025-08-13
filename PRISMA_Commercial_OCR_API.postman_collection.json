@@ -179,7 +179,7 @@
           "});",
           "",
           "// Log de la respuesta",
-          "console.log('✅ Response status:', pm.response.status);",
+          "console.log(' Response status:', pm.response.status);",
           "console.log('⏱️ Response time:', pm.response.responseTime + 'ms');"
         ]
       }

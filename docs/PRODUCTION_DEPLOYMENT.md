@@ -62,6 +62,7 @@ Internet
 ### Especificaciones Recomendadas
 
 #### Servidor Mínimo
+
 - **CPU**: 4 cores
 - **RAM**: 8GB
 - **Storage**: 100GB SSD
@@ -69,6 +70,7 @@ Internet
 - **OS**: Ubuntu 22.04 LTS / CentOS 8
 
 #### Servidor Producción
+
 - **CPU**: 8+ cores
 - **RAM**: 16GB+
 - **Storage**: 500GB SSD
@@ -76,6 +78,7 @@ Internet
 - **OS**: Ubuntu 22.04 LTS
 
 #### Cluster Recomendado
+
 - **Load Balancer**: 2x (4 cores, 8GB RAM)
 - **App Servers**: 3x (8 cores, 16GB RAM)
 - **Database**: 2x (8 cores, 32GB RAM) - Master/Slave
@@ -111,7 +114,7 @@ sudo chown -R prismaocr:prismaocr /opt/prismaocr
 
 ---
 
-## 🔧 Configuración del Sistema
+##Configuración del Sistema
 
 ### Instalación de Node.js (Producción)
 
@@ -272,7 +275,7 @@ CMD ["node", "server/index.js"]
 ### docker-compose.yml para Producción
 
 ```yaml
-version: '3.8'
+version: "3.8"
 
 services:
   # Aplicación principal
@@ -296,10 +299,10 @@ services:
       replicas: 2
       resources:
         limits:
-          cpus: '2'
+          cpus: "2"
           memory: 2G
         reservations:
-          cpus: '1'
+          cpus: "1"
           memory: 1G
 
   # Base de datos PostgreSQL
@@ -319,7 +322,7 @@ services:
     deploy:
       resources:
         limits:
-          cpus: '2'
+          cpus: "2"
           memory: 4G
 
   # Redis para cache
@@ -335,7 +338,7 @@ services:
     deploy:
       resources:
         limits:
-          cpus: '0.5'
+          cpus: "0.5"
           memory: 512M
 
   # Nginx Reverse Proxy
@@ -449,7 +452,7 @@ curl -f http://localhost:3001/api/commercial/health -H "X-API-Key: PROD_KEY_2025
     exit 1
 }
 
-echo "✅ Despliegue completado exitosamente!"
+echo " Despliegue completado exitosamente!"
 
 # Limpiar backups antiguos (mantener últimos 5)
 find "$BACKUP_DIR" -name "backup_*.tar.gz" -type f | sort -r | tail -n +6 | xargs rm -f
@@ -484,20 +487,20 @@ http {
     keepalive_timeout 65;
     types_hash_max_size 2048;
     server_tokens off;
-    
+
     # MIME Types
     include /etc/nginx/mime.types;
     default_type application/octet-stream;
-    
+
     # Logging
     log_format main '$remote_addr - $remote_user [$time_local] "$request" '
                    '$status $body_bytes_sent "$http_referer" '
                    '"$http_user_agent" "$http_x_forwarded_for" '
                    'rt=$request_time uct="$upstream_connect_time" '
                    'uht="$upstream_header_time" urt="$upstream_response_time"';
-    
+
     access_log /var/log/nginx/access.log main;
-    
+
     # Gzip Compression
     gzip on;
     gzip_vary on;
@@ -512,50 +515,50 @@ http {
         application/xml+rss
         application/javascript
         application/json;
-    
+
     # Rate Limiting
     limit_req_zone $binary_remote_addr zone=api:10m rate=10r/s;
     limit_req_zone $binary_remote_addr zone=upload:10m rate=2r/s;
-    
+
     # Upstream para balanceador de carga
     upstream prismaocr_backend {
         least_conn;
         server 127.0.0.1:3001 max_fails=3 fail_timeout=30s;
         server 127.0.0.1:3002 max_fails=3 fail_timeout=30s;
         server 127.0.0.1:3003 max_fails=3 fail_timeout=30s;
-        
+
         # Health check (nginx-plus)
         # health_check interval=30s fails=2 passes=2;
-        
+
         keepalive 32;
     }
-    
+
     # Redirect HTTP to HTTPS
     server {
         listen 80;
         listen [::]:80;
         server_name yourdomain.com www.yourdomain.com;
-        
+
         location /.well-known/acme-challenge/ {
             root /var/www/certbot;
         }
-        
+
         location / {
             return 301 https://$server_name$request_uri;
         }
     }
-    
+
     # HTTPS Server
     server {
         listen 443 ssl http2;
         listen [::]:443 ssl http2;
         server_name yourdomain.com www.yourdomain.com;
-        
+
         # SSL Configuration
         ssl_certificate /etc/letsencrypt/live/yourdomain.com/fullchain.pem;
         ssl_certificate_key /etc/letsencrypt/live/yourdomain.com/privkey.pem;
         ssl_trusted_certificate /etc/letsencrypt/live/yourdomain.com/chain.pem;
-        
+
         # SSL Settings
         ssl_protocols TLSv1.2 TLSv1.3;
         ssl_ciphers ECDHE-RSA-AES256-GCM-SHA512:DHE-RSA-AES256-GCM-SHA512:ECDHE-RSA-AES256-GCM-SHA384:DHE-RSA-AES256-GCM-SHA384;
@@ -563,26 +566,26 @@ http {
         ssl_session_cache shared:SSL:10m;
         ssl_session_timeout 10m;
         ssl_session_tickets off;
-        
+
         # HSTS
         add_header Strict-Transport-Security "max-age=63072000; includeSubDomains; preload" always;
-        
+
         # Security Headers
         add_header X-Frame-Options "SAMEORIGIN" always;
         add_header X-Content-Type-Options "nosniff" always;
         add_header X-XSS-Protection "1; mode=block" always;
         add_header Referrer-Policy "no-referrer-when-downgrade" always;
         add_header Content-Security-Policy "default-src 'self' http: https: data: blob: 'unsafe-inline'" always;
-        
+
         # File Upload Limits
         client_max_body_size 52M;
         client_body_timeout 60s;
         client_header_timeout 60s;
-        
+
         # API Routes
         location /api/commercial/ {
             limit_req zone=api burst=20 nodelay;
-            
+
             proxy_pass http://prismaocr_backend;
             proxy_http_version 1.1;
             proxy_set_header Upgrade $http_upgrade;
@@ -592,39 +595,39 @@ http {
             proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
             proxy_set_header X-Forwarded-Proto $scheme;
             proxy_cache_bypass $http_upgrade;
-            
+
             # Timeouts
             proxy_connect_timeout 30s;
             proxy_send_timeout 300s;
             proxy_read_timeout 300s;
-            
+
             # Buffer settings
             proxy_buffering on;
             proxy_buffer_size 128k;
             proxy_buffers 4 256k;
             proxy_busy_buffers_size 256k;
         }
-        
+
         # Upload endpoint con límite especial
         location /api/commercial/ocr-process {
             limit_req zone=upload burst=5 nodelay;
-            
+
             proxy_pass http://prismaocr_backend;
             proxy_http_version 1.1;
             proxy_set_header Host $host;
             proxy_set_header X-Real-IP $remote_addr;
             proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
             proxy_set_header X-Forwarded-Proto $scheme;
-            
+
             # Timeouts aumentados para OCR
             proxy_connect_timeout 60s;
             proxy_send_timeout 600s;
             proxy_read_timeout 600s;
-            
+
             # Desactivar buffering para uploads grandes
             proxy_request_buffering off;
         }
-        
+
         # Health Check (sin rate limiting)
         location /api/commercial/health {
             access_log off;
@@ -634,7 +637,7 @@ http {
             proxy_send_timeout 5s;
             proxy_read_timeout 5s;
         }
-        
+
         # Swagger UI
         location /api/commercial/docs {
             proxy_pass http://prismaocr_backend;
@@ -644,20 +647,20 @@ http {
             proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
             proxy_set_header X-Forwarded-Proto $scheme;
         }
-        
+
         # Frontend (si existe)
         location / {
             root /opt/prismaocr/client/build;
             index index.html index.htm;
             try_files $uri $uri/ /index.html;
-            
+
             # Cache para assets estáticos
             location ~* \.(js|css|png|jpg|jpeg|gif|ico|svg)$ {
                 expires 1y;
                 add_header Cache-Control "public, immutable";
             }
         }
-        
+
         # Status page interno
         location /nginx_status {
             stub_status on;
@@ -666,7 +669,7 @@ http {
             allow ::1;
             deny all;
         }
-        
+
         # Deny access to hidden files
         location ~ /\. {
             deny all;
@@ -709,7 +712,7 @@ echo "$(date '+%Y-%m-%d %H:%M:%S') - Iniciando renovación SSL" >> "$LOG_FILE"
 # Renovar certificados
 if sudo certbot renew --quiet --no-self-upgrade; then
     echo "$(date '+%Y-%m-%d %H:%M:%S') - Certificados renovados exitosamente" >> "$LOG_FILE"
-    
+
     # Recargar Nginx
     if sudo systemctl reload nginx; then
         echo "$(date '+%Y-%m-%d %H:%M:%S') - Nginx recargado correctamente" >> "$LOG_FILE"
@@ -744,63 +747,60 @@ echo "$(date '+%Y-%m-%d %H:%M:%S') - Proceso de renovación completado" >> "$LOG
 module.exports = {
   apps: [
     {
-      name: 'prismaocr-api',
-      script: './server/index.js',
-      cwd: '/opt/prismaocr/app',
-      instances: 4,  // o 'max' para usar todos los cores
-      exec_mode: 'cluster',
-      
+      name: "prismaocr-api",
+      script: "./server/index.js",
+      cwd: "/opt/prismaocr/app",
+      instances: 4, // o 'max' para usar todos los cores
+      exec_mode: "cluster",
+
       // Variables de entorno
       env: {
-        NODE_ENV: 'production',
-        PORT: 3001
+        NODE_ENV: "production",
+        PORT: 3001,
       },
-      
+
       // Configuración de logs
-      log_file: '/opt/prismaocr/logs/combined.log',
-      out_file: '/opt/prismaocr/logs/out.log',
-      error_file: '/opt/prismaocr/logs/error.log',
-      log_date_format: 'YYYY-MM-DD HH:mm Z',
-      
+      log_file: "/opt/prismaocr/logs/combined.log",
+      out_file: "/opt/prismaocr/logs/out.log",
+      error_file: "/opt/prismaocr/logs/error.log",
+      log_date_format: "YYYY-MM-DD HH:mm Z",
+
       // Configuración de restart
       watch: false,
-      ignore_watch: ['node_modules', 'logs', 'uploads'],
-      max_memory_restart: '2G',
+      ignore_watch: ["node_modules", "logs", "uploads"],
+      max_memory_restart: "2G",
       restart_delay: 4000,
-      
+
       // Health monitoring
-      min_uptime: '10s',
+      min_uptime: "10s",
       max_restarts: 10,
-      
+
       // Advanced settings
       kill_timeout: 5000,
       wait_ready: true,
       listen_timeout: 10000,
-      
+
       // Node.js settings
-      node_args: [
-        '--max-old-space-size=2048',
-        '--unhandled-rejections=strict'
-      ]
+      node_args: ["--max-old-space-size=2048", "--unhandled-rejections=strict"],
     },
-    
+
     // Worker para cleanup de archivos
     {
-      name: 'prismaocr-cleanup',
-      script: './server/workers/cleanup.js',
-      cwd: '/opt/prismaocr/app',
+      name: "prismaocr-cleanup",
+      script: "./server/workers/cleanup.js",
+      cwd: "/opt/prismaocr/app",
       instances: 1,
-      exec_mode: 'fork',
-      cron_restart: '0 2 * * *',  // Reiniciar diariamente a las 2am
-      
+      exec_mode: "fork",
+      cron_restart: "0 2 * * *", // Reiniciar diariamente a las 2am
+
       env: {
-        NODE_ENV: 'production'
+        NODE_ENV: "production",
       },
-      
-      log_file: '/opt/prismaocr/logs/cleanup.log',
-      error_file: '/opt/prismaocr/logs/cleanup-error.log'
-    }
-  ]
+
+      log_file: "/opt/prismaocr/logs/cleanup.log",
+      error_file: "/opt/prismaocr/logs/cleanup-error.log",
+    },
+  ],
 };
 ```
 
@@ -880,7 +880,7 @@ CREATE TABLE IF NOT EXISTS empresas (
     activo BOOLEAN DEFAULT true,
     created_at TIMESTAMPTZ DEFAULT CURRENT_TIMESTAMP,
     updated_at TIMESTAMPTZ DEFAULT CURRENT_TIMESTAMP,
-    
+
     -- Índices
     CONSTRAINT chk_codigo_length CHECK (LENGTH(codigo) >= 2),
     CONSTRAINT chk_longitud_id_numeric CHECK (longitud_id ~ '^[0-9]+$')
@@ -901,9 +901,9 @@ BEGIN
 END;
 $$ language 'plpgsql';
 
-CREATE TRIGGER update_empresas_updated_at 
-    BEFORE UPDATE ON empresas 
-    FOR EACH ROW 
+CREATE TRIGGER update_empresas_updated_at
+    BEFORE UPDATE ON empresas
+    FOR EACH ROW
     EXECUTE FUNCTION update_updated_at_column();
 
 -- Tabla para logs de procesamiento (nueva)
@@ -924,7 +924,7 @@ CREATE TABLE IF NOT EXISTS processing_logs (
     ip_address INET,
     user_agent TEXT,
     created_at TIMESTAMPTZ DEFAULT CURRENT_TIMESTAMP,
-    
+
     -- Índices
     INDEX idx_processing_logs_created_at ON processing_logs(created_at),
     INDEX idx_processing_logs_api_key ON processing_logs(api_key),
@@ -972,10 +972,10 @@ PGPASSWORD=secure_password_here pg_dump \
 
 if [ $? -eq 0 ]; then
     echo "$(date) - Backup exitoso: $BACKUP_FILE" >> "$BACKUP_DIR/backup.log"
-    
+
     # Limpiar backups antiguos (mantener 7 días)
     find "$BACKUP_DIR" -name "prismaocr_backup_*.sql.gz" -type f -mtime +7 -delete
-    
+
     # Opcional: Subir a S3
     # aws s3 cp "$BACKUP_FILE" "s3://your-backup-bucket/database/"
 else
@@ -1010,29 +1010,29 @@ rule_files:
   - "alert_rules.yml"
 
 scrape_configs:
-  - job_name: 'prismaocr-api'
+  - job_name: "prismaocr-api"
     static_configs:
-      - targets: ['localhost:3001']
-    metrics_path: '/api/commercial/metrics'
+      - targets: ["localhost:3001"]
+    metrics_path: "/api/commercial/metrics"
     scrape_interval: 30s
 
-  - job_name: 'node-exporter'
+  - job_name: "node-exporter"
     static_configs:
-      - targets: ['localhost:9100']
+      - targets: ["localhost:9100"]
 
-  - job_name: 'postgres'
+  - job_name: "postgres"
     static_configs:
-      - targets: ['localhost:9187']
+      - targets: ["localhost:9187"]
 
-  - job_name: 'nginx'
+  - job_name: "nginx"
     static_configs:
-      - targets: ['localhost:9113']
+      - targets: ["localhost:9113"]
 
 alerting:
   alertmanagers:
     - static_configs:
         - targets:
-          - alertmanager:9093
+            - alertmanager:9093
 ```
 
 ### Reglas de Alertas
@@ -1042,57 +1042,57 @@ alerting:
 groups:
   - name: prismaocr_alerts
     rules:
-    - alert: HighErrorRate
-      expr: rate(http_requests_total{status=~"5.."}[5m]) > 0.1
-      for: 10m
-      labels:
-        severity: warning
-      annotations:
-        summary: "High error rate detected"
-        description: "Error rate is {{ $value }} errors per second"
+      - alert: HighErrorRate
+        expr: rate(http_requests_total{status=~"5.."}[5m]) > 0.1
+        for: 10m
+        labels:
+          severity: warning
+        annotations:
+          summary: "High error rate detected"
+          description: "Error rate is {{ $value }} errors per second"
 
-    - alert: HighResponseTime
-      expr: histogram_quantile(0.95, rate(http_request_duration_seconds_bucket[5m])) > 5
-      for: 5m
-      labels:
-        severity: warning
-      annotations:
-        summary: "High response time"
-        description: "95th percentile response time is {{ $value }} seconds"
+      - alert: HighResponseTime
+        expr: histogram_quantile(0.95, rate(http_request_duration_seconds_bucket[5m])) > 5
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "High response time"
+          description: "95th percentile response time is {{ $value }} seconds"
 
-    - alert: ServiceDown
-      expr: up{job="prismaocr-api"} == 0
-      for: 1m
-      labels:
-        severity: critical
-      annotations:
-        summary: "PRISMA OCR service is down"
-        description: "The PRISMA OCR API service has been down for more than 1 minute"
+      - alert: ServiceDown
+        expr: up{job="prismaocr-api"} == 0
+        for: 1m
+        labels:
+          severity: critical
+        annotations:
+          summary: "PRISMA OCR service is down"
+          description: "The PRISMA OCR API service has been down for more than 1 minute"
 
-    - alert: HighMemoryUsage
-      expr: (node_memory_MemTotal_bytes - node_memory_MemAvailable_bytes) / node_memory_MemTotal_bytes > 0.9
-      for: 10m
-      labels:
-        severity: warning
-      annotations:
-        summary: "High memory usage"
-        description: "Memory usage is above 90%"
+      - alert: HighMemoryUsage
+        expr: (node_memory_MemTotal_bytes - node_memory_MemAvailable_bytes) / node_memory_MemTotal_bytes > 0.9
+        for: 10m
+        labels:
+          severity: warning
+        annotations:
+          summary: "High memory usage"
+          description: "Memory usage is above 90%"
 
-    - alert: DiskSpaceLow
-      expr: (node_filesystem_avail_bytes{mountpoint="/"} / node_filesystem_size_bytes{mountpoint="/"}) < 0.1
-      for: 5m
-      labels:
-        severity: critical
-      annotations:
-        summary: "Disk space is running low"
-        description: "Disk space is below 10%"
+      - alert: DiskSpaceLow
+        expr: (node_filesystem_avail_bytes{mountpoint="/"} / node_filesystem_size_bytes{mountpoint="/"}) < 0.1
+        for: 5m
+        labels:
+          severity: critical
+        annotations:
+          summary: "Disk space is running low"
+          description: "Disk space is below 10%"
 ```
 
 ### ELK Stack para Logs
 
 ```yaml
 # docker-compose-elk.yml
-version: '3.8'
+version: "3.8"
 
 services:
   elasticsearch:
@@ -1144,7 +1144,7 @@ input {
     codec => "json"
     tags => ["prismaocr", "application"]
   }
-  
+
   file {
     path => "/var/log/nginx/access.log"
     start_position => "beginning"
@@ -1158,25 +1158,25 @@ filter {
     json {
       source => "message"
     }
-    
+
     date {
       match => [ "timestamp", "ISO8601" ]
     }
-    
+
     if [level] == "error" {
       mutate {
         add_tag => [ "error" ]
       }
     }
   }
-  
+
   if "nginx" in [tags] {
     grok {
-      match => { 
+      match => {
         "message" => "%{NGINXACCESS}"
       }
     }
-    
+
     date {
       match => [ "timestamp", "dd/MMM/yyyy:HH:mm:ss Z" ]
     }
@@ -1188,7 +1188,7 @@ output {
     hosts => ["elasticsearch:9200"]
     index => "prismaocr-%{+YYYY.MM.dd}"
   }
-  
+
   # También enviar a stdout para debugging
   stdout {
     codec => rubydebug
@@ -1209,19 +1209,19 @@ name: Deploy to Production
 on:
   push:
     branches: [main]
-    tags: ['v*']
+    tags: ["v*"]
   pull_request:
     branches: [main]
 
 env:
-  NODE_VERSION: '18'
+  NODE_VERSION: "18"
   DOCKER_REGISTRY: your-registry.com
   IMAGE_NAME: prismaocr-api
 
 jobs:
   test:
     runs-on: ubuntu-latest
-    
+
     services:
       postgres:
         image: postgres:15
@@ -1235,110 +1235,110 @@ jobs:
           --health-retries 5
 
     steps:
-    - uses: actions/checkout@v3
-    
-    - name: Setup Node.js
-      uses: actions/setup-node@v3
-      with:
-        node-version: ${{ env.NODE_VERSION }}
-        cache: 'npm'
-    
-    - name: Install system dependencies
-      run: |
-        sudo apt-get update
-        sudo apt-get install -y tesseract-ocr tesseract-ocr-spa tesseract-ocr-eng poppler-utils
-    
-    - name: Install dependencies
-      run: |
-        npm ci
-        cd server && npm ci
-    
-    - name: Run tests
-      run: |
-        npm run test
-        cd server && npm run test
-      env:
-        NODE_ENV: test
-        DB_HOST: localhost
-        DB_USER: postgres
-        DB_PASSWORD: test_password
-        DB_NAME: prismaocr_test
-    
-    - name: Run security audit
-      run: npm audit --audit-level=high
+      - uses: actions/checkout@v3
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v3
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: "npm"
+
+      - name: Install system dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y tesseract-ocr tesseract-ocr-spa tesseract-ocr-eng poppler-utils
+
+      - name: Install dependencies
+        run: |
+          npm ci
+          cd server && npm ci
+
+      - name: Run tests
+        run: |
+          npm run test
+          cd server && npm run test
+        env:
+          NODE_ENV: test
+          DB_HOST: localhost
+          DB_USER: postgres
+          DB_PASSWORD: test_password
+          DB_NAME: prismaocr_test
+
+      - name: Run security audit
+        run: npm audit --audit-level=high
 
   build:
     needs: test
     runs-on: ubuntu-latest
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
-    
+
     steps:
-    - uses: actions/checkout@v3
-    
-    - name: Set up Docker Buildx
-      uses: docker/setup-buildx-action@v2
-    
-    - name: Login to Registry
-      uses: docker/login-action@v2
-      with:
-        registry: ${{ env.DOCKER_REGISTRY }}
-        username: ${{ secrets.DOCKER_USERNAME }}
-        password: ${{ secrets.DOCKER_PASSWORD }}
-    
-    - name: Extract metadata
-      id: meta
-      uses: docker/metadata-action@v4
-      with:
-        images: ${{ env.DOCKER_REGISTRY }}/${{ env.IMAGE_NAME }}
-        tags: |
-          type=ref,event=branch
-          type=ref,event=pr
-          type=sha,prefix=sha-
-          type=raw,value=latest,enable={{is_default_branch}}
-    
-    - name: Build and push
-      uses: docker/build-push-action@v4
-      with:
-        context: .
-        file: ./Dockerfile.prod
-        push: true
-        tags: ${{ steps.meta.outputs.tags }}
-        labels: ${{ steps.meta.outputs.labels }}
-        cache-from: type=gha
-        cache-to: type=gha,mode=max
+      - uses: actions/checkout@v3
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v2
+
+      - name: Login to Registry
+        uses: docker/login-action@v2
+        with:
+          registry: ${{ env.DOCKER_REGISTRY }}
+          username: ${{ secrets.DOCKER_USERNAME }}
+          password: ${{ secrets.DOCKER_PASSWORD }}
+
+      - name: Extract metadata
+        id: meta
+        uses: docker/metadata-action@v4
+        with:
+          images: ${{ env.DOCKER_REGISTRY }}/${{ env.IMAGE_NAME }}
+          tags: |
+            type=ref,event=branch
+            type=ref,event=pr
+            type=sha,prefix=sha-
+            type=raw,value=latest,enable={{is_default_branch}}
+
+      - name: Build and push
+        uses: docker/build-push-action@v4
+        with:
+          context: .
+          file: ./Dockerfile.prod
+          push: true
+          tags: ${{ steps.meta.outputs.tags }}
+          labels: ${{ steps.meta.outputs.labels }}
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
 
   deploy:
     needs: build
     runs-on: ubuntu-latest
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     environment: production
-    
+
     steps:
-    - uses: actions/checkout@v3
-    
-    - name: Deploy to production
-      uses: appleboy/ssh-action@v0.1.5
-      with:
-        host: ${{ secrets.PROD_HOST }}
-        username: ${{ secrets.PROD_USER }}
-        key: ${{ secrets.PROD_SSH_KEY }}
-        script: |
-          cd /opt/prismaocr
-          ./scripts/deploy.sh ${{ env.DOCKER_REGISTRY }}/${{ env.IMAGE_NAME }}:latest
-    
-    - name: Health Check
-      run: |
-        sleep 30
-        curl -f https://yourdomain.com/api/commercial/health \
-          -H "X-API-Key: ${{ secrets.PROD_API_KEY }}" || exit 1
-    
-    - name: Notify Slack
-      if: always()
-      uses: 8398a7/action-slack@v3
-      with:
-        status: ${{ job.status }}
-        channel: '#deployments'
-        webhook_url: ${{ secrets.SLACK_WEBHOOK }}
+      - uses: actions/checkout@v3
+
+      - name: Deploy to production
+        uses: appleboy/ssh-action@v0.1.5
+        with:
+          host: ${{ secrets.PROD_HOST }}
+          username: ${{ secrets.PROD_USER }}
+          key: ${{ secrets.PROD_SSH_KEY }}
+          script: |
+            cd /opt/prismaocr
+            ./scripts/deploy.sh ${{ env.DOCKER_REGISTRY }}/${{ env.IMAGE_NAME }}:latest
+
+      - name: Health Check
+        run: |
+          sleep 30
+          curl -f https://yourdomain.com/api/commercial/health \
+            -H "X-API-Key: ${{ secrets.PROD_API_KEY }}" || exit 1
+
+      - name: Notify Slack
+        if: always()
+        uses: 8398a7/action-slack@v3
+        with:
+          status: ${{ job.status }}
+          channel: "#deployments"
+          webhook_url: ${{ secrets.SLACK_WEBHOOK }}
 ```
 
 ### Script de Deployment Automatizado
@@ -1363,7 +1363,7 @@ BACKUP_DIR="/opt/prismaocr/backups"
 TIMESTAMP=$(date +%Y%m%d_%H%M%S)
 
 # Pre-deployment checks
-echo "🔍 Ejecutando pre-deployment checks..."
+echo "Ejecutando pre-deployment checks..."
 
 # Verificar espacio en disco
 AVAILABLE_SPACE=$(df / | tail -1 | awk '{print $4}')
@@ -1416,17 +1416,17 @@ HEALTH_URL="http://localhost:$NEW_PORT/api/commercial/health"
 
 for i in {1..10}; do
     if curl -f "$HEALTH_URL" -H "X-API-Key: PROD_KEY_2025" >/dev/null 2>&1; then
-        echo "✅ Nueva instancia respondiendo correctamente"
+        echo " Nueva instancia respondiendo correctamente"
         break
     fi
-    
+
     if [ $i -eq 10 ]; then
         echo "❌ Nueva instancia no responde después de 10 intentos"
         echo "🔄 Rollback..."
         docker-compose -f "$COMPOSE_FILE" up -d --no-deps --scale prismaocr-app=1 prismaocr-app
         exit 1
     fi
-    
+
     echo "⏳ Esperando nueva instancia... ($i/10)"
     sleep 10
 done
@@ -1444,12 +1444,12 @@ docker system prune -f --volumes
 echo "🏥 Health check final..."
 sleep 10
 if curl -f http://localhost:3001/api/commercial/health -H "X-API-Key: PROD_KEY_2025" >/dev/null 2>&1; then
-    echo "✅ Deployment completado exitosamente"
-    
+    echo " Deployment completado exitosamente"
+
     # Notificar éxito
     curl -X POST "$SLACK_WEBHOOK_URL" \
         -H 'Content-type: application/json' \
-        --data "{\"text\":\"✅ PRISMA OCR deployment exitoso: $NEW_IMAGE\"}" || true
+        --data "{\"text\":\" PRISMA OCR deployment exitoso: $NEW_IMAGE\"}" || true
 else
     echo "❌ Health check final falló"
     exit 1

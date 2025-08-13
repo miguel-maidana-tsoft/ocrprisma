@@ -11,12 +11,12 @@
 ## 🚀 Características Principales
 
 - **🤖 OCR Inteligente**: Procesamiento avanzado con Tesseract + IA para máxima precisión
-- **🏢 Multi-empresa**: Soporte para 10+ empresas de servicios públicos argentinas
+- **Multi-empresa**: Soporte para 10+ empresas de servicios públicos argentinas
 - **📊 API REST Completa**: 5 endpoints documentados con Swagger UI interactivo
 - **🔐 Autenticación Robusta**: Sistema de API Keys con validación
 - **📁 Multi-formato**: Soporte para JPG, PNG, WEBP, TIFF, PDF (hasta 50MB)
 - **💾 Base de Datos**: SQLite integrada con información de empresas
-- **🔍 Logging Avanzado**: Sistema completo de monitoreo y debugging
+- **Logging Avanzado**: Sistema completo de monitoreo y debugging
 - **⚡ Alto Rendimiento**: Procesamiento optimizado con limpieza automática
 
 ## 📋 Tabla de Contenidos
@@ -58,19 +58,20 @@ npm run dev
 ## 📚 Documentación API
 
 ### 🌐 Swagger UI Interactivo
+
 - **URL**: `http://localhost:5002/api/commercial/docs/`
 - **Descripción**: Documentación completa con testing en vivo
 - **Autenticación**: API Key en header `X-API-Key`
 
 ### 📖 Endpoints Principales
 
-| Método | Endpoint | Descripción | Autenticación |
-|--------|----------|-------------|---------------|
-| `GET` | `/health` | Health check del servicio | ✅ API Key |
-| `GET` | `/info` | Información del servicio | ✅ API Key |
-| `GET` | `/empresas` | Lista empresas soportadas | ✅ API Key |
-| `POST` | `/ocr-process` | **Principal**: Procesar factura | ✅ API Key |
-| `POST` | `/test-upload` | Testing de upload de archivos | ✅ API Key |
+| Método | Endpoint       | Descripción                     | Autenticación |
+| ------ | -------------- | ------------------------------- | ------------- |
+| `GET`  | `/health`      | Health check del servicio       | API Key       |
+| `GET`  | `/info`        | Información del servicio        | API Key       |
+| `GET`  | `/empresas`    | Lista empresas soportadas       | API Key       |
+| `POST` | `/ocr-process` | **Principal**: Procesar factura | API Key       |
+| `POST` | `/test-upload` | Testing de upload de archivos   | API Key       |
 
 ### 🔐 API Keys Disponibles
 
@@ -120,12 +121,14 @@ ImageMagick (opcional)
 ### � Instalación Paso a Paso
 
 1. **Clonar Repositorio**
+
 ```bash
 git clone <repository-url>
 cd OCRPRISMA
 ```
 
 2. **Instalar Dependencias**
+
 ```bash
 # Instalar todas las dependencias (cliente + servidor)
 npm run install-all
@@ -136,6 +139,7 @@ cd ../client && npm install
 ```
 
 3. **Configurar Tesseract**
+
 ```bash
 # El sistema usa Tesseract para OCR
 # Debe estar instalado en el sistema
@@ -143,6 +147,7 @@ cd ../client && npm install
 ```
 
 4. **Configurar Poppler (para PDFs)**
+
 ```bash
 # Para procesar PDFs, se requiere poppler
 # Windows: Descargar poppler-utils
@@ -150,6 +155,7 @@ cd ../client && npm install
 ```
 
 5. **Inicializar Base de Datos**
+
 ```bash
 # La base de datos SQLite se crea automáticamente
 # Incluye 10 empresas argentinas pre-cargadas

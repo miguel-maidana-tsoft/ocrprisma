@@ -1,7 +1,7 @@
 const DatabaseService = require("./services/databaseService");
 
 async function showAllData() {
-  console.log("🔍 === CONSULTA COMPLETA DE LA BASE DE DATOS ===\n");
+  console.log("=== CONSULTA COMPLETA DE LA BASE DE DATOS ===\n");
 
   const db = new DatabaseService();
 
@@ -18,7 +18,7 @@ async function showAllData() {
       return;
     }
 
-    console.log(`🏢 Total de empresas encontradas: ${empresas.length}\n`);
+    console.log(`Total de empresas encontradas: ${empresas.length}\n`);
     console.log("=".repeat(120));
     console.log(
       "ID".padEnd(4) +
@@ -38,7 +38,7 @@ async function showAllData() {
       const codigo = (empresa.codigo || "N/A").padEnd(10);
       const rubro = (empresa.rubro || "N/A").substring(0, 19).padEnd(20);
       const longitud = (empresa.longitudId || "N/A").toString().padEnd(10);
-      const activa = empresa.activa ? "✅" : "❌";
+      const activa = empresa.activa ? "" : "❌";
 
       console.log(`${id}${nombre}${cuit}${codigo}${rubro}${longitud}${activa}`);
     });
@@ -49,7 +49,7 @@ async function showAllData() {
     console.log("\n📋 DETALLES COMPLETOS DE LAS PRIMERAS 5 EMPRESAS:\n");
 
     empresas.slice(0, 5).forEach((empresa, index) => {
-      console.log(`\n${index + 1}. 🏢 ${empresa.nombre || "SIN NOMBRE"}`);
+      console.log(`\n${index + 1}. ${empresa.nombre || "SIN NOMBRE"}`);
       console.log(`   🆔 ID: ${empresa.id}`);
       console.log(`   🔢 CUIT: ${empresa.cuit || "No especificado"}`);
       console.log(`   🏷️  Código/FIID: ${empresa.codigo || "No especificado"}`);
@@ -69,7 +69,7 @@ async function showAllData() {
           empresa.fechaActualizacion || "No especificada"
         }`
       );
-      console.log(`   ✅ Activa: ${empresa.activa ? "Sí" : "No"}`);
+      console.log(`    Activa: ${empresa.activa ? "Sí" : "No"}`);
       console.log("   " + "-".repeat(60));
     });
 

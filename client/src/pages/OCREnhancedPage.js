@@ -37,7 +37,7 @@ const OCREnhancedPage = () => {
   }, [invoiceData]);
 
   useEffect(() => {
-    console.log("✅ ValidationResult changed:", validationResult);
+    console.log(" ValidationResult changed:", validationResult);
   }, [validationResult]);
 
   // Función de simulación de progreso
@@ -70,11 +70,11 @@ const OCREnhancedPage = () => {
 
     try {
       // Paso 1: Subir archivo
-      console.log("🚀 Starting upload step");
+      console.log("Starting upload step");
       await simulateProgress("upload", 1500);
 
       // Paso 2: Procesamiento OCR
-      console.log("🔍 Starting OCR Enhanced step");
+      console.log("Starting OCR Enhanced step");
       await simulateProgress("ocr", 3000);
 
       // Paso 3: Extracción de datos
@@ -84,7 +84,7 @@ const OCREnhancedPage = () => {
       // 🔥 USAR OCR ENHANCED
       const result = await ocrService.processImageEnhanced(selectedFile);
 
-      console.log("🔍 API Response Enhanced:", result);
+      console.log("API Response Enhanced:", result);
       console.log("📊 OCR Enhanced Result:", result.data);
 
       // Extraer datos del OCR Enhanced
@@ -135,16 +135,16 @@ const OCREnhancedPage = () => {
       setInvoiceData(invoiceDataToUse);
 
       // Paso 4: Completado
-      console.log("✅ Setting complete step");
+      console.log(" Setting complete step");
       setCurrentStep("complete");
 
       // Validar automáticamente
       if (invoiceDataToUse) {
-        console.log("🔍 About to validate data:", invoiceDataToUse);
+        console.log("About to validate data:", invoiceDataToUse);
         const validation = await invoiceService.validateInvoiceData(
           invoiceDataToUse
         );
-        console.log("✅ Validation Result:", validation);
+        console.log(" Validation Result:", validation);
         setValidationResult(validation);
       }
 
@@ -188,7 +188,7 @@ const OCREnhancedPage = () => {
       return;
     }
 
-    console.log("🚀 Continuando con pago para:", invoiceData);
+    console.log("Continuando con pago para:", invoiceData);
 
     try {
       // Completar el OCR en el contexto

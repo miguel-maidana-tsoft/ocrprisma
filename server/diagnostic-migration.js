@@ -3,7 +3,7 @@ const path = require("path");
 const DatabaseService = require("./services/databaseService");
 
 async function diagnosticMigration() {
-  console.log("🔍 === DIAGNÓSTICO DE MIGRACIÓN ===\n");
+  console.log("=== DIAGNÓSTICO DE MIGRACIÓN ===\n");
 
   const excelPath = path.join(
     __dirname,
@@ -96,7 +96,7 @@ async function diagnosticMigration() {
       };
 
       console.log(
-        `   ✅ Empresa procesada: "${empresa.nombre}" - CUIT: "${empresa.cuit}" - Código: "${empresa.codigo}"`
+        `    Empresa procesada: "${empresa.nombre}" - CUIT: "${empresa.cuit}" - Código: "${empresa.codigo}"`
       );
 
       return empresa;
@@ -109,7 +109,7 @@ async function diagnosticMigration() {
       const esValida = empresa.nombre || empresa.cuit || empresa.codigo;
 
       console.log(
-        `Fila ${empresa.fila}: ${esValida ? "✅ VÁLIDA" : "❌ FILTRADA"}`
+        `Fila ${empresa.fila}: ${esValida ? " VÁLIDA" : "❌ FILTRADA"}`
       );
       if (!esValida) {
         console.log(
@@ -152,7 +152,7 @@ async function diagnosticMigration() {
 
         if (!existeEnBD) {
           console.log(
-            `   🔍 FALTANTE: "${empresaExcel.nombre}" - CUIT: "${empresaExcel.cuit}" - Código: "${empresaExcel.codigo}"`
+            `   FALTANTE: "${empresaExcel.nombre}" - CUIT: "${empresaExcel.cuit}" - Código: "${empresaExcel.codigo}"`
           );
           console.log(`        Fila original: ${empresaExcel.fila}`);
           console.log(

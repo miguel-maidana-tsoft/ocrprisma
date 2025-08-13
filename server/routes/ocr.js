@@ -95,7 +95,7 @@ router.post("/process", async (req, res) => {
       ).length;
     }
 
-    console.log("✅ Procesamiento completado:", {
+    console.log(" Procesamiento completado:", {
       fileId,
       processingTime: result.processingTime,
       textLength: result.textLength,
@@ -192,7 +192,7 @@ router.post("/validate", async (req, res) => {
 
     const isValid = errors.length === 0;
 
-    console.log("🔍 Validation result:", {
+    console.log("Validation result:", {
       isValid,
       errors,
       warnings,

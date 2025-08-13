@@ -9,7 +9,7 @@ Esta guía te llevará paso a paso para instalar y configurar el sistema PRISMA 
 - [🌍 Variables de Entorno](#-variables-de-entorno)
 - [🐳 Docker (Opcional)](#-docker-opcional)
 - [🚀 Despliegue en Producción](#-despliegue-en-producción)
-- [🔍 Verificación de Instalación](#-verificación-de-instalación)
+- [Verificación de Instalación](#-verificación-de-instalación)
 - [🐛 Troubleshooting](#-troubleshooting)
 
 ## ⚡ Instalación Rápida
@@ -31,7 +31,7 @@ npm run dev
 # http://localhost:5002/api/commercial/docs/
 ```
 
-### ✅ Verificación Rápida
+### Verificación Rápida
 
 ```bash
 # Probar API
@@ -43,11 +43,12 @@ curl -H "X-API-Key: PRISMA_DEMO_2025" http://localhost:5002/api/commercial/healt
 
 ---
 
-## 🔧 Instalación Detallada
+##Instalación Detallada
 
 ### 1. 📋 Requisitos del Sistema
 
 #### Software Base
+
 ```bash
 Node.js >= 18.0.0
 npm >= 9.0.0
@@ -55,6 +56,7 @@ Git >= 2.30
 ```
 
 #### Dependencias del Sistema (Windows)
+
 ```bash
 # Tesseract OCR (REQUERIDO)
 - Descargar desde: https://github.com/UB-Mannheim/tesseract/wiki
@@ -71,6 +73,7 @@ Git >= 2.30
 ```
 
 #### Verificar Instalación de Dependencias
+
 ```bash
 # Verificar Node.js
 node --version  # >= 18.0.0
@@ -100,24 +103,27 @@ ls -la
 ### 3. 📦 Instalación de Dependencias
 
 #### Instalar Todo (Recomendado)
+
 ```bash
 npm run install-all
 ```
 
 #### O Instalar por Separado
+
 ```bash
 # Backend
 cd server
 npm install
 cd ..
 
-# Frontend  
+# Frontend
 cd client
 npm install
 cd ..
 ```
 
 #### Verificar Instalación
+
 ```bash
 # Verificar dependencias del servidor
 cd server
@@ -125,7 +131,7 @@ npm list tesseract.js multer express sqlite3
 cd ..
 
 # Verificar dependencias del cliente
-cd client  
+cd client
 npm list react axios tailwindcss
 cd ..
 ```
@@ -163,7 +169,7 @@ npm run dev
 # Logs esperados:
 # 🚀 Servidor ejecutándose en puerto 5002
 # 🚀 Inicializando OCR Service Enhanced...
-# ✅ OCR Service Enhanced inicializado correctamente
+#  OCR Service Enhanced inicializado correctamente
 # 📊 Total empresas en BD: 10
 ```
 
@@ -277,7 +283,7 @@ CMD ["npm", "start"]
 Crear `docker-compose.yml`:
 
 ```yaml
-version: '3.8'
+version: "3.8"
 services:
   prisma-ocr-server:
     build: ./server
@@ -364,7 +370,7 @@ server {
         proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
         proxy_set_header X-Forwarded-Proto $scheme;
         proxy_cache_bypass $http_upgrade;
-        
+
         # Límites para uploads
         client_max_body_size 50M;
         proxy_read_timeout 300s;
@@ -386,26 +392,28 @@ Crear `ecosystem.config.js`:
 
 ```javascript
 module.exports = {
-  apps: [{
-    name: 'prisma-ocr-api',
-    script: './server/index.js',
-    instances: 'max',
-    exec_mode: 'cluster',
-    env: {
-      NODE_ENV: 'development',
-      PORT: 5002
+  apps: [
+    {
+      name: "prisma-ocr-api",
+      script: "./server/index.js",
+      instances: "max",
+      exec_mode: "cluster",
+      env: {
+        NODE_ENV: "development",
+        PORT: 5002,
+      },
+      env_production: {
+        NODE_ENV: "production",
+        PORT: 5002,
+      },
+      error_file: "./logs/err.log",
+      out_file: "./logs/out.log",
+      log_file: "./logs/combined.log",
+      time: true,
+      max_memory_restart: "1G",
+      restart_delay: 4000,
     },
-    env_production: {
-      NODE_ENV: 'production',
-      PORT: 5002
-    },
-    error_file: './logs/err.log',
-    out_file: './logs/out.log',
-    log_file: './logs/combined.log',
-    time: true,
-    max_memory_restart: '1G',
-    restart_delay: 4000
-  }]
+  ],
 };
 ```
 
@@ -434,7 +442,7 @@ sudo crontab -e
 
 ---
 
-## 🔍 Verificación de Instalación
+## Verificación de Instalación
 
 ### Tests Básicos de Funcionalidad
 
@@ -443,7 +451,7 @@ sudo crontab -e
 curl -H "X-API-Key: PRISMA_DEMO_2025" \
      http://localhost:5002/api/commercial/health
 
-# 2. Info del Servicio  
+# 2. Info del Servicio
 curl -H "X-API-Key: PRISMA_DEMO_2025" \
      http://localhost:5002/api/commercial/info
 
@@ -485,14 +493,14 @@ http://localhost:5002/api/commercial/docs/
 ```bash
 # Logs de inicio exitoso
 🚀 Servidor ejecutándose en puerto 5002
-✅ OCR Service Enhanced inicializado correctamente
+ OCR Service Enhanced inicializado correctamente
 📊 Total empresas en BD: 10
 
 # Logs de procesamiento OCR
-🔍 [REQUEST] Iniciando procesamiento OCR  
-✅ [MULTER SUCCESS] Archivo procesado: SÍ
-🏢 [COMMERCIAL] Procesando factura para API Key: PRISMA_DEMO_2025
-✅ [COMMERCIAL] Procesamiento exitoso
+[REQUEST] Iniciando procesamiento OCR
+ [MULTER SUCCESS] Archivo procesado: SÍ
+[COMMERCIAL] Procesando factura para API Key: PRISMA_DEMO_2025
+ [COMMERCIAL] Procesamiento exitoso
 ```
 
 ---
@@ -502,6 +510,7 @@ http://localhost:5002/api/commercial/docs/
 ### Problemas Comunes de Instalación
 
 #### Error: "tesseract not found"
+
 ```bash
 # Windows
 # 1. Verificar instalación de Tesseract
@@ -517,7 +526,8 @@ echo $PATH | grep -i tesseract
 # 4. Reiniciar terminal/sistema
 ```
 
-#### Error: "pdftoppm not found"  
+#### Error: "pdftoppm not found"
+
 ```bash
 # Windows
 # 1. Verificar instalación de Poppler
@@ -533,6 +543,7 @@ where pdftoppm
 ```
 
 #### Error: "Cannot find module 'xyz'"
+
 ```bash
 # Limpiar cache de npm
 npm cache clean --force
@@ -543,7 +554,7 @@ npm install
 
 # O específicamente por proyecto
 cd server
-rm -rf node_modules package-lock.json  
+rm -rf node_modules package-lock.json
 npm install
 cd ../client
 rm -rf node_modules package-lock.json
@@ -551,13 +562,14 @@ npm install
 ```
 
 #### Error: "Port 5002 already in use"
+
 ```bash
 # Encontrar proceso usando el puerto
 # Windows
 netstat -ano | findstr :5002
 taskkill /PID <PID> /F
 
-# Linux/Mac  
+# Linux/Mac
 lsof -i :5002
 kill -9 <PID>
 
@@ -566,6 +578,7 @@ PORT=5003
 ```
 
 #### Error: "EACCES: permission denied"
+
 ```bash
 # Verificar permisos de directorios
 ls -la server/
@@ -579,6 +592,7 @@ chmod -R 755 server/database
 ```
 
 #### Error: "Database locked" o problemas SQLite
+
 ```bash
 # Verificar que no hay procesos usando la BD
 lsof server/database/prisma.db
@@ -586,7 +600,7 @@ lsof server/database/prisma.db
 # Eliminar archivo de BD para recrear
 rm server/database/prisma.db
 
-# Reiniciar servidor (se crea automáticamente)  
+# Reiniciar servidor (se crea automáticamente)
 npm run dev
 ```
 
@@ -616,7 +630,7 @@ DEBUG=* npm run dev
 DEBUG=ocr:* npm run dev
 
 # Logs específicos del servidor
-NODE_ENV=development npm run dev 2>&1 | grep -E "(ERROR|WARN|🔍|❌|✅)"
+NODE_ENV=development npm run dev 2>&1 | grep -E "(ERROR|WARN|🔍|❌|)"
 ```
 
 ### Verificación de Componentes
@@ -645,11 +659,11 @@ db.init().then(() => {
 
 ---
 
-## ✅ Checklist Final de Instalación
+## Checklist Final de Instalación
 
 ```bash
 □ Node.js >= 18.0.0 instalado
-□ npm >= 9.0.0 instalado  
+□ npm >= 9.0.0 instalado
 □ Git instalado
 □ Tesseract OCR instalado y en PATH
 □ Poppler Utils instalado y en PATH (para PDFs)
@@ -675,12 +689,14 @@ db.init().then(() => {
 Si todos los checks pasan, tu instalación está lista. Puedes proceder a usar la API o realizar pruebas más avanzadas.
 
 **Próximos pasos recomendados:**
+
 - [📚 Leer la Guía de API](./API.md)
 - [🏗️ Entender la Arquitectura](./ARCHITECTURE.md)
 - [🧪 Ejecutar Tests](./TESTING.md)
 - [🚀 Desplegar en Producción](./DEPLOYMENT.md)
 
-**¿Necesitas ayuda?** 
+**¿Necesitas ayuda?**
+
 - Revisa la sección de [Troubleshooting](#-troubleshooting)
 - Consulta el [README principal](../README.md)
 - Abre un issue en GitHub con los logs del error

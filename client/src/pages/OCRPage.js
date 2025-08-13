@@ -47,7 +47,7 @@ const OCRPage = () => {
   }, [invoiceData]);
 
   useEffect(() => {
-    console.log("✅ ValidationResult changed:", validationResult);
+    console.log(" ValidationResult changed:", validationResult);
   }, [validationResult]);
 
   // Estados de UI
@@ -112,7 +112,7 @@ const OCRPage = () => {
       await simulateProgress("upload", 1500);
 
       // Paso 2: Procesamiento OCR
-      console.log("🔍 Starting OCR step");
+      console.log("Starting OCR step");
       await simulateProgress("ocr", 3000);
 
       // Paso 3: Extracción de datos
@@ -121,7 +121,7 @@ const OCRPage = () => {
 
       const result = await ocrService.processImage(selectedFile);
 
-      console.log("🔍 API Response:", result);
+      console.log("API Response:", result);
       console.log("📊 OCR Result:", result.data);
 
       // Extraer datos del OCR
@@ -145,16 +145,16 @@ const OCRPage = () => {
       setInvoiceData(invoiceDataToUse);
 
       // Paso 4: Completado
-      console.log("✅ Setting complete step");
+      console.log(" Setting complete step");
       setCurrentStep("complete");
 
       // Validar automáticamente
       if (invoiceDataToUse) {
-        console.log("🔍 About to validate data:", invoiceDataToUse);
+        console.log("About to validate data:", invoiceDataToUse);
         const validation = await invoiceService.validateInvoiceData(
           invoiceDataToUse
         );
-        console.log("✅ Validation Result:", validation);
+        console.log(" Validation Result:", validation);
         setValidationResult(validation);
       } else {
         console.log("❌ No data received from API");

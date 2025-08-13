@@ -16,7 +16,7 @@ class OCRServiceEnhanced extends OCRService {
       console.log("🚀 Inicializando OCR Service Enhanced...");
       await this.empresaService.initialize();
       this.initialized = true;
-      console.log("✅ OCR Service Enhanced inicializado correctamente");
+      console.log(" OCR Service Enhanced inicializado correctamente");
     } catch (error) {
       console.error("❌ Error inicializando OCR Service Enhanced:", error);
       throw error;
@@ -34,7 +34,7 @@ class OCRServiceEnhanced extends OCRService {
     }
 
     try {
-      console.log("🔍 Iniciando procesamiento OCR mejorado...");
+      console.log("Iniciando procesamiento OCR mejorado...");
 
       // 1. Procesamiento OCR básico
       const ocrResult = await this.processImage(imagePath);
@@ -52,7 +52,7 @@ class OCRServiceEnhanced extends OCRService {
         ocrResult.text,
         basicData
       );
-      console.log("🏢 Empresa detectada:", empresaDetectada);
+      console.log("Empresa detectada:", empresaDetectada);
 
       // 4. Refinamiento de datos basado en empresa
       let datosRefinados;
@@ -99,7 +99,7 @@ class OCRServiceEnhanced extends OCRService {
         },
       };
 
-      console.log("✅ Procesamiento OCR Enhanced completado");
+      console.log(" Procesamiento OCR Enhanced completado");
       return resultado;
     } catch (error) {
       console.error("❌ Error en procesamiento OCR Enhanced:", error);
@@ -118,7 +118,7 @@ class OCRServiceEnhanced extends OCRService {
     // Estrategia 1: Búsqueda por nombre detectado en OCR básico
     if (basicData.empresa) {
       console.log(
-        `🔍 Verificando empresa detectada por OCR básico: "${basicData.empresa}"`
+        `Verificando empresa detectada por OCR básico: "${basicData.empresa}"`
       );
       const resultadoNombre = await this.empresaService.buscarPorNombre(
         basicData.empresa
@@ -129,7 +129,7 @@ class OCRServiceEnhanced extends OCRService {
         resultadoNombre.empresa.nombre
       ) {
         console.log(
-          `✅ Empresa encontrada en BD: ${resultadoNombre.empresa.nombre}`
+          ` Empresa encontrada en BD: ${resultadoNombre.empresa.nombre}`
         );
         candidatos.push({
           ...resultadoNombre,
@@ -153,13 +153,13 @@ class OCRServiceEnhanced extends OCRService {
 
     // Estrategia 2: Búsqueda por patrones en texto completo
     const palabrasClave = this.extraerPalabrasClave(text);
-    console.log(`🔍 Palabras clave extraídas: ${palabrasClave.join(", ")}`);
+    console.log(`Palabras clave extraídas: ${palabrasClave.join(", ")}`);
 
     for (const palabra of palabrasClave) {
       const resultado = await this.empresaService.buscarPorNombre(palabra);
       if (resultado) {
         console.log(
-          `✅ Match por palabra clave "${palabra}": ${resultado.empresa.nombre}`
+          ` Match por palabra clave "${palabra}": ${resultado.empresa.nombre}`
         );
         candidatos.push({
           ...resultado,
@@ -279,7 +279,7 @@ class OCRServiceEnhanced extends OCRService {
       datosRefinados.codigo_pago_validacion = validacion;
 
       if (!validacion.valido) {
-        console.log("🔍 Código no válido, buscando alternativas...");
+        console.log("Código no válido, buscando alternativas...");
         const codigosAlternativos = this.buscarCodigosAlternativos(
           textCompleto,
           empresa
@@ -292,14 +292,14 @@ class OCRServiceEnhanced extends OCRService {
           if (codigoMejor) {
             datosRefinados.codigo_pago = codigoMejor;
             datosRefinados.codigo_pago_refinado = true;
-            console.log(`✅ Código refinado: ${codigoMejor}`);
+            console.log(` Código refinado: ${codigoMejor}`);
           }
         }
       }
     } else {
       // Si no hay código, intentar extraer específicamente para esta empresa
       console.log(
-        "🔍 No hay código detectado, buscando específico para empresa..."
+        "No hay código detectado, buscando específico para empresa..."
       );
       const codigosEspecificos = this.buscarCodigosAlternativos(
         textCompleto,
@@ -313,7 +313,7 @@ class OCRServiceEnhanced extends OCRService {
         if (codigoMejor) {
           datosRefinados.codigo_pago = codigoMejor;
           datosRefinados.codigo_pago_detectado_empresa = true;
-          console.log(`✅ Código detectado para empresa: ${codigoMejor}`);
+          console.log(` Código detectado para empresa: ${codigoMejor}`);
         }
       }
     }
@@ -365,7 +365,7 @@ class OCRServiceEnhanced extends OCRService {
         const codigo = match[1];
         if (codigo && !codigos.includes(codigo)) {
           codigos.push(codigo);
-          console.log(`🔍 Código encontrado con patrón específico: ${codigo}`);
+          console.log(`Código encontrado con patrón específico: ${codigo}`);
         }
       }
     }

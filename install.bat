@@ -19,7 +19,7 @@ call npm install
 if errorlevel 1 goto error
 
 echo.
-echo ✅ Instalación completada exitosamente!
+echo  Instalación completada exitosamente!
 echo.
 echo 🎯 Para ejecutar el proyecto:
 echo    npm run dev

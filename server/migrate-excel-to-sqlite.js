@@ -35,7 +35,7 @@ class ExcelToSQLiteMigration {
       console.log("4️⃣ Verificando migración...");
       await this.verifyMigration();
 
-      console.log("\n✅ === MIGRACIÓN COMPLETADA EXITOSAMENTE ===");
+      console.log("\n === MIGRACIÓN COMPLETADA EXITOSAMENTE ===");
       console.log(`📊 Total empresas migradas: ${insertadas}`);
     } catch (error) {
       console.error("\n❌ === ERROR EN LA MIGRACIÓN ===");
@@ -107,9 +107,7 @@ class ExcelToSQLiteMigration {
       })
       .filter((empresa) => empresa.nombre || empresa.cuit || empresa.codigo); // Filtrar registros válidos
 
-    console.log(
-      `✅ ${empresas.length} empresas procesadas y listas para migrar`
-    );
+    console.log(` ${empresas.length} empresas procesadas y listas para migrar`);
 
     // Mostrar algunos ejemplos
     if (empresas.length > 0) {
@@ -143,7 +141,7 @@ class ExcelToSQLiteMigration {
 
         if (insertadas % 5 === 0) {
           console.log(
-            `   ✅ Insertadas ${insertadas}/${empresas.length} empresas`
+            `    Insertadas ${insertadas}/${empresas.length} empresas`
           );
         }
       } catch (error) {
@@ -170,7 +168,7 @@ class ExcelToSQLiteMigration {
     console.log(`   • Con código: ${estadisticas.conCodigo}`);
 
     // Probar algunas búsquedas
-    console.log("\n🔍 Probando búsquedas:");
+    console.log("\nProbando búsquedas:");
 
     const empresas = await this.db.getAllEmpresas();
     if (empresas.length > 0) {
@@ -181,7 +179,7 @@ class ExcelToSQLiteMigration {
         empresaTest.nombre
       );
       if (resultado && resultado.length > 0) {
-        console.log(`     ✅ Encontrada: ${resultado[0].nombre}`);
+        console.log(`      Encontrada: ${resultado[0].nombre}`);
       } else {
         console.log(`     ❌ No encontrada`);
       }
@@ -191,7 +189,7 @@ class ExcelToSQLiteMigration {
         const resultadoCuit = await this.db.getEmpresaByCuit(empresaTest.cuit);
         if (resultadoCuit) {
           console.log(
-            `     ✅ Búsqueda por CUIT exitosa: ${resultadoCuit.nombre}`
+            `      Búsqueda por CUIT exitosa: ${resultadoCuit.nombre}`
           );
         }
       }
@@ -203,13 +201,13 @@ class ExcelToSQLiteMigration {
         );
         if (resultadoCodigo) {
           console.log(
-            `     ✅ Búsqueda por código exitosa: ${resultadoCodigo.nombre}`
+            `      Búsqueda por código exitosa: ${resultadoCodigo.nombre}`
           );
         }
       }
     }
 
-    console.log("✅ Verificación completada");
+    console.log(" Verificación completada");
   }
 
   // Métodos auxiliares

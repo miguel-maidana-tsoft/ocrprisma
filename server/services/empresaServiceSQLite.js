@@ -11,13 +11,13 @@ class EmpresaService {
    */
   async initialize() {
     try {
-      console.log("🏢 Inicializando servicio de empresas con SQLite...");
+      console.log("Inicializando servicio de empresas con SQLite...");
 
       this.db = await this.db.init();
       this.initialized = true;
 
       const stats = await this.db.getStats();
-      console.log("✅ Servicio de empresas inicializado");
+      console.log(" Servicio de empresas inicializado");
       console.log(`📊 Total empresas en BD: ${stats.total}`);
       console.log(`🟢 Con CUIT: ${stats.conCuit}`);
     } catch (error) {

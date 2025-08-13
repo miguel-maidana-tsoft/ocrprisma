@@ -66,7 +66,7 @@ const PaymentConfirm = () => {
   const totalAmount = baseAmount + processingFee;
 
   console.log(
-    "💰 Base amount:",
+    " Base amount:",
     baseAmount,
     "Processing fee:",
     processingFee,

@@ -8,7 +8,7 @@ echo  ██║  ██║██║     ██╔══██╗    ██╔═
 echo  ███████╔╝╚██████╗██║  ██║    ██║     ██║  ██║██║███████║██║ ╚═╝ ██║██║  ██║
 echo  ╚══════╝  ╚═════╝╚═╝  ╚═╝    ╚═╝     ╚═╝  ╚═╝╚═╝╚══════╝╚═╝     ╚═╝╚═╝  ╚═╝
 echo.
-echo                     🔍 Sistema de Procesamiento OCR para Facturas
+echo                     Sistema de Procesamiento OCR para Facturas
 echo                              Desarrollado por Miguel Maidana - TSOFT
 echo.
 echo ================================================================================
@@ -23,7 +23,7 @@ echo  [3] 🌐 Iniciar solo Frontend (Puerto 3000)
 echo  [4] 🧪 Ejecutar pruebas del sistema OCR
 echo  [5] 📊 Verificar estado del servidor
 echo  [6] 📚 Ver documentación
-echo  [7] 🔧 Instalar dependencias
+echo  [7]Instalar dependencias
 echo  [8] ❌ Salir
 echo.
 set /p choice="👉 Ingresa tu opción (1-8): "
@@ -57,7 +57,7 @@ start "OCR PRISMA - Backend" cmd /k "cd server && node index.js"
 timeout /t 3 /nobreak > nul
 start "OCR PRISMA - Frontend" cmd /k "cd client && npm start"
 echo.
-echo ✅ Aplicación iniciada!
+echo  Aplicación iniciada!
 echo 📝 Revisa las ventanas de terminal para ver el estado
 goto end
 
@@ -86,7 +86,7 @@ echo.
 cd server
 node test/ocrService.test.js
 echo.
-echo ✅ Pruebas completadas!
+echo  Pruebas completadas!
 pause
 goto menu
 
@@ -119,7 +119,7 @@ goto menu
 
 :install_deps
 echo.
-echo 🔧 Instalando dependencias...
+echoInstalando dependencias...
 echo.
 echo 📦 Instalando dependencias principales...
 call npm install
@@ -134,7 +134,7 @@ cd client
 call npm install
 cd ..
 echo.
-echo ✅ Todas las dependencias instaladas!
+echo  Todas las dependencias instaladas!
 pause
 goto menu
 

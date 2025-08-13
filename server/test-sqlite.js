@@ -35,14 +35,14 @@ async function testSQLiteService() {
     // Buscar por nombre
     if (empresas.length > 0) {
       const empresaTest = empresas[0];
-      console.log(`\n   🔍 Buscando "${empresaTest.nombre}" por nombre:`);
+      console.log(`\n   Buscando "${empresaTest.nombre}" por nombre:`);
 
       const resultadoNombre = empresaService.buscarPorNombre(
         empresaTest.nombre
       );
       if (resultadoNombre) {
         console.log(
-          `      ✅ Encontrada: ${resultadoNombre.empresa.nombre} (confianza: ${resultadoNombre.confianza})`
+          `       Encontrada: ${resultadoNombre.empresa.nombre} (confianza: ${resultadoNombre.confianza})`
         );
       } else {
         console.log("      ❌ No encontrada");
@@ -50,10 +50,10 @@ async function testSQLiteService() {
 
       // Buscar por CUIT si existe
       if (empresaTest.cuit) {
-        console.log(`\n   🔍 Buscando "${empresaTest.cuit}" por CUIT:`);
+        console.log(`\n   Buscando "${empresaTest.cuit}" por CUIT:`);
         const resultadoCuit = empresaService.buscarPorCuit(empresaTest.cuit);
         if (resultadoCuit) {
-          console.log(`      ✅ Encontrada: ${resultadoCuit.empresa.nombre}`);
+          console.log(`       Encontrada: ${resultadoCuit.empresa.nombre}`);
         } else {
           console.log("      ❌ No encontrada");
         }
@@ -61,12 +61,12 @@ async function testSQLiteService() {
 
       // Buscar por código si existe
       if (empresaTest.codigo) {
-        console.log(`\n   🔍 Buscando "${empresaTest.codigo}" por código:`);
+        console.log(`\n   Buscando "${empresaTest.codigo}" por código:`);
         const resultadoCodigo = empresaService.buscarPorCodigo(
           empresaTest.codigo
         );
         if (resultadoCodigo) {
-          console.log(`      ✅ Encontrada: ${resultadoCodigo.empresa.nombre}`);
+          console.log(`       Encontrada: ${resultadoCodigo.empresa.nombre}`);
         } else {
           console.log("      ❌ No encontrada");
         }
@@ -99,11 +99,11 @@ async function testSQLiteService() {
 
       const validacion = empresaService.validarIdCliente(empresa, idTest);
       console.log(`   ID probado: ${idTest}`);
-      console.log(`   ✅ Válido: ${validacion.valido}`);
+      console.log(`    Válido: ${validacion.valido}`);
       console.log(`   📝 Razón: ${validacion.razon}`);
     }
 
-    console.log("\n✅ === PRUEBA COMPLETADA EXITOSAMENTE ===");
+    console.log("\n === PRUEBA COMPLETADA EXITOSAMENTE ===");
     console.log("🚀 El servicio SQLite está funcionando correctamente");
   } catch (error) {
     console.error("\n❌ === ERROR EN LA PRUEBA ===");

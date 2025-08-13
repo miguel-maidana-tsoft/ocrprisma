@@ -21,17 +21,18 @@ const swaggerOptions = {
     info: {
       title: "PRISMA Commercial OCR API",
       version: "1.0.0",
-      description: "API comercial para procesamiento OCR de facturas de servicios públicos",
+      description:
+        "API comercial para procesamiento OCR de facturas de servicios públicos",
       contact: {
         name: "PRISMA Support",
-        email: "soporte@prisma.com.ar"
-      }
+        email: "soporte@prisma.com.ar",
+      },
     },
     servers: [
       {
         url: `http://localhost:${PORT}`,
-        description: "Servidor de desarrollo"
-      }
+        description: "Servidor de desarrollo",
+      },
     ],
     components: {
       securitySchemes: {
@@ -39,10 +40,10 @@ const swaggerOptions = {
           type: "apiKey",
           in: "header",
           name: "X-API-Key",
-          description: "API Key para autenticación. Usar: PRISMA_DEMO_2025"
-        }
-      }
-    }
+          description: "API Key para autenticación. Usar: PRISMA_DEMO_2025",
+        },
+      },
+    },
   },
   apis: ["./routes/commercial.js"], // archivos que contienen definiciones de swagger
 };
@@ -86,18 +87,22 @@ app.use(express.json({ limit: "50mb" }));
 app.use(express.urlencoded({ extended: true, limit: "50mb" }));
 
 // Swagger UI
-app.use("/api/commercial/docs", swaggerUi.serve, swaggerUi.setup(swaggerSpec, {
-  explorer: true,
-  customCss: `
+app.use(
+  "/api/commercial/docs",
+  swaggerUi.serve,
+  swaggerUi.setup(swaggerSpec, {
+    explorer: true,
+    customCss: `
     .swagger-ui .topbar { display: none; }
     .swagger-ui .info .title { color: #1f2937; }
   `,
-  customSiteTitle: "PRISMA Commercial OCR API",
-  swaggerOptions: {
-    persistAuthorization: true,
-    displayRequestDuration: true
-  }
-}));
+    customSiteTitle: "PRISMA Commercial OCR API",
+    swaggerOptions: {
+      persistAuthorization: true,
+      displayRequestDuration: true,
+    },
+  })
+);
 
 // Swagger JSON endpoint
 app.get("/api/commercial/swagger.json", (req, res) => {

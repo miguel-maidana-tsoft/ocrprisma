@@ -44,7 +44,7 @@ let serviceInitialized = false;
   try {
     await ocrServiceEnhanced.initialize();
     serviceInitialized = true;
-    console.log("✅ OCR Service Enhanced inicializado en router");
+    console.log(" OCR Service Enhanced inicializado en router");
   } catch (error) {
     console.error(
       "❌ Error inicializando OCR Service Enhanced en router:",

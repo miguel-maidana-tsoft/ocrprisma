@@ -110,7 +110,7 @@ const InvoiceDataDisplay = ({
     );
   }
 
-  console.log("✅ InvoiceDataDisplay: Rendering data for:", invoiceData);
+  console.log(" InvoiceDataDisplay: Rendering data for:", invoiceData);
 
   const fields = [
     {

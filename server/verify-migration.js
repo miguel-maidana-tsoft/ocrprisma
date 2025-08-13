@@ -1,13 +1,13 @@
 const DatabaseService = require("./services/databaseService");
 
 async function verifyData() {
-  console.log("🔍 === VERIFICACIÓN DE DATOS MIGRADOS ===\n");
+  console.log("=== VERIFICACIÓN DE DATOS MIGRADOS ===\n");
 
   try {
     const dbService = new DatabaseService();
     const db = await dbService.init();
 
-    console.log("✅ Base de datos conectada\n");
+    console.log(" Base de datos conectada\n");
 
     // Obtener estadísticas
     const stats = await db.getStats();

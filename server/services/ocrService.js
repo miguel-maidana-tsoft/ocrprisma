@@ -44,7 +44,7 @@ class OCRService {
    */
   async processImage(imagePath) {
     try {
-      console.log("🔍 Iniciando procesamiento OCR para:", imagePath);
+      console.log("Iniciando procesamiento OCR para:", imagePath);
 
       // Verificar si es PDF
       if (path.extname(imagePath).toLowerCase() === ".pdf") {
@@ -77,7 +77,7 @@ class OCRService {
         // Usar el resultado con mayor confianza
         if (highQualityResult.confidence > ocrResult.confidence) {
           console.log(
-            `✅ Mejor resultado con configuración optimizada: ${highQualityResult.confidence}%`
+            ` Mejor resultado con configuración optimizada: ${highQualityResult.confidence}%`
           );
           ocrResult = highQualityResult;
         }
@@ -189,7 +189,7 @@ class OCRService {
 
         process.on("close", (code) => {
           if (code === 0) {
-            console.log("✅ PDF convertido exitosamente");
+            console.log(" PDF convertido exitosamente");
             resolve({ stdout, stderr });
           } else {
             console.log("❌ Error en conversión PDF:", stderr);
@@ -230,7 +230,7 @@ class OCRService {
         const imagePath = path.join(outputDir, imageFiles[i]);
 
         if (await fs.pathExists(imagePath)) {
-          console.log(`🔍 Procesando página ${i + 1}: ${imageFiles[i]}`);
+          console.log(`Procesando página ${i + 1}: ${imageFiles[i]}`);
 
           try {
             // Usar configuración rápida para PDF - sin preprocesamiento pesado
@@ -314,7 +314,7 @@ class OCRService {
 
         process.on("close", (code) => {
           if (code === 0 && stdout.length > 0) {
-            console.log("✅ Texto extraído directamente del PDF");
+            console.log(" Texto extraído directamente del PDF");
             resolve(stdout);
           } else {
             reject(new Error(`pdftotext falló con código ${code}: ${stderr}`));
@@ -353,7 +353,7 @@ class OCRService {
 
       // Analizar calidad de la imagen
       const imageQuality = await this.analyzeImageQuality(imagePath, metadata);
-      console.log(`🔍 Análisis de calidad:`, imageQuality);
+      console.log(`Análisis de calidad:`, imageQuality);
 
       // Aplicar preprocesamiento adaptativo basado en la calidad
       let sharpInstance = sharp(imagePath);
@@ -423,7 +423,7 @@ class OCRService {
         })
         .toFile(outputPath);
 
-      console.log("✅ Imagen preprocesada guardada en:", outputPath);
+      console.log(" Imagen preprocesada guardada en:", outputPath);
 
       // Verificar el tamaño del archivo procesado
       const stats = await fs.stat(outputPath);
@@ -673,7 +673,7 @@ class OCRService {
 
     const foundCompany = companies.find((comp) => comp.name === company);
     if (foundCompany) {
-      console.log(`✅ Confianza de empresa ${company}: ${foundCompany.score}%`);
+      console.log(` Confianza de empresa ${company}: ${foundCompany.score}%`);
       return foundCompany.score;
     }
 
@@ -798,7 +798,7 @@ class OCRService {
    * Extrae nombre de empresa usando patrones conocidos
    */
   extractCompany(text) {
-    console.log("🔍 Analizando texto para detectar empresa...");
+    console.log("Analizando texto para detectar empresa...");
     console.log(
       "📄 Texto para análisis (primeros 500 caracteres):",
       text.substring(0, 500)
@@ -831,7 +831,7 @@ class OCRService {
       for (const pattern of company.patterns) {
         if (pattern.test(text)) {
           console.log(
-            `🏢 Empresa detectada: ${company.name} (patrón: ${pattern})`
+            `Empresa detectada: ${company.name} (patrón: ${pattern})`
           );
           return company.name;
         }
@@ -860,7 +860,7 @@ class OCRService {
    * Extrae código de pago/cliente
    */
   extractPaymentCode(text) {
-    console.log("🔍 Buscando código de pago...");
+    console.log("Buscando código de pago...");
 
     const patterns = [
       // Patrón específico para PERSONAL - Referente de pago
@@ -893,13 +893,11 @@ class OCRService {
    * Extrae monto a pagar
    */
   extractAmount(text) {
-    console.log("🔍 Buscando monto a pagar...");
+    console.log("Buscando monto a pagar...");
 
     // Primero detectar la empresa para aplicar el formato correcto
     const detectedCompany = this.extractCompany(text);
-    console.log(
-      `🏢 Empresa detectada para formato de monto: ${detectedCompany}`
-    );
+    console.log(`Empresa detectada para formato de monto: ${detectedCompany}`);
 
     const patterns = [
       // Patrón específico para PERSONAL y facturas argentinas - TOTAL A PAGAR
@@ -954,18 +952,18 @@ class OCRService {
 
       if (bestAmount.originalValue !== bestAmount.value) {
         console.log(
-          `💰 Monto encontrado: ${bestAmount.value} (original OCR: ${bestAmount.originalValue}, empresa: ${bestAmount.company}, confianza: ${bestAmount.confidence}%, contexto: "${bestAmount.fullMatch}")`
+          ` Monto encontrado: ${bestAmount.value} (original OCR: ${bestAmount.originalValue}, empresa: ${bestAmount.company}, confianza: ${bestAmount.confidence}%, contexto: "${bestAmount.fullMatch}")`
         );
       } else {
         console.log(
-          `💰 Monto encontrado: ${bestAmount.value} (empresa: ${bestAmount.company}, confianza: ${bestAmount.confidence}%, contexto: "${bestAmount.fullMatch}")`
+          ` Monto encontrado: ${bestAmount.value} (empresa: ${bestAmount.company}, confianza: ${bestAmount.confidence}%, contexto: "${bestAmount.fullMatch}")`
         );
       }
 
       // Log de todos los montos encontrados para debugging
       if (foundAmounts.length > 1) {
         console.log(
-          "🔍 Otros montos encontrados:",
+          "Otros montos encontrados:",
           foundAmounts.slice(1).map((a) => `${a.value} (${a.confidence}%)`)
         );
       }
@@ -998,7 +996,7 @@ class OCRService {
     };
 
     const format = companyFormats[company] || "AR"; // Default argentino
-    console.log(`💱 Aplicando formato ${format} para empresa ${company}`);
+    console.log(` Aplicando formato ${format} para empresa ${company}`);
 
     if (format === "US") {
       // Formato estadounidense: 29,802.92
@@ -1024,7 +1022,7 @@ class OCRService {
         if (afterComma.length === 2) {
           // Probablemente decimal: 29,80 -> 29.80
           amount = amount.replace(",", ".");
-          console.log(`💰 Interpretado como decimal: ${amount}`);
+          console.log(` Interpretado como decimal: ${amount}`);
         } else {
           // Probablemente separador de miles: 29,802 -> 29802
           amount = amount.replace(/,/g, "");
@@ -1074,7 +1072,7 @@ class OCRService {
       }
     }
 
-    console.log(`✅ Monto normalizado: "${amount}"`);
+    console.log(` Monto normalizado: "${amount}"`);
     return amount;
   }
 
